@@ -11,7 +11,6 @@
  */
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import logoUrl from '/src/assets/images/Logo.svg'
 
 const navIcons: Record<string, string> = {
   '/': 'house',
@@ -102,9 +101,8 @@ function nachDemSchliessen(ereignis: Event): void {
 
 <template>
   <div class="mm-header">
-    <RouterLink to="/" class="mm-header__marke" aria-label="Münster Money, Startseite">
-      <img :src="logoUrl" alt="" class="mm-header__logo" aria-hidden="true" />
-      Münster<span>Money</span>
+    <RouterLink to="/" class="mm-header__marke" aria-label="Darmstadt Money, Startseite">
+      Darmstadt<span>Money</span>
     </RouterLink>
 
     <nav class="mm-header__nav" aria-label="Hauptnavigation">

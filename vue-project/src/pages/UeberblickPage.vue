@@ -11,43 +11,39 @@ import BaseChart from '@/components/ui/BaseChart.vue'
 import DatenTabelle from '@/components/ui/DatenTabelle.vue'
 import { euro, euroKurz, prozent, zahl } from '@/charts/format'
 import { KATEGORIE_FARBEN } from '@/charts/echartsTheme'
-import daten from '@/data/planspiel.json'
+import areas from '@/data/da-bereiche.json'
+import groups from '@/data/da-gruppen.json'
 
-const JAHR = '2026'
-const ZEILE_AUFWENDUNGEN = daten.zeilen.indexOf('Ordentliche Aufwendungen')
-const ZEILE_ZINSEN = daten.zeilen.indexOf('Zinsen und sonstige Finanzaufwendungen')
-
-/**
- * Aufwendungen 2026 einschließlich Zinsen (Zeilen 17 und 20) in zwei Ebenen: Produktbereiche mit ihren
- * Produktgruppen als Kinder. Die Zuordnung steckt im Code — die Gruppe "0101"
- * gehört zum Bereich "01".
- *
- * Die Farbe setzen wir je Bereich selbst (Palette der Reihe nach, wie ECharts
- * sie sonst auch verteilen würde). So behalten die Produktgruppen im Drilldown
- * die Farbe ihres Bereichs, obwohl der Bereich dort die Wurzel ist.
- */
-const bereiche = daten.produktbereiche.map((bereich, index) => {
-  const gruppen = daten.produktgruppen
-    .filter((gruppe) => gruppe.code.startsWith(bereich.code))
-    .map((gruppe) => ({
-      name: gruppe.name,
-      value:
-        (gruppe.werte[JAHR][ZEILE_AUFWENDUNGEN] ?? 0) + (gruppe.werte[JAHR][ZEILE_ZINSEN] ?? 0),
-    }))
-    // Gruppen ohne Aufwand (z. B. die eigenwirtschaftliche Abfallwirtschaft)
-    // hätten keine Fläche und stünden im Drilldown nur als leere Kachel herum.
-    .filter((gruppe) => gruppe.value > 0)
-
-  return {
-    code: bereich.code,
-    name: bereich.name,
-    value: gruppen.reduce((summe, gruppe) => summe + gruppe.value, 0),
-    farbe: KATEGORIE_FARBEN[index % KATEGORIE_FARBEN.length],
-    children: gruppen,
-  }
-})
-
-const gesamt = computed(() => bereiche.reduce((summe, bereich) => summe + bereich.value, 0))
+const year = ref(2027)
+const model = computed(() =>
+  areas.map((area, index) => {
+    const values = area.values
+    const children =
+      year.value === 2027
+        ? [
+            {
+              name: 'Ordentliche Aufwendungen ohne Zinsen',
+              value: values['Ordentliche Aufwendungen'][1] ?? 0,
+            },
+            {
+              name: 'Zinsen und ähnliche Aufwendungen',
+              value: values['Zinsen und ähnliche Aufwendungen'][1] ?? 0,
+            },
+          ]
+        : groups
+            .filter((g) => g.area === area.code)
+            .map((g) => ({ name: g.code + ' · ' + g.name, value: g.cost ?? 0 }))
+    return {
+      code: area.code,
+      name: area.name,
+      value: children.reduce((sum, c) => sum + c.value, 0),
+      children: children.filter((c) => c.value > 0),
+      farbe: KATEGORIE_FARBEN[index % KATEGORIE_FARBEN.length],
+    }
+  }),
+)
+const bereiche = model
+const gesamt = computed(() => bereiche.value.reduce((summe, bereich) => summe + bereich.value, 0))
 
 // ------------------------------------------------------------- Drilldown
 
@@ -59,7 +55,7 @@ const gesamt = computed(() => bereiche.reduce((summe, bereich) => summe + bereic
  */
 const ausgewaehlterBereich = ref<string | null>(null)
 const bereichDaten = computed(() =>
-  bereiche.find((bereich) => bereich.name === ausgewaehlterBereich.value),
+  bereiche.value.find((bereich) => bereich.name === ausgewaehlterBereich.value),
 )
 
 /** Text für die Live-Region: sagt den Wechsel für Screenreader an. */
@@ -71,8 +67,8 @@ function waehleBereich(name: string | null): void {
   ausgewaehlterBereich.value = name
   const bereich = bereichDaten.value
   ansage.value = bereich
-    ? `${bereich.name}: ${zahl(bereich.children.length)} Produktgruppen, zusammen ${euroKurz(bereich.value)}.`
-    : `Alle ${zahl(bereiche.length)} Aufgabenbereiche, zusammen ${euroKurz(gesamt.value)}.`
+    ? `${bereich.name}: ${zahl(bereich.children.length)} Positionen, zusammen ${euroKurz(bereich.value)}.`
+    : `Alle ${zahl(bereiche.value.length)} Aufgabenbereiche, zusammen ${euroKurz(gesamt.value)}.`
 }
 
 /**
@@ -81,7 +77,7 @@ function waehleBereich(name: string | null): void {
  */
 function bereichGewaehlt(ereignis: Event): void {
   const code = (ereignis.target as HTMLInputElement).value
-  waehleBereich(bereiche.find((bereich) => bereich.code === code)?.name ?? null)
+  waehleBereich(bereiche.value.find((bereich) => bereich.code === code)?.name ?? null)
 }
 
 /** Brotkrume „Alle Bereiche“: verschwindet beim Klick, der Fokus springt zur Auswahl. */
@@ -96,7 +92,7 @@ function diagrammKlick(ereignis: unknown): void {
   // hat keine weitere Ebene.
   if (ausgewaehlterBereich.value !== null) return
   const { name } = ereignis as { name?: string }
-  if (name && bereiche.some((bereich) => bereich.name === name)) waehleBereich(name)
+  if (name && bereiche.value.some((bereich) => bereich.name === name)) waehleBereich(name)
 }
 
 // --------------------------------------------------------------- Diagramm
@@ -142,7 +138,7 @@ const treemap = computed<EChartsOption>(() => {
         // Gesamtansicht: die Bereiche. Drilldown: nur die Gruppen des Bereichs.
         data: bereich
           ? bereich.children.map((gruppe) => ({ ...gruppe, itemStyle: { color: bereich.farbe } }))
-          : bereiche.map(({ name, value, farbe }) => ({
+          : bereiche.value.map(({ name, value, farbe }) => ({
               name,
               value,
               itemStyle: { color: farbe },
@@ -170,15 +166,34 @@ const treemap = computed<EChartsOption>(() => {
   <div class="mm-seite">
     <PageIntro
       titel="Der Haushalt im Überblick"
-      beschreibung="Die Stadt Münster plant für 2026 Ausgaben in mehreren Aufgabenbereichen. Je größer die Fläche, desto mehr Geld fließt in den Bereich. Ein Klick auf einen Bereich (oder die Auswahl über dem Diagramm) führt eine Ebene tiefer, zu den einzelnen Themen."
+      beschreibung="Wie verteilen sich die Aufwendungen auf die Darmstädter Aufgabenbereiche? Die Fläche zeigt den Anteil. Einen Bereich anklicken, um die Details zu öffnen."
     />
 
     <ChartCard
       titel="Ausgaben nach Aufgabenbereich"
-      beschreibung="Geplante Aufwendungen 2026 einschließlich Zinsen, aufgeteilt auf die Aufgabenbereiche der Stadt. Die Zinsen für die Kredite der Stadt stecken im Bereich Allgemeine Finanzwirtschaft. Ein Klick auf eine Fläche oder die Auswahl „Aufgabenbereich“ zeigt die Produktgruppen des Bereichs, „Alle Bereiche“ führt zurück. Alle Werte stehen unter dem Diagramm auch als Tabelle."
-      quelle="Haushaltsplan 2026/27, Band 1, Gesamtergebnisplan und Teilergebnispläne der Produktgruppen"
-      :pdf="{ band: 1, seite: 9 }"
+      :beschreibung="
+        year === 2027
+          ? 'Mittelfristige Planung 2027 aus IKVS. Die zweite Ebene trennt laufende Aufwendungen und Zinsen.'
+          : 'Produktgruppen im ursprünglichen Entwurf 2025/26 vor Magistrat. Dieser frühere Stand weicht von der Änderungsvorlage 2026 ab.'
+      "
     >
+      <label
+        >Datengrundlage
+        <select v-model.number="year" @change="waehleBereich(null)">
+          <option :value="2027">Finanzplanung 2027 · IKVS</option>
+          <option :value="2026">Produktgruppen 2026 · ursprüngliche Vorlage</option>
+        </select></label
+      >
+      <p>
+        <a
+          :href="
+            year === 2027
+              ? 'https://www.darmstadt.de/rathaus/politik/haushalt-und-finanzen'
+              : 'https://mandari.de/insight/dokumente/b69a3f00-ee86-5866-8369-9051347364d0/preview/'
+          "
+          >Öffentliche Datenquelle ↗</a
+        >
+      </p>
       <wa-select
         ref="bereichsAuswahl"
         class="mm-bereichswahl"
@@ -212,13 +227,11 @@ const treemap = computed<EChartsOption>(() => {
       <p class="mm-visually-hidden" role="status">{{ ansage }}</p>
 
       <wa-details summary="Werte als Tabelle" class="mm-tabelle-details">
-        <DatenTabelle
-          beschriftung="Geplante Aufwendungen 2026 nach Aufgabenbereich und Produktgruppe"
-        >
+        <DatenTabelle beschriftung="Geplante Aufwendungen nach Aufgabenbereich und Unterposition">
           <thead>
             <tr>
               <th scope="col">Bereich / Produktgruppe</th>
-              <th scope="col" class="mm-zahl">Aufwendungen 2026</th>
+              <th scope="col" class="mm-zahl">Aufwendungen {{ year }}</th>
               <th scope="col" class="mm-zahl">Anteil am Haushalt</th>
             </tr>
           </thead>

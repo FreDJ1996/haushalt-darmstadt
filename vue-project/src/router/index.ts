@@ -1,6 +1,6 @@
 import { nextTick } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
-import StartPage from '@/pages/StartPage.vue'
+import StartPage from '@/pages/DarmstadtStart.vue'
 
 /**
  * Zentrale Zuordnung URL -> Seite.
@@ -39,43 +39,43 @@ const router = createRouter({
     {
       path: '/ein-ausgaben',
       name: 'ein-ausgaben',
-      component: () => import('@/pages/EinAusgabenPage.vue'),
+      component: () => import('@/pages/BudgetExplorer.vue'),
       meta: { nav: 'Ein- & Ausgaben', titel: 'Einnahmen und Ausgaben' },
     },
     {
       path: '/jahresergebnis',
       name: 'jahresergebnis',
-      component: () => import('@/pages/JahresergebnisPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { nav: 'Jahresergebnis', titel: 'Jahresergebnis und Rücklagen' },
     },
     {
       path: '/stellenplan',
       name: 'stellenplan',
-      component: () => import('@/pages/StellenplanPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { nav: 'Stellenplan' },
     },
     {
       path: '/stellenplan/gesamtuebersicht',
       name: 'stellenplan-gesamt',
-      component: () => import('@/pages/StellenplanGesamtPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { titel: 'Stellenplan: Gesamtübersicht' },
     },
     {
       path: '/zuschuesse',
       name: 'zuschuesse',
-      component: () => import('@/pages/ZuschuessePage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { nav: 'Zuschüsse' },
     },
     {
       path: '/bezirke',
       name: 'bezirke',
-      component: () => import('@/pages/BezirkePage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { nav: 'Bezirke' },
     },
     {
       path: '/planspiel',
       name: 'planspiel',
-      component: () => import('@/pages/PlanspielPage.vue'),
+      component: () => import('@/pages/Werkstatt.vue'),
       meta: { nav: 'Planspiel' },
     },
     {
@@ -87,26 +87,26 @@ const router = createRouter({
     {
       path: '/mehr-oder-weniger',
       name: 'mehr-oder-weniger',
-      component: () => import('@/pages/MehrOderWenigerPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { nav: 'Schätzduell', titel: 'Schätzduell: Mehr oder weniger?' },
     },
     {
       path: '/glossar',
       name: 'glossar',
-      component: () => import('@/pages/GlossarPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { nav: 'Glossar' },
     },
     {
       path: '/news',
       name: 'news',
-      component: () => import('@/pages/NewsPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { titel: 'Neuigkeiten' },
     },
     {
       // Titel im Browser-Tab setzt die Seite selbst (Titel der Meldung).
       path: '/news/:slug',
       name: 'news-artikel',
-      component: () => import('@/pages/NewsArtikelPage.vue'),
+      component: () => import('@/pages/Fachseiten.vue'),
       meta: { titel: 'Neuigkeiten' },
     },
     {
@@ -138,8 +138,8 @@ router.afterEach((to, from) => {
   // Startseite: der ausführliche Titel aus index.html.
   const titel = to.name === 'start' ? undefined : (to.meta.titel ?? to.meta.nav)
   document.title = titel
-    ? `${titel} | Münster Money`
-    : 'Münster Money: Haushalt der Stadt Münster 2026/2027'
+    ? `${titel} | Darmstadt Money`
+    : 'Darmstadt Money: Haushalt der Stadt Darmstadt 2026/2027'
 
   if (from.matched.length === 0 || to.path === from.path) {
     if (to.hash && to.hash !== from.hash) fokussiere(to.hash.slice(1))

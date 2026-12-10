@@ -1,5 +1,6 @@
 export const kinds = {
   ausgabe: 'Laufende Mehrausgabe',
+  minderertrag: 'Laufender Minderertrag',
   sparen: 'Laufende Einsparung',
   ertrag: 'Zusätzlicher Ertrag',
   invest: 'Einmalige Investitionsauszahlung',
@@ -32,7 +33,7 @@ export function valid(m: unknown): m is Measure {
 }
 export function impact(m: Measure) {
   if (m.kind === 'invest') return { result: 0, cash: -m.amount, annual: 0 }
-  const annual = m.kind === 'ausgabe' ? -m.amount : m.amount
+  const annual = m.kind === 'ausgabe' || m.kind === 'minderertrag' ? -m.amount : m.amount
   const result = Math.sign(annual) * Math.round((Math.abs(annual) * (13 - m.month)) / 12)
   return { result, cash: result, annual }
 }

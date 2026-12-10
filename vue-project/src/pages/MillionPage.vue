@@ -4,7 +4,8 @@ import PageIntro from '@/components/ui/PageIntro.vue'
 import ChartCard from '@/components/ui/ChartCard.vue'
 import DatenTabelle from '@/components/ui/DatenTabelle.vue'
 import { euro, euroKurz, prozent } from '@/charts/format'
-import { asNumber, gruppenNamen, produkte } from '@/data/einAusgaben'
+import areas from '@/data/da-bereiche.json'
+import products from '@/data/da-produkte.json'
 
 type Position = {
   code: string
@@ -35,7 +36,7 @@ function onSlider(event: Event): void {
   sliderWert.value = Number((event.target as { value?: number }).value ?? 0)
 }
 
-const selectedYear = ref<2026 | 2027>(2026)
+const selectedYear = ref<2026 | 2027>(2027)
 
 /** Haushaltsjahr aus einem <wa-select> übernehmen. */
 function onYearSelect(event: Event): void {
@@ -45,12 +46,17 @@ function onYearSelect(event: Event): void {
 /** Alle Produkte mit Zuschussbedarf (negatives Ergebnis, Zeile 26) im gewählten Jahr. */
 const defizitProdukte = computed<Position[]>(() => {
   const jahr = selectedYear.value
-  return produkte
+  if (jahr === 2026)
+    return products
+      .map((p) => ({ code: p.code, bezeichnung: p.name, bereich: p.area, bedarf: -p.balance }))
+      .filter((p) => p.bedarf > 0)
+      .sort((a, b) => b.bedarf - a.bedarf)
+  return areas
     .map((row) => ({
-      code: row.Code,
-      bezeichnung: row.Bezeichnung,
-      bereich: gruppenNamen.get(row.Gruppe) ?? row.Gruppe,
-      bedarf: -asNumber(row[`Ergebnis_${jahr}`]),
+      code: row.code,
+      bezeichnung: row.name,
+      bereich: row.code,
+      bedarf: -(row.values['Ordentliches Ergebnis'][jahr - 2026] ?? 0),
     }))
     .filter((p) => p.bedarf > 0)
     .sort((a, b) => b.bedarf - a.bedarf)
@@ -74,8 +80,8 @@ watch([betrag, selectedYear], () => {
     const anzahl = finanzierbar.value.length
     ansage.value =
       anzahl > 0
-        ? `${euroKurz(betrag.value)}: reicht ${selectedYear.value} für ${anzahl} von ${defizitProdukte.value.length} Produkten.`
-        : `${euroKurz(betrag.value)}: reicht ${selectedYear.value} für kein ganzes Produkt.`
+        ? `${euroKurz(betrag.value)}: reicht ${selectedYear.value} für ${anzahl} von ${defizitProdukte.value.length} Aufgabenbereichen.`
+        : `${euroKurz(betrag.value)}: reicht ${selectedYear.value} für keinen ganzen Aufgabenbereich.`
   }, 500)
 })
 
@@ -100,8 +106,8 @@ onBeforeUnmount(() => clearTimeout(ansageTimer))
           :value="String(selectedYear)"
           @change="onYearSelect"
         >
-          <wa-option value="2026">2026</wa-option>
-          <wa-option value="2027">2027</wa-option>
+          <wa-option value="2026">2026 · Einzelprodukte im früheren Entwurf</wa-option>
+          <wa-option value="2027">2027 · Aufgabenbereiche</wa-option>
         </wa-select>
       </div>
       <wa-slider
@@ -124,22 +130,27 @@ onBeforeUnmount(() => clearTimeout(ansageTimer))
 
     <ChartCard
       :titel="`Das ließe sich mit ${euroKurz(betrag)} finanzieren (${selectedYear})`"
-      quelle="Haushaltsplan 2026/27, Gesamtübersicht der Erträge und Aufwendungen"
+      :quelle="
+        selectedYear === 2027
+          ? 'IKVS Darmstadt · mittelfristige Planung 2027'
+          : 'MV 2025/0018, Anlage 3 · ursprünglicher Ansatz 2026, Einzelprodukte'
+      "
     >
       <template v-if="finanzierbar.length > 0">
         <p class="fazit">
           Damit ließe sich der Zuschussbedarf von
           <strong>{{ finanzierbar.length }} von {{ defizitProdukte.length }}</strong>
-          Produkten für ein ganzes Jahr decken.
+          {{ selectedYear === 2027 ? 'Aufgabenbereichen' : 'Produkten' }} jeweils einzeln für ein
+          ganzes Jahr decken.
         </p>
         <DatenTabelle
-          :beschriftung="`Produkte, deren Zuschussbedarf ${selectedYear} mit ${euroKurz(betrag)} gedeckt wäre`"
+          :beschriftung="`Bereiche, deren Zuschussbedarf ${selectedYear} mit ${euroKurz(betrag)} gedeckt wäre`"
         >
           <thead>
             <tr>
-              <th scope="col">Produkt</th>
+              <th scope="col">Code</th>
               <th scope="col">Bezeichnung</th>
-              <th scope="col">Produktbereich</th>
+
               <th scope="col" class="mm-zahl">Zuschussbedarf</th>
               <th scope="col" class="mm-zahl">Anteil am Betrag</th>
               <th scope="col" class="mm-zahl">Wie oft?</th>
@@ -149,7 +160,7 @@ onBeforeUnmount(() => clearTimeout(ansageTimer))
             <tr v-for="p in finanzierbar" :key="p.code">
               <th scope="row">{{ p.code }}</th>
               <td>{{ p.bezeichnung }}</td>
-              <td>{{ p.bereich }}</td>
+
               <td class="mm-zahl">{{ euro(p.bedarf) }}</td>
               <td class="mm-zahl">{{ prozent(p.bedarf / betrag) }}</td>
               <td class="mm-zahl">{{ Math.floor(betrag / p.bedarf) }}×</td>
@@ -158,10 +169,10 @@ onBeforeUnmount(() => clearTimeout(ansageTimer))
         </DatenTabelle>
       </template>
       <p v-else class="fazit">
-        Dafür reicht es noch für kein ganzes Produkt.
+        Dafür reicht es noch für keinen ganzen Aufgabenbereich.
         <template v-if="guenstigstes">
-          Das günstigste, {{ guenstigstes.bezeichnung }}, braucht {{ euro(guenstigstes.bedarf) }} im
-          Jahr.
+          Der günstigste Bereich, {{ guenstigstes.bezeichnung }}, braucht
+          {{ euro(guenstigstes.bedarf) }} im Jahr.
         </template>
       </p>
     </ChartCard>

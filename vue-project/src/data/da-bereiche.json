@@ -1,0 +1,1186 @@
+[
+  {
+    "code": "01",
+    "name": "Innere Verwaltung",
+    "values": {
+      "Ordentliche Erträge": [
+        4227348,
+        4284572
+      ],
+      "Ordentliche Aufwendungen": [
+        63954139,
+        63558282
+      ],
+      "Verwaltungsergebnis": [
+        -59726791,
+        -59273710
+      ],
+      "Finanzerträge": [
+        703000,
+        703000
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        0,
+        0
+      ],
+      "Finanzergebnis": [
+        703000,
+        703000
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        4930348,
+        4987572
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        63954139,
+        63558282
+      ],
+      "Ordentliches Ergebnis": [
+        -59023791,
+        -58570710
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -59023791,
+        -58570710
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        3387998,
+        3455239
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        7450,
+        7450
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        3380548,
+        3447789
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -55643243,
+        -55122921
+      ]
+    }
+  },
+  {
+    "code": "02",
+    "name": "Sicherheit und Ordnung",
+    "values": {
+      "Ordentliche Erträge": [
+        21503315,
+        21650571
+      ],
+      "Ordentliche Aufwendungen": [
+        68668148,
+        68835971
+      ],
+      "Verwaltungsergebnis": [
+        -47164833,
+        -47185400
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        21503315,
+        21650571
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        68668148,
+        68835971
+      ],
+      "Ordentliches Ergebnis": [
+        -47164833,
+        -47185400
+      ],
+      "Außerordentliche Erträge": [
+        4500,
+        4500
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        4500,
+        4500
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -47160333,
+        -47180900
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        145337,
+        147464
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        218771,
+        222447
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -73434,
+        -74983
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -47233767,
+        -47255883
+      ]
+    }
+  },
+  {
+    "code": "03",
+    "name": "Schulträgeraufgaben",
+    "values": {
+      "Ordentliche Erträge": [
+        7599833,
+        7814893
+      ],
+      "Ordentliche Aufwendungen": [
+        80945513,
+        84144385
+      ],
+      "Verwaltungsergebnis": [
+        -73345680,
+        -76329492
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        7599833,
+        7814893
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        80945513,
+        84144385
+      ],
+      "Ordentliches Ergebnis": [
+        -73345680,
+        -76329492
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -73345680,
+        -76329492
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        835000,
+        935000
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        300,
+        300
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        834700,
+        934700
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -72510980,
+        -75394792
+      ]
+    }
+  },
+  {
+    "code": "04",
+    "name": "Kultur und Wissenschaft",
+    "values": {
+      "Ordentliche Erträge": [
+        11150332,
+        11433572
+      ],
+      "Ordentliche Aufwendungen": [
+        49144845,
+        50649481
+      ],
+      "Verwaltungsergebnis": [
+        -37994513,
+        -39215909
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        599630,
+        573940
+      ],
+      "Finanzergebnis": [
+        -599630,
+        -573940
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        11150332,
+        11433572
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        49744475,
+        51223421
+      ],
+      "Ordentliches Ergebnis": [
+        -38594143,
+        -39789849
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -38594143,
+        -39789849
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        786831,
+        902161
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -786831,
+        -902161
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -39380974,
+        -40692010
+      ]
+    }
+  },
+  {
+    "code": "05",
+    "name": "Soziale Leistungen",
+    "values": {
+      "Ordentliche Erträge": [
+        127997098,
+        129962712
+      ],
+      "Ordentliche Aufwendungen": [
+        211147271,
+        209102654
+      ],
+      "Verwaltungsergebnis": [
+        -83150173,
+        -79139942
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        127997098,
+        129962712
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        211147271,
+        209102654
+      ],
+      "Ordentliches Ergebnis": [
+        -83150173,
+        -79139942
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -83150173,
+        -79139942
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        4250,
+        4250
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -4250,
+        -4250
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -83154423,
+        -79144192
+      ]
+    }
+  },
+  {
+    "code": "06",
+    "name": "Kinder-/Jugend- und Familienhilfe",
+    "values": {
+      "Ordentliche Erträge": [
+        40641761,
+        39682203
+      ],
+      "Ordentliche Aufwendungen": [
+        217870105,
+        222534691
+      ],
+      "Verwaltungsergebnis": [
+        -177228344,
+        -182852488
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        40641761,
+        39682203
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        217870105,
+        222534691
+      ],
+      "Ordentliches Ergebnis": [
+        -177228344,
+        -182852488
+      ],
+      "Außerordentliche Erträge": [
+        0,
+        0
+      ],
+      "Außerordentliche Aufwendungen": [
+        0,
+        0
+      ],
+      "Außerordentliches Ergebnis": [
+        0,
+        0
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -177228344,
+        -182852488
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        1361990,
+        1389201
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -1361990,
+        -1389201
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -178590334,
+        -184241689
+      ]
+    }
+  },
+  {
+    "code": "07",
+    "name": "Gesundheitsdienste",
+    "values": {
+      "Ordentliche Erträge": [
+        565081,
+        575111
+      ],
+      "Ordentliche Aufwendungen": [
+        17049919,
+        17309614
+      ],
+      "Verwaltungsergebnis": [
+        -16484838,
+        -16734503
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        565081,
+        575111
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        17049919,
+        17309614
+      ],
+      "Ordentliches Ergebnis": [
+        -16484838,
+        -16734503
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -16484838,
+        -16734503
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -16484838,
+        -16734503
+      ]
+    }
+  },
+  {
+    "code": "08",
+    "name": "Sportförderung",
+    "values": {
+      "Ordentliche Erträge": [
+        7937172,
+        7966492
+      ],
+      "Ordentliche Aufwendungen": [
+        25153206,
+        25434400
+      ],
+      "Verwaltungsergebnis": [
+        -17216034,
+        -17467908
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        1735230,
+        1672770
+      ],
+      "Finanzergebnis": [
+        -1735230,
+        -1672770
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        7937172,
+        7966492
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        26888436,
+        27107170
+      ],
+      "Ordentliches Ergebnis": [
+        -18951264,
+        -19140678
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -18951264,
+        -19140678
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        0,
+        0
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        1154446,
+        1161287
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -1154446,
+        -1161287
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -20105710,
+        -20301965
+      ]
+    }
+  },
+  {
+    "code": "09",
+    "name": "Räumliche Planung und Entwicklung, Geoinformation",
+    "values": {
+      "Ordentliche Erträge": [
+        868034,
+        746697
+      ],
+      "Ordentliche Aufwendungen": [
+        13887146,
+        13673137
+      ],
+      "Verwaltungsergebnis": [
+        -13019112,
+        -12926440
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        868034,
+        746697
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        13887146,
+        13673137
+      ],
+      "Ordentliches Ergebnis": [
+        -13019112,
+        -12926440
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -13019112,
+        -12926440
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        2550,
+        2550
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -2550,
+        -2550
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -13021662,
+        -12928990
+      ]
+    }
+  },
+  {
+    "code": "10",
+    "name": "Bauen und Wohnen",
+    "values": {
+      "Ordentliche Erträge": [
+        2466456,
+        2458396
+      ],
+      "Ordentliche Aufwendungen": [
+        8428256,
+        9679434
+      ],
+      "Verwaltungsergebnis": [
+        -5961800,
+        -7221038
+      ],
+      "Finanzerträge": [
+        75410,
+        75410
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        75410,
+        75410
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        2541866,
+        2533806
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        8428256,
+        9679434
+      ],
+      "Ordentliches Ergebnis": [
+        -5886390,
+        -7145628
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -5886390,
+        -7145628
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        50,
+        50
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -50,
+        -50
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -5886440,
+        -7145678
+      ]
+    }
+  },
+  {
+    "code": "11",
+    "name": "Ver- und Entsorgung",
+    "values": {
+      "Ordentliche Erträge": [
+        48160740,
+        48160530
+      ],
+      "Ordentliche Aufwendungen": [
+        37075652,
+        37178012
+      ],
+      "Verwaltungsergebnis": [
+        11085088,
+        10982518
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        48160740,
+        48160530
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        37075652,
+        37178012
+      ],
+      "Ordentliches Ergebnis": [
+        11085088,
+        10982518
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        11085088,
+        10982518
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        1906125,
+        2026111
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        3891213,
+        3908629
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -1985088,
+        -1882518
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        9100000,
+        9100000
+      ]
+    }
+  },
+  {
+    "code": "12",
+    "name": "Verkehrsflächen und -anlagen/ÖPNV",
+    "values": {
+      "Ordentliche Erträge": [
+        5118495,
+        4934588
+      ],
+      "Ordentliche Aufwendungen": [
+        86052101,
+        91757879
+      ],
+      "Verwaltungsergebnis": [
+        -80933606,
+        -86823291
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        5118495,
+        4934588
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        86052101,
+        91757879
+      ],
+      "Ordentliches Ergebnis": [
+        -80933606,
+        -86823291
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -80933606,
+        -86823291
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        359410,
+        366599
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        39054,
+        39185
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        320356,
+        327414
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -80613250,
+        -86495877
+      ]
+    }
+  },
+  {
+    "code": "13",
+    "name": "Natur- und Landschaftspflege",
+    "values": {
+      "Ordentliche Erträge": [
+        5033916,
+        5124560
+      ],
+      "Ordentliche Aufwendungen": [
+        26274727,
+        26394273
+      ],
+      "Verwaltungsergebnis": [
+        -21240811,
+        -21269713
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        5033916,
+        5124560
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        26274727,
+        26394273
+      ],
+      "Ordentliches Ergebnis": [
+        -21240811,
+        -21269713
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -21240811,
+        -21269713
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        34005,
+        34685
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        257333,
+        262270
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -223328,
+        -227585
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -21464139,
+        -21497298
+      ]
+    }
+  },
+  {
+    "code": "14",
+    "name": "Umweltschutz",
+    "values": {
+      "Ordentliche Erträge": [
+        235986,
+        239209
+      ],
+      "Ordentliche Aufwendungen": [
+        5835211,
+        7254577
+      ],
+      "Verwaltungsergebnis": [
+        -5599225,
+        -7015368
+      ],
+      "Finanzerträge": [
+        null,
+        null
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Finanzergebnis": [
+        null,
+        null
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        235986,
+        239209
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        5835211,
+        7254577
+      ],
+      "Ordentliches Ergebnis": [
+        -5599225,
+        -7015368
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        -5599225,
+        -7015368
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        100,
+        100
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -100,
+        -100
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        -5599325,
+        -7015468
+      ]
+    }
+  },
+  {
+    "code": "15",
+    "name": "Wirtschaft und Tourismus",
+    "values": {
+      "Ordentliche Erträge": [
+        1025018,
+        1021940
+      ],
+      "Ordentliche Aufwendungen": [
+        8655407,
+        8648289
+      ],
+      "Verwaltungsergebnis": [
+        -7630389,
+        -7626349
+      ],
+      "Finanzerträge": [
+        18232000,
+        12732000
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        90740,
+        85310
+      ],
+      "Finanzergebnis": [
+        18141260,
+        12646690
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        19257018,
+        13753940
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        8746147,
+        8733599
+      ],
+      "Ordentliches Ergebnis": [
+        10510871,
+        5020341
+      ],
+      "Außerordentliche Erträge": [
+        null,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        null,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        null,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        10510871,
+        5020341
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        null,
+        null
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        85412,
+        87107
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        -85412,
+        -87107
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        10425459,
+        4933234
+      ]
+    }
+  },
+  {
+    "code": "16",
+    "name": "Allgemeine Finanzwirtschaft",
+    "values": {
+      "Ordentliche Erträge": [
+        682860221,
+        719403111
+      ],
+      "Ordentliche Aufwendungen": [
+        73942588,
+        78144780
+      ],
+      "Verwaltungsergebnis": [
+        608917633,
+        641258331
+      ],
+      "Finanzerträge": [
+        4213500,
+        4211500
+      ],
+      "Zinsen und ähnliche Aufwendungen": [
+        24906385,
+        28395470
+      ],
+      "Finanzergebnis": [
+        -20692885,
+        -24183970
+      ],
+      "Gesamtbetrag der ordentlichen Erträge": [
+        687073721,
+        723614611
+      ],
+      "Gesamtbetrag der ordentlichen Aufwendungen": [
+        98848973,
+        106540250
+      ],
+      "Ordentliches Ergebnis": [
+        588224748,
+        617074361
+      ],
+      "Außerordentliche Erträge": [
+        0,
+        null
+      ],
+      "Außerordentliche Aufwendungen": [
+        0,
+        null
+      ],
+      "Außerordentliches Ergebnis": [
+        0,
+        null
+      ],
+      "Jahresergebnis vor internen Leistungsbeziehungen": [
+        588224748,
+        617074361
+      ],
+      "Erlöse aus internen Leistungsbeziehungen": [
+        3018000,
+        3018000
+      ],
+      "Kosten der internen Leistungsbeziehungen": [
+        1876125,
+        1996111
+      ],
+      "Ergebnis der internen Leistungsbeziehungen": [
+        1141875,
+        1021889
+      ],
+      "Jahresergebnis nach internen Leistungsbeziehungen": [
+        589366623,
+        618096250
+      ]
+    }
+  }
+]

@@ -169,3 +169,93 @@ wa-page > main {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: var(--wa-space-l);
 }
+.da-catalog {
+  padding-block: 2rem;
+  color: #17294a;
+}
+.da-catalog h1 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  max-width: 22ch;
+}
+.da-catalog h2 {
+  margin-top: 1.7rem;
+}
+.kicker {
+  color: #315d77;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.lead {
+  font-size: 1.18rem;
+  max-width: 62ch;
+}
+.tiles,
+.keyfig,
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1.25rem 0;
+}
+.tiles a,
+.keyfig article,
+.hero-actions a {
+  padding: 1rem 1.3rem;
+  background: #fff;
+  border: 1px solid #c7d7e3;
+  border-radius: 10px;
+}
+.hero-actions a:first-child {
+  background: #123d68;
+  color: white;
+}
+.keyfig article {
+  flex: 1;
+  min-width: 170px;
+}
+.keyfig strong,
+.keyfig span {
+  display: block;
+}
+.keyfig strong {
+  font-size: 1.8rem;
+}
+.da-catalog select,
+.da-catalog input,
+.da-catalog button {
+  font: inherit;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #899eb0;
+  border-radius: 5px;
+}
+.da-catalog label {
+  display: inline-grid;
+  gap: 0.3rem;
+  margin: 0 0.8rem 0.8rem 0;
+}
+.da-scroll {
+  overflow: auto;
+}
+.da-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.da-scroll td,
+.da-scroll th {
+  padding: 0.5rem;
+  border-bottom: 1px solid #d5dee3;
+  text-align: left;
+}
+.da-catalog small {
+  display: block;
+}
+.da-catalog svg {
+  max-width: 100%;
+  height: auto;
+}
+.da-catalog a:focus-visible,
+.da-catalog button:focus-visible {
+  outline: 3px solid #1864a2;
+}

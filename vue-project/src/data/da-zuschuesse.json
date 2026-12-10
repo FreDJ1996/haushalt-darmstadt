@@ -1,0 +1,3035 @@
+[
+  {
+    "area": "01",
+    "produkt": "111000",
+    "wert": 1280.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111000",
+    "wert": 5100.0,
+    "name": "Soziale Projekte",
+    "zweck": "Pauschalmittel Dezernat II, Büro für Sozialplanung",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111000",
+    "wert": 12500.0,
+    "name": "verschiedene Empfänger",
+    "zweck": "Bürgerhaushalt - städt. Fördermittel (MV2024/0052)",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111070",
+    "wert": 7000.0,
+    "name": "Karneval-Umzüge TSG und AEWG",
+    "zweck": "Karneval-Umzüge TSG und AEWG",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111120",
+    "wert": 500.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111120",
+    "wert": 10000.0,
+    "name": "Städtepartnerschaft",
+    "zweck": "Förderung von Reisen in die Partnerstädte",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111120",
+    "wert": 45000.0,
+    "name": "Städtepartnerschaft",
+    "zweck": "Projektförderung internationale Beziehungen",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111140",
+    "wert": 600.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111150",
+    "wert": 250.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111170",
+    "wert": 843300.0,
+    "name": "Digitalstadt GmbH",
+    "zweck": "Projekt \"Digitalstadt Darmstadt\"",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111170",
+    "wert": 109000.0,
+    "name": "TU Darmstadt",
+    "zweck": "Trassennutzung",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 450.0,
+    "name": "AG Darmstädter Frauenverbände",
+    "zweck": "AG Darmstädter Frauenverbände",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 620.0,
+    "name": "Mathilde Frauenzeitung",
+    "zweck": "Mathilde Frauenzeitung",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 800.0,
+    "name": "Frauenhaus Darmstadt e. V. (bis 2020 Deutscher Frauenring)",
+    "zweck": "Frauenhaus Darmstadt e. V. (bis 2020 Deutscher Frauenring)",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 850.0,
+    "name": "Frauengruppe Papatya",
+    "zweck": "Frauengruppe Papatya",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 850.0,
+    "name": "Horizont e. V.",
+    "zweck": "Horizont e. V.",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 1500.0,
+    "name": "Luise-Büchner-Bibliothek",
+    "zweck": "Luise-Büchner-Bibliothek",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 6000.0,
+    "name": "Hausfrauenbund DA",
+    "zweck": "Zuschuss an den Hausfrauenbund DA",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 11760.0,
+    "name": "Frauenkulturzentrum",
+    "zweck": "Frauenkulturzentrum e. V. (Nebenkosten Kyritzschule & Projektkosten)",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 13970.0,
+    "name": "Familien Willkommen",
+    "zweck": "Familien Willkommen",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 20450.0,
+    "name": "Baff Koop. Frauen",
+    "zweck": "Kooperation Frauen e. V. (Nebenkosten Kyritzschule & Projektkosten)",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 88810.0,
+    "name": "Wildwasser e.V.",
+    "zweck": "Wildwasser e. V.",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 141831.0,
+    "name": "sefo_Femkom e.V.",
+    "zweck": "sefo_Femkom e.V. (Betriebskostenzuschuss)",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 148000.0,
+    "name": "Pro Familia",
+    "zweck": "Zuschuss an Pro Familia",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111410",
+    "wert": 375175.0,
+    "name": "Frauenhaus",
+    "zweck": "Zuschuss an das Frauenhaus (Vertrag)",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 250.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 2600.0,
+    "name": "Projekte der Erinnerungsarbeit",
+    "zweck": "Erinnerungsarbeit (MV2010_0357)",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 10000.0,
+    "name": "Diverse Träger auf Antrag",
+    "zweck": "Diverse Projekte",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 20000.0,
+    "name": "Dauerausstellung Sinti & Roma",
+    "zweck": "Dauerausstellung Sinti und Roma (MV 2023_0129)",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 30000.0,
+    "name": "DA für Neubürger*innen",
+    "zweck": "DA für Neubürger*innen",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 50000.0,
+    "name": "Netzwerk \"Prävention und Deradikalisierung\"",
+    "zweck": "Netzwerk Prävention und Deradikalisierung",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 50000.0,
+    "name": "WIR-Projekt I",
+    "zweck": "WIR Modellprojekt Flucht/Asyl Neubürger",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 68800.0,
+    "name": "Integrationsprojekte",
+    "zweck": "Aktion WoDa, MSO etc.",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 72500.0,
+    "name": "WIR-Projekt II",
+    "zweck": "WIR Modellporjekt DaMaD",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 115000.0,
+    "name": "Migrationsberatungsstellen",
+    "zweck": "MBE Stellen (MV2017_0326)",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 122411.0,
+    "name": "Kinderbetreuung bei Integrationskursen",
+    "zweck": "Kinderbetreuung bei Integrationskursen",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 150000.0,
+    "name": "DRK",
+    "zweck": "Willkommensinitiative Darmstadt - Sprachmittler",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "01",
+    "produkt": "111420",
+    "wert": 177390.0,
+    "name": "Träger von Projekten für Demokratieförderung",
+    "zweck": "Demokratie Leben",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122010",
+    "wert": 400.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122040",
+    "wert": 2130.0,
+    "name": "EB IDA",
+    "zweck": "Erbbauzins",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122040",
+    "wert": 2500.0,
+    "name": "Tierschutzverein Darmstadt",
+    "zweck": "Quarantänenstation",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122040",
+    "wert": 7500.0,
+    "name": "Tierschutzverein Darmstadt",
+    "zweck": "Katzenkastration",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122040",
+    "wert": 168870.0,
+    "name": "Tierschutzverein Darmstadt",
+    "zweck": "Allgemeiner Zuschuss",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122070",
+    "wert": 200.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122090",
+    "wert": 350.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122310",
+    "wert": 200.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122410",
+    "wert": 200.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122420",
+    "wert": 1800.0,
+    "name": "Hessische Tierseuchenkasse",
+    "zweck": "Tierkörperbeseitigung",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122420",
+    "wert": 5000.0,
+    "name": "Tierschutzverein Darmstadt/Tierhilfeverein Kellerranch",
+    "zweck": "Unterbringung sichergestellte Tiere",
+    "bindung": "ja",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122420",
+    "wert": 18600.0,
+    "name": "Tiernahrung Freund GbR",
+    "zweck": "Sammelstelle f. Tierkadaver",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "122480",
+    "wert": 40000.0,
+    "name": "Verbraucherzentrale Hessen e.V.",
+    "zweck": "Verbraucherzentrale",
+    "bindung": "nein",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "126010",
+    "wert": 1000.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "126010",
+    "wert": 1500.0,
+    "name": "Stadtkreisfeuerwehrverband",
+    "zweck": "Geschäftskostenzuschuss",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "126010",
+    "wert": 1600.0,
+    "name": "Diverse",
+    "zweck": "Erstattung Auslage Führerschein",
+    "bindung": "ja (gesetzl.)",
+    "seite": 1
+  },
+  {
+    "area": "02",
+    "produkt": "126010",
+    "wert": 4350.0,
+    "name": "Freiwillige Feuerwehr",
+    "zweck": "Geschäftskostenzuschuss",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "02",
+    "produkt": "126010",
+    "wert": 30000.0,
+    "name": "Diverse",
+    "zweck": "Erstattung Lohnkosten Einsätzen FF",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "211010",
+    "wert": 55000.0,
+    "name": "Gastschulbeiträge Grundschulen",
+    "zweck": "Gastschulbeiträge Grundschulen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "211010",
+    "wert": 155000.0,
+    "name": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "zweck": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "216010",
+    "wert": 3100.0,
+    "name": "Gastschulbeiträge Haupt- und Realschulen",
+    "zweck": "Gastschulbeiträge Haupt- und Realschulen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "216010",
+    "wert": 85000.0,
+    "name": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "zweck": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "217010",
+    "wert": 7000.0,
+    "name": "Gastschulbeiträge Gymnasien",
+    "zweck": "Gastschulbeiträge Gymnasien",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "217010",
+    "wert": 825000.0,
+    "name": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "zweck": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "218010",
+    "wert": 1250000.0,
+    "name": "Gastschulbeiträge Gesamtschulen",
+    "zweck": "Gastschulbeiträge Gesamtschulen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "218010",
+    "wert": 72000.0,
+    "name": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "zweck": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "221010",
+    "wert": 50000.0,
+    "name": "Gastschulbeiträge Förderschulen",
+    "zweck": "Gastschulbeiträge Förderschulen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "221010",
+    "wert": 145000.0,
+    "name": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "zweck": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "231010",
+    "wert": 200000.0,
+    "name": "Gastschulbeiträge Berufsschulen",
+    "zweck": "Gastschulbeiträge Berufsschulen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "231010",
+    "wert": 130000.0,
+    "name": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "zweck": "Erstattung nach dem Ersatzschulfinanzierungsgesetz",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "243000",
+    "wert": 420.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "243010",
+    "wert": 558000.0,
+    "name": "Träger",
+    "zweck": "an Träger f. Essensausgabe",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "243010",
+    "wert": 11300000.0,
+    "name": "Schulkindbetreuung",
+    "zweck": "Ausbau Ganztagsplätzen",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "03",
+    "produkt": "243030",
+    "wert": 42000.0,
+    "name": "Land Hessen",
+    "zweck": "zur Beschaffung von Unterrichtsfilmen",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "251010",
+    "wert": 87020.0,
+    "name": "Deutsche Akademie für Sprache und Dichtung",
+    "zweck": "Zuschüsse an Deutsche Akademie für Sprache und Dichtung",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 1170.0,
+    "name": "Freie Kulturinitiativen",
+    "zweck": "Zuschüsse freie Kulturinitiativen",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 1760.0,
+    "name": "Künstlerhaus Ziegelhütte e.V.",
+    "zweck": "Künstlerhaus Ziegelhütte e.V.",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 2100.0,
+    "name": "Illustratoren Darmstadt",
+    "zweck": "Illustratoren Darmstadt",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 4000.0,
+    "name": "Atelierhäuser",
+    "zweck": "Zuschuss zu Veranstaltungen Atelierhäuser",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 5500.0,
+    "name": "BBK Darmstadt",
+    "zweck": "Zuschuss BBK Darmstadt",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 7200.0,
+    "name": "Künstlerbahnhof Wixhausen",
+    "zweck": "Zuschuss Künstlerbahnhof Wixhausen",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 8000.0,
+    "name": "Atelierhaus Vahle",
+    "zweck": "Atelierhaus Vahle",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 14036.0,
+    "name": "Darmstädter Tage der Fotografie e.V.",
+    "zweck": "Zuschuss Darmstädter Tage der Fotografie",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 15925.0,
+    "name": "Deutsche Werkbund-Akademie",
+    "zweck": "Deutsche Werkbund-Akademie",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 19500.0,
+    "name": "Verein für internationale Waldkunst",
+    "zweck": "Verein für internationale Waldkunst",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 20000.0,
+    "name": "Hessen-Design e.V.",
+    "zweck": "Hessen-Design e.V.",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 20000.0,
+    "name": "World Design Com",
+    "zweck": "World Design Com",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 49860.0,
+    "name": "Darmstädter Sezession",
+    "zweck": "Darmstädter Sezession",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 64966.0,
+    "name": "Kunstarchiv e. V.",
+    "zweck": "Kunstarchiv e. V.",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 80000.0,
+    "name": "Institut für Neue Technische Form e. V.",
+    "zweck": "Institut für Neue Technische Form e. V.",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252010",
+    "wert": 200000.0,
+    "name": "Kunstverein Darmstadt e.V.",
+    "zweck": "Kunstverein Darmstadt e.V.",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252020",
+    "wert": 1660.0,
+    "name": "Historischer Verein für Hessen",
+    "zweck": "Zuschuss an \"Historischer Verein für Hessen\"",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "252020",
+    "wert": 2500.0,
+    "name": "Land Hessen",
+    "zweck": "Bücherkäufe Staatsarciv",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "253010",
+    "wert": 688413.0,
+    "name": "EAD",
+    "zweck": "Verlustabdeckung Vivarium",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 6000.0,
+    "name": "Land Hessen",
+    "zweck": "Zuweisungen für Hessische Theatertage",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 15000.0,
+    "name": "Hessische Theaterkommission",
+    "zweck": "Umlage Hessische Theaterkommission",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 21787400.0,
+    "name": "Land Hessen",
+    "zweck": "Zuweisung an Land Hessen für das Staatstheater",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 4000.0,
+    "name": "Theater Quarantäne",
+    "zweck": "Theater Quarantäne",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 7000.0,
+    "name": "Projekt Jugend und Theater",
+    "zweck": "Projekt Jugend und Theater",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 8000.0,
+    "name": "Projektkostenzuschuss an Diverse auf Antrag",
+    "zweck": "Projektkostenzuschuss an Diverse auf Antrag",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 8000.0,
+    "name": "Theater Curioso",
+    "zweck": "Theater Curioso",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 8500.0,
+    "name": "Trägerverein Freie Szene e.V. f. Hausmeister",
+    "zweck": "Trägerverein Freie Szene e.V. f. Hausmeister",
+    "bindung": "ja",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 12000.0,
+    "name": "Theater Lakritz",
+    "zweck": "Theater Lakritz",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 13500.0,
+    "name": "Kabarett Kabbaratz",
+    "zweck": "Kabarett Kabbaratz",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 16000.0,
+    "name": "Forum für Dramatische Künste",
+    "zweck": "Forum für Dramatische Künste",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 20000.0,
+    "name": "Theater im Pädagog",
+    "zweck": "Theater im Pädagog",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 21000.0,
+    "name": "KW 8 e.V.",
+    "zweck": "KW 8 e.V.",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 22000.0,
+    "name": "Theater Transit GbR",
+    "zweck": "Theater Transit GbR",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 25000.0,
+    "name": "Kindertheater - Die Stromer",
+    "zweck": "Kindertheater - Die Stromer",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 25000.0,
+    "name": "Theaterlabor",
+    "zweck": "Theaterlabor",
+    "bindung": "nein",
+    "seite": 2
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 25000.0,
+    "name": "sonstige Theater",
+    "zweck": "sonstige Theater",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 35000.0,
+    "name": "HoffArt e.V.",
+    "zweck": "HoffArt e.V.",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 38000.0,
+    "name": "HalbNeun Theater",
+    "zweck": "HalbNeun Theater",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 39300.0,
+    "name": "Trägerverein Freie Szene e.V.",
+    "zweck": "Trägerverein Freie Szene e.V.",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "261010",
+    "wert": 88500.0,
+    "name": "Freie Szene Darmstadt e.V.",
+    "zweck": "Freie Szene Darmstadt e.V.",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262010",
+    "wert": 200.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 820.0,
+    "name": "Sängerbund",
+    "zweck": "Sängerbund",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 1500.0,
+    "name": "Bessunger Kammerorchester",
+    "zweck": "Bessunger Kammerorchester",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 1500.0,
+    "name": "Kammersinfonieorchester",
+    "zweck": "Kammersinfonieorchester",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 1500.0,
+    "name": "Diverse Musikvereine",
+    "zweck": "kulturelle Jugendarbeit",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 1500.0,
+    "name": "Jugend musiziert Darmstadt",
+    "zweck": "Jugend musiziert Darmstadt",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 2000.0,
+    "name": "Jugendkulturmark",
+    "zweck": "Jugendkulturmark",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 2550.0,
+    "name": "Ev. Paulusgemeinde",
+    "zweck": "Ev. Paulusgemeinde",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 3000.0,
+    "name": "Verschiedene Chöre",
+    "zweck": "Unsere Chöre singen (2025, 2028), alle drei Jahre",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 3500.0,
+    "name": "Förderung Kirchenmusik",
+    "zweck": "Förderung Kirchenmusik",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 4000.0,
+    "name": "Bach-Chor",
+    "zweck": "Bach-Chor",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 4000.0,
+    "name": "Christoph-Graupner Gesellschaft",
+    "zweck": "Christoph-Graupner Gesellschaft",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 4000.0,
+    "name": "Jetzt Musik e.V.",
+    "zweck": "Jetzt Musik e.V.",
+    "bindung": "ja",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 4700.0,
+    "name": "Jazzclub Darmstadt",
+    "zweck": "Jazzclub Darmstadt",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 7000.0,
+    "name": "Darmstädter Giterrentage",
+    "zweck": "Darmstädter Giterrentage",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 7500.0,
+    "name": "Hessischer Sängerbund",
+    "zweck": "Hessischer Sängerbund",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 8130.0,
+    "name": "Freunde der Kammerkonzerte",
+    "zweck": "Freunde der Kammerkonzerte",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 8500.0,
+    "name": "Verein zur Förderung des zeitgenössischen Jazz",
+    "zweck": "Verein zur Förderung des zeitgenössischen Jazz",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 10000.0,
+    "name": "Live At Bedroomdisco e.V.",
+    "zweck": "Live At Bedroomdisco e.V.",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 15900.0,
+    "name": "Chopin-Gesellschaft",
+    "zweck": "Chopin-Gesellschaft",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 22100.0,
+    "name": "Institut für Neue Musik und Musikerziehung",
+    "zweck": "Institut für Neue Musik und Musikerziehung",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 25000.0,
+    "name": "Musik-Büro Wixhausen",
+    "zweck": "Musik-Büro Wixhausen",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 30680.0,
+    "name": "Kammermusik und Jugendkonzertreihe",
+    "zweck": "Zuschüsse Kammermusik und Jugendkonzertreihe",
+    "bindung": "ja",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 34000.0,
+    "name": "Kulturverein Darmstadt",
+    "zweck": "Kulturverein Darmstadt",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "262020",
+    "wert": 70000.0,
+    "name": "Konzertchor Darmstadt (inkl. Miete Achteckhaus)",
+    "zweck": "Konzertchor Darmstadt (inkl. Miete Achteckhaus)",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "271080",
+    "wert": 20000.0,
+    "name": "Diverse Institute",
+    "zweck": "Prüf.-Geb. Einbürgerungstest, Sprache",
+    "bindung": "ja",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "272080",
+    "wert": 400.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "272080",
+    "wert": 2900.0,
+    "name": "Eigenbetrieb Immobilienmanagment Darmstadt (IDA)",
+    "zweck": " ",
+    "bindung": "Fehlplanung, wird über Schwebeliste korrigiert",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "272080",
+    "wert": 3000.0,
+    "name": "Eigenbetrieb Immobilienmanagment Darmstadt (IDA)",
+    "zweck": "Zweigstelle Stadtbibliothek Kranichstein, anteilige Kosten Schulhausmeister",
+    "bindung": "ja",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281000",
+    "wert": 1000.0,
+    "name": "Kulturprojekte",
+    "zweck": "Bezuschussung diverser Projekte (Ausstellungsveranstaltungen)",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281000",
+    "wert": 3000.0,
+    "name": "Kulturprojekte",
+    "zweck": "Bezuschussung diverser Projekte (kulturelle Veranstalltungen übriger Bereich)",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281000",
+    "wert": 3000.0,
+    "name": "Kulturprojekte",
+    "zweck": "Bezuschussung diverser Projekte (Mietkostenzuschüsse)",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281000",
+    "wert": 12000.0,
+    "name": "Rope e.V. Fachstelle",
+    "zweck": "Mausoleum Rosenhöhe/Kulturstiftung",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281000",
+    "wert": 21700.0,
+    "name": "Kultur einer Digitalstadt",
+    "zweck": "Kultur einer Digitalstadt",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 140.0,
+    "name": "Ev. Kirchengemeinde Wixhausen",
+    "zweck": "Ev. Kirchengemeinde Wixhausen",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 450.0,
+    "name": "Ev. Kirchengemeinde Wixhausen",
+    "zweck": "Zuschüsse Ev. Kirchengemeinde Wixhausen",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 630.0,
+    "name": "Deutsch-Ungarische Gesellschaft",
+    "zweck": "Deutsch-Ungarische Gesellschaft",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 700.0,
+    "name": "Luise-Büchner-Gesellschaft",
+    "zweck": "Preisverleihung (Luise-Büchner-Gesellschaft)",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1030.0,
+    "name": "Wedekind Forschungsstelle",
+    "zweck": "Wedekind Forschungsstelle",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1050.0,
+    "name": "Elisabeth Langgässer Gesellschaft",
+    "zweck": "Elisabeth Langgässer Gesellschaft",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1060.0,
+    "name": "Hess. Literaturfreunde",
+    "zweck": "Hess. Literaturfreunde",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1260.0,
+    "name": "Luise-Büchner-Bibliothek",
+    "zweck": "Luise-Büchner-Bibliothek",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1480.0,
+    "name": "Deutsch-Bulgarische Gesellschaft",
+    "zweck": "Deutsch-Bulgarische Gesellschaft",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1600.0,
+    "name": "Preisverleihung Herman-Kesten-Preis",
+    "zweck": "Preisverleihung Herman-Kesten-Preis",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1600.0,
+    "name": "Societa Dante Alighieri",
+    "zweck": "Societa Dante Alighieri",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 1990.0,
+    "name": "Ehrenamt für Darmstadt",
+    "zweck": "Ehrenamt für Darmstadt",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 2020.0,
+    "name": "Institut der Praxis der Philosophie e.V.",
+    "zweck": "Institut der Praxis der Philosophie e.V.",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 2200.0,
+    "name": "Heimatveranstaltungen",
+    "zweck": "Zuschüsse Heimatveranstaltungen",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 2800.0,
+    "name": "Deutsch-Indische Gesellschaft",
+    "zweck": "Deutsch-Indische Gesellschaft",
+    "bindung": "nein",
+    "seite": 3
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 3780.0,
+    "name": "Eberstädter Bürgerverein",
+    "zweck": "Zuschüsse Eberstädter Bürgerverein \"Erbbauzins für ..\"",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 6000.0,
+    "name": "Foto-Club Darmstadt",
+    "zweck": "Foto-Club Darmstadt",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 9000.0,
+    "name": "Deutsch-Baltische Gesellschaft",
+    "zweck": "Deutsch-Baltische Gesellschaft",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 9000.0,
+    "name": "prima e.V.",
+    "zweck": "prima e.V.",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 22600.0,
+    "name": "Liberale Synagoge",
+    "zweck": "Liberale Synagoge, f. Aufsichtsdienst u. Reinigung",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 25000.0,
+    "name": "P.E.N. Zenturm",
+    "zweck": "Jahrestagung 2025 (P.E.N. Zenturm)",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 45000.0,
+    "name": "Eisenbahnmuseum Darmstadt-Kranichstein",
+    "zweck": "Eisenbahnmuseum Darmstadt-Kranichstein",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 67030.0,
+    "name": "P.E.N. Zentrum",
+    "zweck": "P.E.N. Zentrum",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 115000.0,
+    "name": "Trägerverein Bessunger Knabenschule",
+    "zweck": "Zuschuss Trägerverein Bessunger Knabenschule",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 173800.0,
+    "name": "Verein Schlossmuseum",
+    "zweck": "Zuschüsse Verein Schlossmuseum",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 321300.0,
+    "name": "Centralstation",
+    "zweck": "Zuschuss Kulturarbeit Centralstation",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "281010",
+    "wert": 652000.0,
+    "name": "Centralstation",
+    "zweck": "Zuschuss an Centralstation",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "291010",
+    "wert": 2600.0,
+    "name": "Gesellschaft für christlich-jüdische Zusammenarbeit",
+    "zweck": "Zuschüsse a.d.Gesell. für christlich-jüdische Zusammenarbeit",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "291010",
+    "wert": 12000.0,
+    "name": "Stadtkirche Darmstadt",
+    "zweck": "Kulturarbeit Stadtkirche Darmstadt",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "04",
+    "produkt": "291010",
+    "wert": 270000.0,
+    "name": "Jüdische Gemeinde Darmstadt",
+    "zweck": "Jüdische Gemeinde Darmstadt",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "312020",
+    "wert": 25000.0,
+    "name": "Schuldnerberatung Caritas",
+    "zweck": "Vorbereitende Schuldnerberatung",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "312040",
+    "wert": 5880.0,
+    "name": "Alkohol- und Suchtselbsthilfe e.V.",
+    "zweck": "Alkohol- und Suchtselbsthilfe e.V.",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "312040",
+    "wert": 24053.0,
+    "name": "Rope e.V. Fachstelle",
+    "zweck": "Fachstelle Suchtprävention",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "312040",
+    "wert": 1296800.0,
+    "name": "Diakonisches Werk und Caritasverband",
+    "zweck": "Scentral und Suchtberatung",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 3296.0,
+    "name": "Tonband- und Stereofreunde",
+    "zweck": "Tonband- und Stereofreunde",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 5980.0,
+    "name": "Gehörlosenverband",
+    "zweck": "Gehörlosenverband",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 10000.0,
+    "name": "Bahnhofsmission",
+    "zweck": "Bahnhofsmission",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 13850.0,
+    "name": "Horizont e.V. (Projektkostenzuschuss)",
+    "zweck": "Oya Prostituiertenberatung",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 18150.0,
+    "name": "Seniorentreff Heimstättensiedlung",
+    "zweck": "Seniorentreff Heimstättensiedlung",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 58566.0,
+    "name": "Soziale Projekte",
+    "zweck": "Sozialraumorientierte Mikroprojekte",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 76135.0,
+    "name": "Menschenskinder e.V.",
+    "zweck": "Menschenskinder - Werkstatt für Familienkultur",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 29630.0,
+    "name": "AWO Nord/Heiner-Lehr-Zentrum",
+    "zweck": "AWO Nord/Heiner-Lehr-Zentrum",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 3420.0,
+    "name": "Seniorenrat Darmstadt",
+    "zweck": "Seniorenrat Darmstadt",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 80000.0,
+    "name": "DemenzForum Da",
+    "zweck": "DemenzForum Da",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 20000.0,
+    "name": "Diakonie -Besuchsdienst für ältere Menschen",
+    "zweck": "Diakonie -Besuchsdienst für ältere Menschen",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 3085.0,
+    "name": "Pflegenotruf ASB",
+    "zweck": "Pflegenotruf ASB",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 4560.0,
+    "name": "AWO ArheilgenSeniorentreff",
+    "zweck": "AWO ArheilgenSeniorentreff",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 4800.0,
+    "name": "Sozialpsychiatrischer Verein/ 60 +",
+    "zweck": "Sozialpsychiatrischer Verein/ 60 +",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 10000.0,
+    "name": "Sozialpsychiatrischer Verein/ Clearingstelle",
+    "zweck": "Sozialpsychiatrischer Verein/ Clearingstelle",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 26900.0,
+    "name": "Nachbarschaftsheim e.V.",
+    "zweck": "Forstmeisterhaus",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 9000.0,
+    "name": "MagnolyaFrauen-Seniorentreff",
+    "zweck": "MagnolyaFrauen-Seniorentreff",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 66805.0,
+    "name": "Gemeindepfleger*innen Wixhausen",
+    "zweck": "Gemeindepfleger*innen Wixhausen",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 36000.0,
+    "name": "Gemeindepfleger*innen Bessungen",
+    "zweck": "Gemeindepfleger*innen Bessungen",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 3500.0,
+    "name": "Akademie 55 plus",
+    "zweck": "Akademie 55 plus",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 2000.0,
+    "name": "Aktive Senioren Wixhausen",
+    "zweck": "Aktive Senioren Wixhausen",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 5110.0,
+    "name": "Altenheim Schwarzer Weg",
+    "zweck": "Altenheim Schwarzer Weg",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 8990.0,
+    "name": "AWO Süd",
+    "zweck": "AWO Süd",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 35000.0,
+    "name": "Niederschwellige Betreuung § 45 c SGB XI",
+    "zweck": "Niederschwellige Betreuung § 45 c SGB XI",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 15000.0,
+    "name": "Förderung nachbarschaftliches Engagment",
+    "zweck": "Förderung nachbarschaftliches Engagment",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 2900.0,
+    "name": "Seniorennachmittage (Kerb)",
+    "zweck": "Seniorennachmittage (Kerb)",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 1700595.0,
+    "name": "versch. Empfänger Gemeinwesenarbeit",
+    "zweck": "Gemeinwesenarbeit (Jugendamt) in den Stadtteilen",
+    "bindung": "ja (teilw.)",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 55000.0,
+    "name": "Ehe- Familien- und Lebensberatung",
+    "zweck": "Ehe- Familien- und Lebensberatung",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 38000.0,
+    "name": "AIDS-Hilfe",
+    "zweck": "AIDS-Hilfe",
+    "bindung": "ja",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 12000.0,
+    "name": "Darmstädter Tafel e.V. Mietkostenzuschuss",
+    "zweck": "Darmstädter Tafel e.V. Mietkostenzuschuss",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 116050.0,
+    "name": "Paritätische Projekte gGmbH/ Freiwilligenzentrum",
+    "zweck": "Paritätische Projekte gGmbH/ Freiwilligenzentrum",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 40000.0,
+    "name": "DW, NWH, BfSW, Horizont (Hilfe bei der Wohnungssuche)",
+    "zweck": "DW, NWH, BfSW, Horizont (Hilfe bei der Wohnungssuche)",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 10000.0,
+    "name": "Verein Donum Vitae",
+    "zweck": "Verein Donum Vitae",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 20000.0,
+    "name": "Weiterleben e.V.",
+    "zweck": "Weiterleben e.V.",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 500.0,
+    "name": "Psychiatriebeschwerdest.",
+    "zweck": "Psychiatriebeschwerdest.",
+    "bindung": "nein",
+    "seite": 4
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 2500.0,
+    "name": "Telefonseelsorge",
+    "zweck": "Telefonseelsorge",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 23365.0,
+    "name": "Paritätische Projekte gGmbH/ Selbsthilfebüro",
+    "zweck": "Paritätische Projekte gGmbH/ Selbsthilfebüro",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 15000.0,
+    "name": "Elisabethen - Hospiz",
+    "zweck": "Elisabethen - Hospiz",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 57200.0,
+    "name": "Hiergeblieben e.V.",
+    "zweck": "Hiergeblieben e.V.",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 78585.0,
+    "name": "Betreuungsvereine (z.Zt. Parität. BV)",
+    "zweck": "Betreuungsvereine (z.Zt. Parität. BV)",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 45000.0,
+    "name": "Soziale Projekte",
+    "zweck": "Gemeindepflege Kranichstein",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "315110",
+    "wert": 63000.0,
+    "name": "Caritas",
+    "zweck": "Caritasverband f. psychosoz. Kontakte",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "341010",
+    "wert": 475000.0,
+    "name": "Land Hessen",
+    "zweck": "UVG-Erträge ans Land",
+    "bindung": "ja (gesetzl.)",
+    "seite": 5
+  },
+  {
+    "area": "05",
+    "produkt": "351700",
+    "wert": 210.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja gesetzl.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 7523.0,
+    "name": "Verein für internationale Jugendarbeit e.V.",
+    "zweck": "Internationale Jugendarbeit",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 30000.0,
+    "name": "Hofgut Oberfeld",
+    "zweck": "Lernbauernhof Hofgut Oberfeld (BKZ)",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 128440.0,
+    "name": "Jugendprojekte Ost",
+    "zweck": "Jugendprojekte Ost",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 140080.0,
+    "name": "Jugendprojekte Nord-West",
+    "zweck": "Jugendprojekte Nord-West",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 146150.0,
+    "name": "Jugendprojekte Wixhausen",
+    "zweck": "Jugendprojekte Wixhausen",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 151728.0,
+    "name": "Haus der Digitalen Medienbildung",
+    "zweck": "Haus der Digitalen Medienbildung",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 166410.0,
+    "name": "Jugendprojekte Bessungen",
+    "zweck": "Jugendprojekte Bessungen",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 187220.0,
+    "name": "Nichtstädtische Kinder- und Jugendeinrichtungen",
+    "zweck": "Zuschuss SiaS (Soz.päd*innen im Anerkennungsjahr) für nichtstädt. Kinder- und Jugendeinr.",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 199692.0,
+    "name": "Jugendprojekte Ludwigshöhviertel",
+    "zweck": "Ludwigshöhviertel",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 206875.0,
+    "name": "Nachbarschaftsheim e.V.",
+    "zweck": "Schlösschen Prinz-Emil-Garten,Personal-/Betriebskosten",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 233466.0,
+    "name": "Jugendprojekte Stadtmitte",
+    "zweck": "Jugendprojekte Stadtmitte",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 280086.0,
+    "name": "Jugendprojekte West",
+    "zweck": "Jugendprojekte West",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 359882.0,
+    "name": "Jugendprojekte Nord-Ost",
+    "zweck": "Jugendprojekte Nord-Ost",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 738060.0,
+    "name": "Jugendprojekte",
+    "zweck": "Laufende Kosten Jugendhäuser in freier und kirchlicher Trägerschaft",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 513626.0,
+    "name": "Jugendprojekte Eberstadt",
+    "zweck": "Jugendprojekte Eberstadt",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 589299.0,
+    "name": "Jugendpflege-Etat",
+    "zweck": "Jugendpflegeetat für Angebote anerk. Träger",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 650502.0,
+    "name": "Jugendprojekte Kranichstein",
+    "zweck": "Jugendprojekte Kranichstein",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "362000",
+    "wert": 1343404.0,
+    "name": "Jugendprojekte Stadtweit",
+    "zweck": "Jugendprojekte Stadtweit",
+    "bindung": "ja (teilw.)",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 415.0,
+    "name": "Kindernothilfe",
+    "zweck": "Zuschuss Kindernothilfe, 2 Patenschaften",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 3148.0,
+    "name": "Verein zur Förderung und Betreuung spastisch gelähmter Kinder",
+    "zweck": "Verein zur Förderung und Betreuung spastisch gelähmter Kinder",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 3760.0,
+    "name": "Jugendsozialarbeit",
+    "zweck": "Jugendsozialarbeit BAFF Nimmersatt",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 4135.0,
+    "name": "Diakonisches Werk",
+    "zweck": "Diakonisches Werk für nachschulische Betreuung",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 7523.0,
+    "name": "DRK",
+    "zweck": "Zuschuss DRK für Migranten",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 8100.0,
+    "name": "Circusprojekt Waldoni",
+    "zweck": "Circusprojekt Waldoni (Erbbauzinsen an IDA)",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 196553.0,
+    "name": "Jugendberufshilfe",
+    "zweck": "Maßnahmen gegen Jugendarbeitslosigkeit",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 38867.0,
+    "name": "Circusprojekt Waldoni",
+    "zweck": "Circusprojekt Waldoni",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 42000.0,
+    "name": "CJD",
+    "zweck": "CJD KOMM Chat",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 76230.0,
+    "name": "Caritas",
+    "zweck": "Caritasverband Hausaufgabenhilfe versch. Schulen",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 93790.0,
+    "name": "BAFF",
+    "zweck": "Café Lincoln Siedlung Baufeld N4",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 94617.0,
+    "name": "Deutscher Kinderschutzbund",
+    "zweck": "Deutscher Kinderschutzbund",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 10000.0,
+    "name": "Jugendprojekte Stadtweit für Spielplätze",
+    "zweck": "Zuschuss zur Neugestaltung v. Spielplätzen",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 30000.0,
+    "name": "Darmstädter Kinderklinik Prinzessin Margaret",
+    "zweck": "Kriseninterventionsprojekt ANNA",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363100",
+    "wert": 2421697.0,
+    "name": "Schulsozialarbeit",
+    "zweck": "Zuschuss an die Träger für Schulsozialarbeit",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363200",
+    "wert": 38615.0,
+    "name": "Caritas",
+    "zweck": "Projekt Teeniemütter",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363200",
+    "wert": 69500.0,
+    "name": "Wildwasser e.V.",
+    "zweck": "Wildwasser e.V. (Vertrag/Allg. Förderung Fam.)",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "363200",
+    "wert": 75600.0,
+    "name": "DRK",
+    "zweck": "DRK Hippy-Projekt",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 36466273.0,
+    "name": "Kindertageseinrichtung der freien Träger",
+    "zweck": "Kindertageseinrichtung der freien Träger",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 100000.0,
+    "name": "Kita-Ausbauprogramm",
+    "zweck": "Kita-Ausbauprogramm (Nachfolge Sofortfonds)",
+    "bindung": "nein",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 100000.0,
+    "name": "Zuschüsse gemäß § 24 Tagesbetreuungsausbaugesetz",
+    "zweck": "Zuschüsse gemäß § 24 Tagesbetreuungsausbaugesetz",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 112200.0,
+    "name": "Tageselternvermittlungsbüro",
+    "zweck": "Zuschüsse für Tageselternvermittlungsbüro",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 384800.0,
+    "name": "Verschiedene",
+    "zweck": "Zuschüsse für Vertretungsstützpunkte",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 300000.0,
+    "name": "Kindertageseinrichtungen der freien und kirchlichen Träger",
+    "zweck": "Vorbereitungszeit / Leistungsfreistellung / Tariferhöhung SuE",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 425000.0,
+    "name": "Zuschüsse für Hilfen in Tagespflege - Versicherung",
+    "zweck": "Zuschüsse für Hilfen in Tagespflege - Versicherung",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 375000.0,
+    "name": "Erstattung für den Besuch auswärtiger KiTas nach § 28 HKJGB",
+    "zweck": "Erstattung für den Besuch auswärtiger KiTas nach § 28 HKJGB",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 1212430.0,
+    "name": "Kinderhaus im E-Stift",
+    "zweck": "Kinderhaus im E-Stift (BKZ)",
+    "bindung": "ja",
+    "seite": 5
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 2431800.0,
+    "name": "Kindertageseinrichtung der katholischen Kirche",
+    "zweck": "Kindertageseinrichtung der katholischen Kirche (BKZ)",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 3618300.0,
+    "name": "Zuschüsse für Hilfen in Tagespflege",
+    "zweck": "Zuschüsse für Hilfen in Tagespflege",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 6500000.0,
+    "name": "Freistellung Kita-Beitrag",
+    "zweck": "Kostenerstattung an Träger für Freistellung Kita",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "06",
+    "produkt": "365010",
+    "wert": 13982000.0,
+    "name": "Kindertageseinrichtung der evangelischen Kirche",
+    "zweck": "Kindertageseinrichtung der evangelischen Kirche (BKZ)",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "06",
+    "produkt": "366010",
+    "wert": 67471.0,
+    "name": "Kinder- und Jugendzirkus Datterino",
+    "zweck": "Kinder- und Jugendzirkus Datterino",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "06",
+    "produkt": "367000",
+    "wert": 8000.0,
+    "name": "Mütterzentrum Darmstadt",
+    "zweck": "Mütterzentrum Darmstadt (Mutter-Kind-Café)",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "06",
+    "produkt": "367000",
+    "wert": 25000.0,
+    "name": "Mehrgenerationenhaus",
+    "zweck": "Mehrgenerationenhaus",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "07",
+    "produkt": "411010",
+    "wert": 2450000.0,
+    "name": "Klinikum",
+    "zweck": "Finanzierung Liquiditätshilfedarlehen",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "07",
+    "produkt": "411010",
+    "wert": 120000.0,
+    "name": "Diverse",
+    "zweck": "Zahlungen aus 2 Schadensfällen",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "07",
+    "produkt": "412100",
+    "wert": 7030.0,
+    "name": "Arbeiter-Samariter-Bund",
+    "zweck": "Babynotarztwagen",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "07",
+    "produkt": "412100",
+    "wert": 16120.0,
+    "name": "DRK",
+    "zweck": "Erbbauzinsen DRK",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "07",
+    "produkt": "414010",
+    "wert": 2228180.0,
+    "name": "Gesundheitsamt Darmstadt-Dieburg",
+    "zweck": "Verbandsumlage Gesundheitsamt",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 500.0,
+    "name": "DLRG",
+    "zweck": "Telefonkosten DLRG",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 7600.0,
+    "name": "Sportvereine",
+    "zweck": "Fahrtkostenzuschüsse Meisterschaften Jugendliche",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 10000.0,
+    "name": "Sportvereine",
+    "zweck": "Zuschüsse bei Notfällen an Sportvereine",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 20000.0,
+    "name": "Sportkreis Darmstadt-Dieburg",
+    "zweck": "Kooperation Schule und Verein",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 45000.0,
+    "name": "Internationaler Bund (IB)",
+    "zweck": "Zuschuss an Internationalen Bund für Fanprojekt",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 60000.0,
+    "name": "Sportvereine",
+    "zweck": "Sportkreis, Übungsleiterzusch., Jubiläen, Veranst.",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 100000.0,
+    "name": "ESC und TSG 1846",
+    "zweck": "Zuschuss für Mietkosten Eissporthalle",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 135000.0,
+    "name": "Sportvereine",
+    "zweck": "Zuschüsse für laufende Zwecke an übrige Bereiche",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 225000.0,
+    "name": "Sportvereine",
+    "zweck": "Sporteuro",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 520000.0,
+    "name": "DSG",
+    "zweck": "Sportplatzpflegekolonne, Einsatz über DSG",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "421010",
+    "wert": 680000.0,
+    "name": "Sportvereine",
+    "zweck": "Erstattung Miete Sporthallen (DSG) und Bahnbelegung Bäder (EB Bäder)",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "424010",
+    "wert": 700000.0,
+    "name": "Sportvereine",
+    "zweck": "Betriebskostenzuschüsse Sportvereine",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "424010",
+    "wert": 1650000.0,
+    "name": "DSG",
+    "zweck": "Betriebskostenzuschuss DSG",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "08",
+    "produkt": "424020",
+    "wert": 10167002.0,
+    "name": "EB Bäder - Verlustausgleich",
+    "zweck": "Verlustabdeckung EB Bäder",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "09",
+    "produkt": "511010",
+    "wert": 275000.0,
+    "name": "IWU",
+    "zweck": "IWU Mietkostenzuschuss",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "09",
+    "produkt": "511060",
+    "wert": 200.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 6
+  },
+  {
+    "area": "09",
+    "produkt": "511060",
+    "wert": 18000.0,
+    "name": "ivm GmbH",
+    "zweck": "Umlage an Region Starkenburg für integriertes Verkehrsmanagement Region Rhein-Main",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "10",
+    "produkt": "521010",
+    "wert": 500.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 6
+  },
+  {
+    "area": "10",
+    "produkt": "522020",
+    "wert": 5000.0,
+    "name": "Runder Tisch Wohnen/Koordinierungsstelle Wopros",
+    "zweck": "Runder Tisch Wohnen/Koordinierungsstelle Wopros",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "10",
+    "produkt": "523010",
+    "wert": 40000.0,
+    "name": "Diverse",
+    "zweck": "Erstattungen an Eigentümer (Denkmalschutz)",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "11",
+    "produkt": "538020",
+    "wert": 55000.0,
+    "name": "Entega",
+    "zweck": "Erstattungen an HSE für Bereitstellung der Frischwasserdaten",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "11",
+    "produkt": "538020",
+    "wert": 25180000.0,
+    "name": "Entega",
+    "zweck": "Erstattung an Entega AW für Betriebskosten",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 14283200.0,
+    "name": "DADINA",
+    "zweck": "Zuweisung an die Darmstadt-Dieburger Nahverkehrsorganisation (Dadina)",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 20000.0,
+    "name": "HEAG mobilo",
+    "zweck": "Taktverdichtung Nahverkehr",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 93000.0,
+    "name": "HEAG mobilo",
+    "zweck": "Zuschuss für die Umstellung der Straßenbahnlinie 1 auf ganzjährigen Betrieb",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 225000.0,
+    "name": "RMV",
+    "zweck": "Zuweisung an den Rhein-Main-Verkehrs-Verbund",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 378000.0,
+    "name": "HEAG mobilo",
+    "zweck": "Zuschuss für den integralen Taktfahrplan Straßenbahnlinien",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 393000.0,
+    "name": "HEAG mobilo",
+    "zweck": "Zuschuss für Verlängerung Straßenbahnlinie 6/7/8",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 1000000.0,
+    "name": "Mobilitätsprojekte",
+    "zweck": "Shared Mobility; e-Carpooling LHV; Mobilitätsstationen",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 1000000.0,
+    "name": "HEAG mobilo",
+    "zweck": "Heinerliner",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 1342012.0,
+    "name": "HEAG mobilo",
+    "zweck": "Lichtwiesenbahn",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 3697201.0,
+    "name": "HEAG mobilo",
+    "zweck": "Nahverkehrskonzept 2.0",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "547010",
+    "wert": 29763000.0,
+    "name": "HEAG mobilo",
+    "zweck": "Zuschuss an HEAG für Personennahverkehr",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "12",
+    "produkt": "548010",
+    "wert": 1000.0,
+    "name": "DB Netz AG",
+    "zweck": "Erstattungen an die Bundesbahn",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "551010",
+    "wert": 4220.0,
+    "name": "Eigenbetrieb Immobilienmanagment Darmstadt (IDA)",
+    "zweck": " ",
+    "bindung": "Fehlplanung, wird über Schwebeliste korrigiert",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "551050",
+    "wert": 150.0,
+    "name": "Beschäftigte (Brillen/Einsatzbrillen)",
+    "zweck": "Bildschirmarbeitsplatzbrillen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "552010",
+    "wert": 700000.0,
+    "name": "Wasserverband Schwarzbachgebiet-Ried und Modau",
+    "zweck": "Mitgliedsbeiträge Schwarzbachgebiet-Ried und Modau",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "553010",
+    "wert": 600.0,
+    "name": "Mitarbeiter*innen",
+    "zweck": "Kosten für Führerscheinerweiterungen",
+    "bindung": "ja (gesetzl.)",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "553010",
+    "wert": 800.0,
+    "name": "ZAS",
+    "zweck": "Erstattung an Zweckverbände für die verbrennung von Abfällen",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "553010",
+    "wert": 14000.0,
+    "name": "Verschiedene",
+    "zweck": "Erstattungen im Rahmen des Rückkaufs von Grabstätten",
+    "bindung": "ja",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "554010",
+    "wert": 30000.0,
+    "name": "Umwelt- und Naturschutzprojekte",
+    "zweck": "Bezuschussung diverser Projekte im Bereich Umwelt- und Naturschutz",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "554010",
+    "wert": 50000.0,
+    "name": "BUND Stadtnaturzentrum",
+    "zweck": "BKZ Stadtnaturzentrum BUND in der Orangerie",
+    "bindung": "nein",
+    "seite": 6
+  },
+  {
+    "area": "13",
+    "produkt": "554010",
+    "wert": 746587.0,
+    "name": "EAD",
+    "zweck": "Zuschuss für Biodiversitätsmaßnahmen Vivarium",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "13",
+    "produkt": "555010",
+    "wert": 10720.0,
+    "name": "Holzkontor AöR",
+    "zweck": "Beitrag Holzkontor DA-DI-OF",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "13",
+    "produkt": "555010",
+    "wert": 140000.0,
+    "name": "Land Hessen",
+    "zweck": "Beförsterung des Stadtwaldes durch HessenForst",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "571010",
+    "wert": 6000.0,
+    "name": "Regionalverband Europabüro",
+    "zweck": "Finanzierung Europabüro",
+    "bindung": "nein",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "571010",
+    "wert": 45000.0,
+    "name": "House of IT",
+    "zweck": "Zuschuss House of IT",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "571010",
+    "wert": 75000.0,
+    "name": "Centrum für Satellitennavigation Hessen",
+    "zweck": "Zuschuss Centrum für Satellitennavigation Hessen",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "571010",
+    "wert": 96000.0,
+    "name": "FrankfurtRheinMain GmbH",
+    "zweck": "Zuschuss für Standortmarketing GmbH Frankfurt",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "571010",
+    "wert": 120000.0,
+    "name": "Darmstadt Marketing",
+    "zweck": "Zuschuss an Darmstadt Marketing GmbH für \"Darmstadt Citymarketing e. V.\"",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "571010",
+    "wert": 259500.0,
+    "name": "HUB 31",
+    "zweck": "Zuschuss Technologie- und Gründerzentrum (HUB 31)",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "573010",
+    "wert": 3100000.0,
+    "name": "Darmstadtium",
+    "zweck": "BKZ \"darmstadtium\"",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "15",
+    "produkt": "575010",
+    "wert": 683000.0,
+    "name": "Darmstadt Marketing",
+    "zweck": "Zuschuss an Darmstadt Marketing GmbH",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "16",
+    "produkt": "612010",
+    "wert": 15000.0,
+    "name": "Wasserverband Hessisches Ried",
+    "zweck": "Verbandsbeitrag",
+    "bindung": "ja",
+    "seite": 7
+  },
+  {
+    "area": "16",
+    "produkt": "612020",
+    "wert": 19500.0,
+    "name": "Diverse",
+    "zweck": "Zuwendungen aus Stiftungsmitteln",
+    "bindung": "zweckgebunden",
+    "seite": 7
+  }
+]

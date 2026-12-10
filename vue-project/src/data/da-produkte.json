@@ -1,0 +1,1258 @@
+[
+  {
+    "code": "111000",
+    "name": "Overhead Produktbereich 1",
+    "area": "01",
+    "group": "111",
+    "page": 32,
+    "balance": -10919386
+  },
+  {
+    "code": "111010",
+    "name": "Stadtverordnetenversammlung, Ausschüsse, Ortsbeirat Wixhausen, Frakt.",
+    "area": "01",
+    "group": "111",
+    "page": 36,
+    "balance": -1343690
+  },
+  {
+    "code": "111020",
+    "name": "Ausländerbeirat",
+    "area": "01",
+    "group": "111",
+    "page": 39,
+    "balance": -32950
+  },
+  {
+    "code": "111030",
+    "name": "Betreuung der städtischen Gremien",
+    "area": "01",
+    "group": "111",
+    "page": 43,
+    "balance": -536514
+  },
+  {
+    "code": "111050",
+    "name": "Magistrat",
+    "area": "01",
+    "group": "111",
+    "page": 46,
+    "balance": -1488709
+  },
+  {
+    "code": "111070",
+    "name": "Repräsentationen",
+    "area": "01",
+    "group": "111",
+    "page": 49,
+    "balance": -537508
+  },
+  {
+    "code": "111090",
+    "name": "Beschäftigtenvertretungen",
+    "area": "01",
+    "group": "111",
+    "page": 53,
+    "balance": -773058
+  },
+  {
+    "code": "111120",
+    "name": "Internationale Beziehungen",
+    "area": "01",
+    "group": "111",
+    "page": 57,
+    "balance": -613479
+  },
+  {
+    "code": "111140",
+    "name": "115-Servicecenter",
+    "area": "01",
+    "group": "111",
+    "page": 61,
+    "balance": -1754818
+  },
+  {
+    "code": "111150",
+    "name": "Personalbewirtschaftung, Personalbetreuung",
+    "area": "01",
+    "group": "111",
+    "page": 65,
+    "balance": -11143757
+  },
+  {
+    "code": "111160",
+    "name": "Organisationsangelegenheiten und sonstige zentrale Dienstleistungen",
+    "area": "01",
+    "group": "111",
+    "page": 70,
+    "balance": -1794632
+  },
+  {
+    "code": "111170",
+    "name": "Informations- und Kommunikationstechnik",
+    "area": "01",
+    "group": "111",
+    "page": 74,
+    "balance": -11322031
+  },
+  {
+    "code": "111210",
+    "name": "Kämmereiangelegenheiten",
+    "area": "01",
+    "group": "111",
+    "page": 78,
+    "balance": -3078277
+  },
+  {
+    "code": "111220",
+    "name": "Stadtwirtschaftskoordination",
+    "area": "01",
+    "group": "111",
+    "page": 82,
+    "balance": -285202
+  },
+  {
+    "code": "111250",
+    "name": "Kassenangelegenheiten",
+    "area": "01",
+    "group": "111",
+    "page": 86,
+    "balance": -1878009
+  },
+  {
+    "code": "111260",
+    "name": "Abgabeangelegenheiten",
+    "area": "01",
+    "group": "111",
+    "page": 90,
+    "balance": -1441386
+  },
+  {
+    "code": "111310",
+    "name": "Kommunikation",
+    "area": "01",
+    "group": "111",
+    "page": 94,
+    "balance": -1736432
+  },
+  {
+    "code": "111320",
+    "name": "Revision und Beratung",
+    "area": "01",
+    "group": "111",
+    "page": 98,
+    "balance": -1517046
+  },
+  {
+    "code": "111330",
+    "name": "Rechtswesen",
+    "area": "01",
+    "group": "111",
+    "page": 102,
+    "balance": -1385987
+  },
+  {
+    "code": "111410",
+    "name": "Herstellung von Gleichberechtigung zwischen Frauen und Männern",
+    "area": "01",
+    "group": "111",
+    "page": 106,
+    "balance": -1807867
+  },
+  {
+    "code": "111412",
+    "name": "Inklusion",
+    "area": "01",
+    "group": "111",
+    "page": 110,
+    "balance": -62500
+  },
+  {
+    "code": "111420",
+    "name": "Vielfalt",
+    "area": "01",
+    "group": "111",
+    "page": 114,
+    "balance": -1377387
+  },
+  {
+    "code": "111430",
+    "name": "Datenschutz",
+    "area": "01",
+    "group": "111",
+    "page": 117,
+    "balance": -360081
+  },
+  {
+    "code": "111440",
+    "name": "Vergabeangelegenheiten",
+    "area": "01",
+    "group": "111",
+    "page": 121,
+    "balance": -652045
+  },
+  {
+    "code": "111610",
+    "name": "Ergebnisübernahme Immobilienmanagement",
+    "area": "01",
+    "group": "111",
+    "page": 124,
+    "balance": -550000
+  },
+  {
+    "code": "111930",
+    "name": "Bezirksverwaltung Darmstadt-Arheilgen",
+    "area": "01",
+    "group": "111",
+    "page": 128,
+    "balance": -604280
+  },
+  {
+    "code": "111940",
+    "name": "Bezirksverwaltung Darmstadt-Eberstadt",
+    "area": "01",
+    "group": "111",
+    "page": 132,
+    "balance": -440685
+  },
+  {
+    "code": "111950",
+    "name": "Bezirksverwaltung Darmstadt-Wixhausen",
+    "area": "01",
+    "group": "111",
+    "page": 136,
+    "balance": -549915
+  },
+  {
+    "code": "121010",
+    "name": "Wahlen",
+    "area": "02",
+    "group": "121",
+    "page": 144,
+    "balance": -771810
+  },
+  {
+    "code": "121020",
+    "name": "Statistik und Stadtforschung",
+    "area": "02",
+    "group": "121",
+    "page": 148,
+    "balance": -637323
+  },
+  {
+    "code": "122000",
+    "name": "Overhead Produktbereich 2",
+    "area": "02",
+    "group": "122",
+    "page": 153,
+    "balance": -2927174
+  },
+  {
+    "code": "122010",
+    "name": "Ausländer- und Staatsangehörigkeitsangelegenheiten",
+    "area": "02",
+    "group": "122",
+    "page": 156,
+    "balance": -4298953
+  },
+  {
+    "code": "122040",
+    "name": "Fundsachen",
+    "area": "02",
+    "group": "122",
+    "page": 160,
+    "balance": -314271
+  },
+  {
+    "code": "122050",
+    "name": "Gaststätten- und Gewerbeangelegenheiten",
+    "area": "02",
+    "group": "122",
+    "page": 163,
+    "balance": -426638
+  },
+  {
+    "code": "122060",
+    "name": "Sicherheits- und Ordnungsmaßnahmen",
+    "area": "02",
+    "group": "122",
+    "page": 167,
+    "balance": 305329
+  },
+  {
+    "code": "122062",
+    "name": "Unterbringung der Obdachlosen nach HSOG",
+    "area": "02",
+    "group": "122",
+    "page": 171,
+    "balance": -12403032
+  },
+  {
+    "code": "122070",
+    "name": "Kfz-Zulassungswesen",
+    "area": "02",
+    "group": "122",
+    "page": 174,
+    "balance": 458914
+  },
+  {
+    "code": "122080",
+    "name": "Fahr- und Beförderungserlaubnisse",
+    "area": "02",
+    "group": "122",
+    "page": 178,
+    "balance": -591051
+  },
+  {
+    "code": "122090",
+    "name": "Allg. Gefahrenabwehr und Verkehrsüberwachung",
+    "area": "02",
+    "group": "122",
+    "page": 183,
+    "balance": -3929809
+  },
+  {
+    "code": "122210",
+    "name": "Einwohnerwesen",
+    "area": "02",
+    "group": "122",
+    "page": 188,
+    "balance": -1923124
+  },
+  {
+    "code": "122310",
+    "name": "Personenstands- und anzuordnendes Bestattungswesen",
+    "area": "02",
+    "group": "122",
+    "page": 192,
+    "balance": -1275297
+  },
+  {
+    "code": "122410",
+    "name": "Verbraucherschutz",
+    "area": "02",
+    "group": "122",
+    "page": 196,
+    "balance": -919274
+  },
+  {
+    "code": "122420",
+    "name": "Tiergesundheitsschutz",
+    "area": "02",
+    "group": "122",
+    "page": 200,
+    "balance": 50981
+  },
+  {
+    "code": "122480",
+    "name": "Verbraucherberatung",
+    "area": "02",
+    "group": "122",
+    "page": 204,
+    "balance": -40000
+  },
+  {
+    "code": "122510",
+    "name": "Verkehrsrechtliche Maßnahmen (Straßenverkehrsbehörde)",
+    "area": "02",
+    "group": "122",
+    "page": 206,
+    "balance": 346285
+  },
+  {
+    "code": "122610",
+    "name": "Ortsgerichte und Schiedsämter",
+    "area": "02",
+    "group": "122",
+    "page": 209,
+    "balance": -9780
+  },
+  {
+    "code": "126010",
+    "name": "Gefahrenabwehr",
+    "area": "02",
+    "group": "126",
+    "page": 214,
+    "balance": -18841720
+  },
+  {
+    "code": "126020",
+    "name": "Gefahrenvorbeugung",
+    "area": "02",
+    "group": "126",
+    "page": 218,
+    "balance": -873290
+  },
+  {
+    "code": "127010",
+    "name": "Rettungsdienst",
+    "area": "02",
+    "group": "127",
+    "page": 223,
+    "balance": -413778
+  },
+  {
+    "code": "128010",
+    "name": "Katastrophenabwehr/Notfallvorsorge/Bevölkerungsschutz",
+    "area": "02",
+    "group": "128",
+    "page": 229,
+    "balance": -579595
+  },
+  {
+    "code": "211010",
+    "name": "Bereitstellung und Betrieb von Grundschulen",
+    "area": "03",
+    "group": "211",
+    "page": 237,
+    "balance": -15492933
+  },
+  {
+    "code": "216010",
+    "name": "Bereitstellung und Betrieb von Haupt- und Realschulen",
+    "area": "03",
+    "group": "216",
+    "page": 243,
+    "balance": -1510815
+  },
+  {
+    "code": "217010",
+    "name": "Bereitstellung und Betrieb von Gymnasien",
+    "area": "03",
+    "group": "217",
+    "page": 249,
+    "balance": -11022209
+  },
+  {
+    "code": "218010",
+    "name": "Bereitstellung und Betrieb von Gesamtschulen",
+    "area": "03",
+    "group": "218",
+    "page": 255,
+    "balance": -9038576
+  },
+  {
+    "code": "221010",
+    "name": "Bereitstellung und Betrieb von Förderschulen",
+    "area": "03",
+    "group": "221",
+    "page": 261,
+    "balance": -3730626
+  },
+  {
+    "code": "231010",
+    "name": "Bereitstellung und Betrieb von Beruflichen Schulen",
+    "area": "03",
+    "group": "231",
+    "page": 267,
+    "balance": -12320327
+  },
+  {
+    "code": "241010",
+    "name": "Schülerbeförderung",
+    "area": "03",
+    "group": "241",
+    "page": 272,
+    "balance": -3028600
+  },
+  {
+    "code": "242010",
+    "name": "Förderung von Bildungsabschlüssen",
+    "area": "03",
+    "group": "242",
+    "page": 279,
+    "balance": -97440
+  },
+  {
+    "code": "242050",
+    "name": "Leistungen nach dem Bundesausbildungsförderungsgesetz",
+    "area": "03",
+    "group": "242",
+    "page": 282,
+    "balance": -222760
+  },
+  {
+    "code": "243000",
+    "name": "Overhead Produktbereich 3",
+    "area": "03",
+    "group": "243",
+    "page": 287,
+    "balance": -5453070
+  },
+  {
+    "code": "243010",
+    "name": "Betreuungs- und Nachmittagsangebote an Schulen",
+    "area": "03",
+    "group": "243",
+    "page": 291,
+    "balance": -12552007
+  },
+  {
+    "code": "243020",
+    "name": "Jugendverkehrsschule",
+    "area": "03",
+    "group": "243",
+    "page": 295,
+    "balance": -118952
+  },
+  {
+    "code": "243030",
+    "name": "Bereitstellung und Vermietung von AV-Medien und Geräten",
+    "area": "03",
+    "group": "243",
+    "page": 299,
+    "balance": -2296331
+  },
+  {
+    "code": "251010",
+    "name": "Förderung von Wissenschaft und Forschung",
+    "area": "04",
+    "group": "251",
+    "page": 306,
+    "balance": -255600
+  },
+  {
+    "code": "252010",
+    "name": "Förderung von bildender Kunst, Ausstellungen, Sammlungen",
+    "area": "04",
+    "group": "252",
+    "page": 311,
+    "balance": -775915
+  },
+  {
+    "code": "252020",
+    "name": "Betrieb des Stadtarchivs",
+    "area": "04",
+    "group": "252",
+    "page": 316,
+    "balance": -710147
+  },
+  {
+    "code": "252080",
+    "name": "Weltkulturerbe Mathildenhöhe",
+    "area": "04",
+    "group": "252",
+    "page": 321,
+    "balance": -5975156
+  },
+  {
+    "code": "253010",
+    "name": "Zoologische Einrichtung Vivarium",
+    "area": "04",
+    "group": "253",
+    "page": 326,
+    "balance": -688413
+  },
+  {
+    "code": "261010",
+    "name": "Theater",
+    "area": "04",
+    "group": "261",
+    "page": 331,
+    "balance": -17596396
+  },
+  {
+    "code": "262010",
+    "name": "Betrieb städtischer Musikinstitute (IMD, Jazzinstitut)",
+    "area": "04",
+    "group": "262",
+    "page": 338,
+    "balance": -1145135
+  },
+  {
+    "code": "262020",
+    "name": "Musikpflege",
+    "area": "04",
+    "group": "262",
+    "page": 342,
+    "balance": -288845
+  },
+  {
+    "code": "263080",
+    "name": "Akademie für Tonkunst",
+    "area": "04",
+    "group": "263",
+    "page": 348,
+    "balance": -3613941
+  },
+  {
+    "code": "271080",
+    "name": "Volkshochschule",
+    "area": "04",
+    "group": "271",
+    "page": 355,
+    "balance": -1055694
+  },
+  {
+    "code": "272080",
+    "name": "Stadtbibliothek",
+    "area": "04",
+    "group": "272",
+    "page": 362,
+    "balance": -2955060
+  },
+  {
+    "code": "281000",
+    "name": "Overhead Produktbereich 4",
+    "area": "04",
+    "group": "281",
+    "page": 367,
+    "balance": -1879156
+  },
+  {
+    "code": "281010",
+    "name": "Literatur-, Heimat- und sonstige Kulturpflege",
+    "area": "04",
+    "group": "281",
+    "page": 372,
+    "balance": -2913522
+  },
+  {
+    "code": "291010",
+    "name": "Förderung religiöser Gemeinschaften",
+    "area": "04",
+    "group": "291",
+    "page": 378,
+    "balance": -287119
+  },
+  {
+    "code": "311100",
+    "name": "Hilfe zum Lebensunterhalt",
+    "area": "05",
+    "group": "311",
+    "page": 385,
+    "balance": -7819810
+  },
+  {
+    "code": "311200",
+    "name": "Hilfe zur Pflege",
+    "area": "05",
+    "group": "311",
+    "page": 389,
+    "balance": -7805427
+  },
+  {
+    "code": "311400",
+    "name": "Hilfen zur Gesundheit",
+    "area": "05",
+    "group": "311",
+    "page": 393,
+    "balance": -3960000
+  },
+  {
+    "code": "311500",
+    "name": "Hilfen in anderen Lebenslagen",
+    "area": "05",
+    "group": "311",
+    "page": 395,
+    "balance": -218080
+  },
+  {
+    "code": "311510",
+    "name": "Hilfen zur Überwindung besonderer sozialer Schwierigkeiten",
+    "area": "05",
+    "group": "311",
+    "page": 397,
+    "balance": -50000
+  },
+  {
+    "code": "311600",
+    "name": "Grundsicherung im Alter und bei Erwerbsminderung",
+    "area": "05",
+    "group": "311",
+    "page": 400,
+    "balance": -2059323
+  },
+  {
+    "code": "312010",
+    "name": "Grundsicherung nach SGB II",
+    "area": "05",
+    "group": "312",
+    "page": 406,
+    "balance": -22256990
+  },
+  {
+    "code": "312020",
+    "name": "Schuldnerberatung/Schuldenregulierung im Rahmen der Insolvenzordnung",
+    "area": "05",
+    "group": "312",
+    "page": 410,
+    "balance": -386360
+  },
+  {
+    "code": "312040",
+    "name": "Koordination Sucht- und Drogenhilfe",
+    "area": "05",
+    "group": "312",
+    "page": 414,
+    "balance": -1751000
+  },
+  {
+    "code": "313100",
+    "name": "Hilfen nach Asylbewerberleistungsgesetz",
+    "area": "05",
+    "group": "313",
+    "page": 420,
+    "balance": 9287479
+  },
+  {
+    "code": "314100",
+    "name": "Eingliederungshilfen nach dem SGB IX",
+    "area": "05",
+    "group": "314",
+    "page": 426,
+    "balance": -25808467
+  },
+  {
+    "code": "315110",
+    "name": "Soziale Einrichtungen",
+    "area": "05",
+    "group": "315",
+    "page": 432,
+    "balance": -16651313
+  },
+  {
+    "code": "341010",
+    "name": "Unterhaltsvorschuss",
+    "area": "05",
+    "group": "341",
+    "page": 438,
+    "balance": -2178475
+  },
+  {
+    "code": "343010",
+    "name": "Wahrnehmung der Aufgaben nach dem Betreuungsrecht",
+    "area": "05",
+    "group": "343",
+    "page": 444,
+    "balance": -625093
+  },
+  {
+    "code": "351700",
+    "name": "Overhead Produktbereich 5",
+    "area": "05",
+    "group": "351",
+    "page": 449,
+    "balance": -2240180
+  },
+  {
+    "code": "351720",
+    "name": "Soziale Vergünstigungen",
+    "area": "05",
+    "group": "351",
+    "page": 452,
+    "balance": -522000
+  },
+  {
+    "code": "351910",
+    "name": "Wohngeld",
+    "area": "05",
+    "group": "351",
+    "page": 455,
+    "balance": -1949070
+  },
+  {
+    "code": "351950",
+    "name": "Sozialversicherung",
+    "area": "05",
+    "group": "351",
+    "page": 459,
+    "balance": -71490
+  },
+  {
+    "code": "361000",
+    "name": "Förderung von Kindern in Tageseinrichtungen und Tagespflege",
+    "area": "06",
+    "group": "361",
+    "page": 467,
+    "balance": -2100000
+  },
+  {
+    "code": "362000",
+    "name": "Jugendarbeit",
+    "area": "06",
+    "group": "362",
+    "page": 473,
+    "balance": -7407214
+  },
+  {
+    "code": "363000",
+    "name": "Overhead Produktbereich 6",
+    "area": "06",
+    "group": "363",
+    "page": 478,
+    "balance": -5425396
+  },
+  {
+    "code": "363100",
+    "name": "Jugendsozialarbeit",
+    "area": "06",
+    "group": "363",
+    "page": 482,
+    "balance": -3058074
+  },
+  {
+    "code": "363200",
+    "name": "Allgemeine Sozial- und Lebensberatung (Bezirkssozialarbeit)",
+    "area": "06",
+    "group": "363",
+    "page": 485,
+    "balance": -1025589
+  },
+  {
+    "code": "363300",
+    "name": "Ind. Hilfen f. junge Menschen u. ihre Familien einschl. Krisenintervention (HzE)",
+    "area": "06",
+    "group": "363",
+    "page": 489,
+    "balance": -58899815
+  },
+  {
+    "code": "363530",
+    "name": "Mitwirkung in Verfahren nach dem Jugendgerichtsgesetz",
+    "area": "06",
+    "group": "363",
+    "page": 494,
+    "balance": -458750
+  },
+  {
+    "code": "363540",
+    "name": "Vormundschaften/Beistandschaften",
+    "area": "06",
+    "group": "363",
+    "page": 498,
+    "balance": -765757
+  },
+  {
+    "code": "363600",
+    "name": "Sonstige Maßnahmen der Jugendhilfe",
+    "area": "06",
+    "group": "363",
+    "page": 502,
+    "balance": -5000
+  },
+  {
+    "code": "365010",
+    "name": "Betreuung von Kindern in Kindertageseinrichtungen",
+    "area": "06",
+    "group": "365",
+    "page": 507,
+    "balance": -97577364
+  },
+  {
+    "code": "366010",
+    "name": "Einrichtungen der Jugendarbeit",
+    "area": "06",
+    "group": "366",
+    "page": 514,
+    "balance": -3872326
+  },
+  {
+    "code": "366030",
+    "name": "Spielplätze",
+    "area": "06",
+    "group": "366",
+    "page": 518,
+    "balance": -1429966
+  },
+  {
+    "code": "367000",
+    "name": "Sonstige Einrichtungen der Kinder-, Jugend- und Familienhilfe",
+    "area": "06",
+    "group": "367",
+    "page": 524,
+    "balance": -33000
+  },
+  {
+    "code": "367250",
+    "name": "Förd. v. Familienkompetenzen d. Bildung, fachl. Begleitung u. Beratung",
+    "area": "06",
+    "group": "367",
+    "page": 527,
+    "balance": -848833
+  },
+  {
+    "code": "367550",
+    "name": "Förd. der Erziehung in der Familie durch Diagnostik, Beratung, Therapie",
+    "area": "06",
+    "group": "367",
+    "page": 531,
+    "balance": -645339
+  },
+  {
+    "code": "411010",
+    "name": "Maßnahmen des Krankenhauswesens",
+    "area": "07",
+    "group": "411",
+    "page": 539,
+    "balance": -13889685
+  },
+  {
+    "code": "412100",
+    "name": "Gesundheitseinrichtungen",
+    "area": "07",
+    "group": "412",
+    "page": 544,
+    "balance": -68210
+  },
+  {
+    "code": "414010",
+    "name": "Maßnahmen der Gesundheitspflege",
+    "area": "07",
+    "group": "414",
+    "page": 548,
+    "balance": -2429998
+  },
+  {
+    "code": "414020",
+    "name": "Koordination Gesunde Stadt",
+    "area": "07",
+    "group": "414",
+    "page": 552,
+    "balance": -8000
+  },
+  {
+    "code": "421000",
+    "name": "Overhead Produktbereich 8",
+    "area": "08",
+    "group": "421",
+    "page": 559,
+    "balance": -884090
+  },
+  {
+    "code": "421010",
+    "name": "Sportberatung, Sportförderung und Sportentwicklung",
+    "area": "08",
+    "group": "421",
+    "page": 563,
+    "balance": -2114757
+  },
+  {
+    "code": "424010",
+    "name": "Sportstättenmanagement",
+    "area": "08",
+    "group": "424",
+    "page": 569,
+    "balance": -6406493
+  },
+  {
+    "code": "424020",
+    "name": "Ergebnisübernahme Eigenbetrieb Bäder",
+    "area": "08",
+    "group": "424",
+    "page": 572,
+    "balance": -11194363
+  },
+  {
+    "code": "511000",
+    "name": "Overhead Produktbereich 9",
+    "area": "09",
+    "group": "511",
+    "page": 578,
+    "balance": -2117870
+  },
+  {
+    "code": "511010",
+    "name": "Stadt- und Regionalentwicklung",
+    "area": "09",
+    "group": "511",
+    "page": 581,
+    "balance": -833841
+  },
+  {
+    "code": "511020",
+    "name": "Stadtplanung",
+    "area": "09",
+    "group": "511",
+    "page": 585,
+    "balance": -3868806
+  },
+  {
+    "code": "511060",
+    "name": "Verkehrsentwicklungsplanung",
+    "area": "09",
+    "group": "511",
+    "page": 588,
+    "balance": -2913758
+  },
+  {
+    "code": "511070",
+    "name": "Flächen- und grundstücksbezogene Daten",
+    "area": "09",
+    "group": "511",
+    "page": 592,
+    "balance": -2119928
+  },
+  {
+    "code": "511080",
+    "name": "Grundstücksneuordnung",
+    "area": "09",
+    "group": "511",
+    "page": 596,
+    "balance": -263270
+  },
+  {
+    "code": "511090",
+    "name": "Grundstückswertermittlung",
+    "area": "09",
+    "group": "511",
+    "page": 600,
+    "balance": -278427
+  },
+  {
+    "code": "511100",
+    "name": "Landschafts- und Grünordnungsplanung",
+    "area": "09",
+    "group": "511",
+    "page": 604,
+    "balance": -329884
+  },
+  {
+    "code": "521010",
+    "name": "Bauaufsichtliche Verfahren",
+    "area": "10",
+    "group": "521",
+    "page": 613,
+    "balance": -1870261
+  },
+  {
+    "code": "522020",
+    "name": "Wohnraumversorgung",
+    "area": "10",
+    "group": "522",
+    "page": 619,
+    "balance": -3811143
+  },
+  {
+    "code": "522030",
+    "name": "Fehlbelegungsabgabe",
+    "area": "10",
+    "group": "522",
+    "page": 623,
+    "balance": 5070
+  },
+  {
+    "code": "523010",
+    "name": "Denkmalschutz und -pflege",
+    "area": "10",
+    "group": "523",
+    "page": 628,
+    "balance": -685531
+  },
+  {
+    "code": "535010",
+    "name": "Konzessionsabgaben",
+    "area": "11",
+    "group": "535",
+    "page": 634,
+    "balance": 9100000
+  },
+  {
+    "code": "538020",
+    "name": "Abwasserbeseitigung",
+    "area": "11",
+    "group": "538",
+    "page": 639,
+    "balance": 2274630
+  },
+  {
+    "code": "541000",
+    "name": "Overhead Produktbereich 12",
+    "area": "12",
+    "group": "541",
+    "page": 646,
+    "balance": -11574981
+  },
+  {
+    "code": "541010",
+    "name": "Planung, Bau und Betrieb von öffentlichen Verkehrsflächen (Gemeinde)",
+    "area": "12",
+    "group": "541",
+    "page": 650,
+    "balance": -18846347
+  },
+  {
+    "code": "542010",
+    "name": "Planung, Bau und Betrieb von öffentlichen Verkehrsflächen (Kreis)",
+    "area": "12",
+    "group": "542",
+    "page": 657,
+    "balance": -239163
+  },
+  {
+    "code": "543010",
+    "name": "Planung, Bau und Betrieb von öffentlichen Verkehrsflächen (Land)",
+    "area": "12",
+    "group": "543",
+    "page": 662,
+    "balance": -126466
+  },
+  {
+    "code": "544010",
+    "name": "Planung, Bau und Betrieb von öffentlichen Verkehrsflächen (Bund)",
+    "area": "12",
+    "group": "544",
+    "page": 667,
+    "balance": -318709
+  },
+  {
+    "code": "546010",
+    "name": "Betrieb von Parkscheinautomaten",
+    "area": "12",
+    "group": "546",
+    "page": 673,
+    "balance": 2150624
+  },
+  {
+    "code": "547010",
+    "name": "ÖPNV",
+    "area": "12",
+    "group": "547",
+    "page": 680,
+    "balance": -54685068
+  },
+  {
+    "code": "548010",
+    "name": "Planung, Bau und Betrieb von Industriegleisanlagen",
+    "area": "12",
+    "group": "548",
+    "page": 685,
+    "balance": -9699
+  },
+  {
+    "code": "551000",
+    "name": "Overhead Produktbereich 13",
+    "area": "13",
+    "group": "551",
+    "page": 691,
+    "balance": -1845720
+  },
+  {
+    "code": "551010",
+    "name": "Grünpflege (inkl. Stadtbäume)",
+    "area": "13",
+    "group": "551",
+    "page": 695,
+    "balance": -10329451
+  },
+  {
+    "code": "551050",
+    "name": "Planung und Bau von Grünanlagen",
+    "area": "13",
+    "group": "551",
+    "page": 700,
+    "balance": -1202769
+  },
+  {
+    "code": "552010",
+    "name": "Planung, Bau und Betrieb von öffentlichen Gewässern",
+    "area": "13",
+    "group": "552",
+    "page": 706,
+    "balance": -3047759
+  },
+  {
+    "code": "553010",
+    "name": "Friedhöfe",
+    "area": "13",
+    "group": "553",
+    "page": 713,
+    "balance": -2064473
+  },
+  {
+    "code": "554010",
+    "name": "Maßnahmen des Natur- und Artenschutzes",
+    "area": "13",
+    "group": "554",
+    "page": 719,
+    "balance": -1727191
+  },
+  {
+    "code": "555010",
+    "name": "Bewirtschaftung des Stadtwaldes und forstwirtschaftliche Ordnungsaufgaben",
+    "area": "13",
+    "group": "555",
+    "page": 725,
+    "balance": -1092157
+  },
+  {
+    "code": "561010",
+    "name": "Maßnahmen des Umweltschutzes",
+    "area": "14",
+    "group": "561",
+    "page": 734,
+    "balance": -986721
+  },
+  {
+    "code": "561040",
+    "name": "Maßnahmen des Klimaschutzes und der Klimaanpassung",
+    "area": "14",
+    "group": "561",
+    "page": 738,
+    "balance": -6068273
+  },
+  {
+    "code": "571010",
+    "name": "Wirtschaftsförderung",
+    "area": "15",
+    "group": "571",
+    "page": 746,
+    "balance": -1257315
+  },
+  {
+    "code": "573010",
+    "name": "Wissenschafts- und Kongresszentrum",
+    "area": "15",
+    "group": "573",
+    "page": 752,
+    "balance": -3101154
+  },
+  {
+    "code": "573040",
+    "name": "Bürgerhäuser und Märkte",
+    "area": "15",
+    "group": "573",
+    "page": 756,
+    "balance": -2676506
+  },
+  {
+    "code": "573050",
+    "name": "Sonstige Beteiligungsergebnisse",
+    "area": "15",
+    "group": "573",
+    "page": 759,
+    "balance": 11040000
+  },
+  {
+    "code": "575010",
+    "name": "Tourismus",
+    "area": "15",
+    "group": "575",
+    "page": 763,
+    "balance": -683000
+  },
+  {
+    "code": "611010",
+    "name": "Steuern, allgemeine Zuweisungen, allgemeine Umlagen",
+    "area": "16",
+    "group": "611",
+    "page": 769,
+    "balance": 574659000
+  },
+  {
+    "code": "612010",
+    "name": "Sonstige allgemeine Finanzwirtschaft",
+    "area": "16",
+    "group": "612",
+    "page": 773,
+    "balance": -24655654
+  },
+  {
+    "code": "612020",
+    "name": "Stiftungen",
+    "area": "16",
+    "group": "612",
+    "page": 776,
+    "balance": 0
+  }
+]

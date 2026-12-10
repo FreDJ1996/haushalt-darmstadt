@@ -1,0 +1,682 @@
+[
+  {
+    "code": "111",
+    "name": "Verwaltungssteuerung und -service",
+    "area": "01",
+    "page": 29,
+    "personal": 34028000,
+    "cost": 65257255,
+    "income": 5269624,
+    "balance": -59987631
+  },
+  {
+    "code": "121",
+    "name": "Statistik und Wahlen",
+    "area": "02",
+    "page": 140,
+    "personal": 516430,
+    "cost": 1412108,
+    "income": 2975,
+    "balance": -1409133
+  },
+  {
+    "code": "122",
+    "name": "Ordnungsangelegenheiten",
+    "area": "02",
+    "page": 150,
+    "personal": 17150744,
+    "cost": 44223262,
+    "income": 16326368,
+    "balance": -27896894
+  },
+  {
+    "code": "126",
+    "name": "Brandschutz",
+    "area": "02",
+    "page": 210,
+    "personal": 9761240,
+    "cost": 20852401,
+    "income": 1137391,
+    "balance": -19715010
+  },
+  {
+    "code": "127",
+    "name": "Rettungsdienst",
+    "area": "02",
+    "page": 219,
+    "personal": 1294590,
+    "cost": 3119459,
+    "income": 2705681,
+    "balance": -413778
+  },
+  {
+    "code": "128",
+    "name": "Katastrophenschutz",
+    "area": "02",
+    "page": 225,
+    "personal": 246120,
+    "cost": 633770,
+    "income": 54175,
+    "balance": -579595
+  },
+  {
+    "code": "211",
+    "name": "Grundschulen",
+    "area": "03",
+    "page": 233,
+    "personal": 813990,
+    "cost": 15561770,
+    "income": 68837,
+    "balance": -15492933
+  },
+  {
+    "code": "216",
+    "name": "Kombinierte Haupt- und Realschulen",
+    "area": "03",
+    "page": 239,
+    "personal": 63920,
+    "cost": 1626935,
+    "income": 116120,
+    "balance": -1510815
+  },
+  {
+    "code": "217",
+    "name": "Gymnasien, Kollegs",
+    "area": "03",
+    "page": 245,
+    "personal": 740230,
+    "cost": 13186474,
+    "income": 2164265,
+    "balance": -11022209
+  },
+  {
+    "code": "218",
+    "name": "Gesamtschulen",
+    "area": "03",
+    "page": 251,
+    "personal": 246990,
+    "cost": 9462534,
+    "income": 423958,
+    "balance": -9038576
+  },
+  {
+    "code": "221",
+    "name": "Förderschulen",
+    "area": "03",
+    "page": 257,
+    "personal": 203130,
+    "cost": 3990937,
+    "income": 260311,
+    "balance": -3730626
+  },
+  {
+    "code": "231",
+    "name": "Berufliche Schulen",
+    "area": "03",
+    "page": 263,
+    "personal": 754220,
+    "cost": 15820728,
+    "income": 3500401,
+    "balance": -12320327
+  },
+  {
+    "code": "241",
+    "name": "Schülerbeförderung",
+    "area": "03",
+    "page": 269,
+    "personal": 0,
+    "cost": 3036100,
+    "income": 7500,
+    "balance": -3028600
+  },
+  {
+    "code": "242",
+    "name": "Fördermaßnahmen für Schüler",
+    "area": "03",
+    "page": 274,
+    "personal": 309300,
+    "cost": 320200,
+    "income": 0,
+    "balance": -320200
+  },
+  {
+    "code": "243",
+    "name": "Sonstige schulische Aufgaben",
+    "area": "03",
+    "page": 284,
+    "personal": 3355450,
+    "cost": 21478801,
+    "income": 1058441,
+    "balance": -20420360
+  },
+  {
+    "code": "251",
+    "name": "Wissenschaft und Forschung",
+    "area": "04",
+    "page": 303,
+    "personal": 0,
+    "cost": 278200,
+    "income": 22600,
+    "balance": -255600
+  },
+  {
+    "code": "252",
+    "name": "Nichtwissenschaftliche Museen, Sammlungen",
+    "area": "04",
+    "page": 307,
+    "personal": 2546750,
+    "cost": 8221053,
+    "income": 759835,
+    "balance": -7461218
+  },
+  {
+    "code": "253",
+    "name": "Zoologische und Botanische Gärten",
+    "area": "04",
+    "page": 324,
+    "personal": null,
+    "cost": 688413,
+    "income": null,
+    "balance": -688413
+  },
+  {
+    "code": "261",
+    "name": "Theater",
+    "area": "04",
+    "page": 327,
+    "personal": 0,
+    "cost": 23405596,
+    "income": 5809200,
+    "balance": -17596396
+  },
+  {
+    "code": "262",
+    "name": "Musikpflege",
+    "area": "04",
+    "page": 333,
+    "personal": 689300,
+    "cost": 1445295,
+    "income": 11315,
+    "balance": -1433980
+  },
+  {
+    "code": "263",
+    "name": "Musikschulen",
+    "area": "04",
+    "page": 344,
+    "personal": 5631190,
+    "cost": 6255311,
+    "income": 2641370,
+    "balance": -3613941
+  },
+  {
+    "code": "271",
+    "name": "Volkshochschulen",
+    "area": "04",
+    "page": 350,
+    "personal": 1151000,
+    "cost": 2538599,
+    "income": 1482905,
+    "balance": -1055694
+  },
+  {
+    "code": "272",
+    "name": "Büchereien",
+    "area": "04",
+    "page": 357,
+    "personal": 2158280,
+    "cost": 3144859,
+    "income": 189799,
+    "balance": -2955060
+  },
+  {
+    "code": "281",
+    "name": "Heimat- und sonstige Kulturpflege",
+    "area": "04",
+    "page": 364,
+    "personal": 852770,
+    "cost": 4951686,
+    "income": 159008,
+    "balance": -4792678
+  },
+  {
+    "code": "291",
+    "name": "Förderung von Kirchengemeinden und sonstigen Religionsgemeinschaften",
+    "area": "04",
+    "page": 374,
+    "personal": 0,
+    "cost": 287119,
+    "income": 0,
+    "balance": -287119
+  },
+  {
+    "code": "311",
+    "name": "Grundversorgung und Hilfen nach dem SGB XII",
+    "area": "05",
+    "page": 381,
+    "personal": 2325900,
+    "cost": 67860130,
+    "income": 45947490,
+    "balance": -21912640
+  },
+  {
+    "code": "312",
+    "name": "Grundsicherung für Arbeitssuchende nach dem SGB II",
+    "area": "05",
+    "page": 402,
+    "personal": 5142400,
+    "cost": 70036290,
+    "income": 45641940,
+    "balance": -24394350
+  },
+  {
+    "code": "313",
+    "name": "Hilfen für Asylbewerber",
+    "area": "05",
+    "page": 416,
+    "personal": 899300,
+    "cost": 14629981,
+    "income": 23917460,
+    "balance": 9287479
+  },
+  {
+    "code": "314",
+    "name": "Eingliederungshilfe nach SGB IX",
+    "area": "05",
+    "page": 422,
+    "personal": 2369440,
+    "cost": 25876967,
+    "income": 68500,
+    "balance": -25808467
+  },
+  {
+    "code": "315",
+    "name": "Soziale Einrichtungen",
+    "area": "05",
+    "page": 428,
+    "personal": 1169850,
+    "cost": 22828021,
+    "income": 6176708,
+    "balance": -16651313
+  },
+  {
+    "code": "341",
+    "name": "Unterhaltsvorschussleistungen",
+    "area": "05",
+    "page": 434,
+    "personal": 0,
+    "cost": 7405475,
+    "income": 5227000,
+    "balance": -2178475
+  },
+  {
+    "code": "343",
+    "name": "Betreuungsleistungen",
+    "area": "05",
+    "page": 440,
+    "personal": 565260,
+    "cost": 625403,
+    "income": 310,
+    "balance": -625093
+  },
+  {
+    "code": "351",
+    "name": "Sonstige soziale Hilfen und Leistungen",
+    "area": "05",
+    "page": 446,
+    "personal": 2513740,
+    "cost": 4900430,
+    "income": 117690,
+    "balance": -4782740
+  },
+  {
+    "code": "361",
+    "name": "Förderung von Kindern in Tageseinrichtungen und Tagespflege",
+    "area": "06",
+    "page": 463,
+    "personal": 0,
+    "cost": 2100000,
+    "income": 0,
+    "balance": -2100000
+  },
+  {
+    "code": "362",
+    "name": "Jugendarbeit",
+    "area": "06",
+    "page": 469,
+    "personal": 927810,
+    "cost": 7911208,
+    "income": 503994,
+    "balance": -7407214
+  },
+  {
+    "code": "363",
+    "name": "Sonstige Leistungen der Kinder-, Jugend- und Familienhilfe",
+    "area": "06",
+    "page": 475,
+    "personal": 8755960,
+    "cost": 77950691,
+    "income": 8312310,
+    "balance": -69638381
+  },
+  {
+    "code": "365",
+    "name": "Tageseinrichtungen für Kinder",
+    "area": "06",
+    "page": 503,
+    "personal": 37241520,
+    "cost": 126531565,
+    "income": 28954201,
+    "balance": -97577364
+  },
+  {
+    "code": "366",
+    "name": "Einrichtungen der Jugendarbeit",
+    "area": "06",
+    "page": 510,
+    "personal": 1349146,
+    "cost": 5307517,
+    "income": 5225,
+    "balance": -5302292
+  },
+  {
+    "code": "367",
+    "name": "Sonstige Einrichtungen der Kinder-, Jugend- und Familienhilfe",
+    "area": "06",
+    "page": 521,
+    "personal": 1233450,
+    "cost": 1818203,
+    "income": 291031,
+    "balance": -1527172
+  },
+  {
+    "code": "411",
+    "name": "Krankenhäuser",
+    "area": "07",
+    "page": 535,
+    "personal": null,
+    "cost": 14390995,
+    "income": 501310,
+    "balance": -13889685
+  },
+  {
+    "code": "412",
+    "name": "Gesundheitseinrichtungen",
+    "area": "07",
+    "page": 541,
+    "personal": 87370,
+    "cost": 125210,
+    "income": 57000,
+    "balance": -68210
+  },
+  {
+    "code": "414",
+    "name": "Maßnahmen der Gesundheitspflege",
+    "area": "07",
+    "page": 545,
+    "personal": null,
+    "cost": 2444769,
+    "income": 6771,
+    "balance": -2437998
+  },
+  {
+    "code": "421",
+    "name": "Förderung des Sports",
+    "area": "08",
+    "page": 556,
+    "personal": 415900,
+    "cost": 3121909,
+    "income": 123062,
+    "balance": -2998847
+  },
+  {
+    "code": "424",
+    "name": "Sportstätten und Bäder",
+    "area": "08",
+    "page": 565,
+    "personal": 226530,
+    "cost": 18888671,
+    "income": 1287815,
+    "balance": -17600856
+  },
+  {
+    "code": "511",
+    "name": "Räumliche Planungs- und Entwicklungsmaßnahmen",
+    "area": "09",
+    "page": 575,
+    "personal": 7024016,
+    "cost": 13881818,
+    "income": 1156034,
+    "balance": -12725784
+  },
+  {
+    "code": "521",
+    "name": "Bau- und Grundstücksordnung",
+    "area": "10",
+    "page": 608,
+    "personal": 2830200,
+    "cost": 3670721,
+    "income": 1800460,
+    "balance": -1870261
+  },
+  {
+    "code": "522",
+    "name": "Wohnbauförderung",
+    "area": "10",
+    "page": 615,
+    "personal": 816610,
+    "cost": 4276269,
+    "income": 470196,
+    "balance": -3806073
+  },
+  {
+    "code": "523",
+    "name": "Denkmalschutz und -pflege",
+    "area": "10",
+    "page": 624,
+    "personal": 616390,
+    "cost": 686741,
+    "income": 1210,
+    "balance": -685531
+  },
+  {
+    "code": "535",
+    "name": "Konzessionsabgaben",
+    "area": "11",
+    "page": 632,
+    "personal": null,
+    "cost": null,
+    "income": 9100000,
+    "balance": 9100000
+  },
+  {
+    "code": "538",
+    "name": "Abwasserbeseitigung",
+    "area": "11",
+    "page": 635,
+    "personal": 1697234,
+    "cost": 36786110,
+    "income": 39060740,
+    "balance": 2274630
+  },
+  {
+    "code": "541",
+    "name": "Gemeindestraßen",
+    "area": "12",
+    "page": 643,
+    "personal": 7273470,
+    "cost": 31743477,
+    "income": 1322149,
+    "balance": -30421328
+  },
+  {
+    "code": "542",
+    "name": "Kreisstraßen",
+    "area": "12",
+    "page": 654,
+    "personal": 0,
+    "cost": 330705,
+    "income": 91542,
+    "balance": -239163
+  },
+  {
+    "code": "543",
+    "name": "Landesstraßen",
+    "area": "12",
+    "page": 659,
+    "personal": 0,
+    "cost": 164046,
+    "income": 37580,
+    "balance": -126466
+  },
+  {
+    "code": "544",
+    "name": "Bundesstraßen",
+    "area": "12",
+    "page": 664,
+    "personal": 0,
+    "cost": 602938,
+    "income": 284229,
+    "balance": -318709
+  },
+  {
+    "code": "546",
+    "name": "Parkeinrichtungen",
+    "area": "12",
+    "page": 669,
+    "personal": 0,
+    "cost": 699376,
+    "income": 2850000,
+    "balance": 2150624
+  },
+  {
+    "code": "547",
+    "name": "ÖPNV",
+    "area": "12",
+    "page": 675,
+    "personal": 1247210,
+    "cost": 55107563,
+    "income": 422495,
+    "balance": -54685068
+  },
+  {
+    "code": "548",
+    "name": "Sonstiger Personen- und Güterverkehr",
+    "area": "12",
+    "page": 682,
+    "personal": 0,
+    "cost": 12699,
+    "income": 3000,
+    "balance": -9699
+  },
+  {
+    "code": "551",
+    "name": "Öffentliches Grün/Landschaftsbau",
+    "area": "13",
+    "page": 688,
+    "personal": 5844719,
+    "cost": 13676407,
+    "income": 298467,
+    "balance": -13377940
+  },
+  {
+    "code": "552",
+    "name": "Öffentliche Gewässer/Wasserbauliche Anlagen",
+    "area": "13",
+    "page": 703,
+    "personal": 182148,
+    "cost": 3098609,
+    "income": 50850,
+    "balance": -3047759
+  },
+  {
+    "code": "553",
+    "name": "Friedhofs- und Bestattungswesen",
+    "area": "13",
+    "page": 708,
+    "personal": 3843610,
+    "cost": 6355755,
+    "income": 4291282,
+    "balance": -2064473
+  },
+  {
+    "code": "554",
+    "name": "Natur- und Landschaftspflege",
+    "area": "13",
+    "page": 715,
+    "personal": 666020,
+    "cost": 1826784,
+    "income": 99593,
+    "balance": -1727191
+  },
+  {
+    "code": "555",
+    "name": "Land- und Forstwirtschaft",
+    "area": "13",
+    "page": 721,
+    "personal": 719820,
+    "cost": 1359999,
+    "income": 267842,
+    "balance": -1092157
+  },
+  {
+    "code": "561",
+    "name": "Umweltschutzmaßnahmen",
+    "area": "14",
+    "page": 729,
+    "personal": 1845470,
+    "cost": 7290980,
+    "income": 235986,
+    "balance": -7054994
+  },
+  {
+    "code": "571",
+    "name": "Wirtschaftsförderung",
+    "area": "15",
+    "page": 742,
+    "personal": 383180,
+    "cost": 1327315,
+    "income": 70000,
+    "balance": -1257315
+  },
+  {
+    "code": "573",
+    "name": "Allgemeine Einrichtungen und Unternehmen",
+    "area": "15",
+    "page": 748,
+    "personal": 361800,
+    "cost": 6738378,
+    "income": 12000718,
+    "balance": 5262340
+  },
+  {
+    "code": "575",
+    "name": "Tourismus",
+    "area": "15",
+    "page": 760,
+    "personal": null,
+    "cost": 683000,
+    "income": null,
+    "balance": -683000
+  },
+  {
+    "code": "611",
+    "name": "Steuern, allg. Zuweisungen, allg. Umlagen",
+    "area": "16",
+    "page": 766,
+    "personal": null,
+    "cost": 91309000,
+    "income": 665968000,
+    "balance": 574659000
+  },
+  {
+    "code": "612",
+    "name": "Sonstige allgemeine Finanzwirtschaft",
+    "area": "16",
+    "page": 770,
+    "personal": null,
+    "cost": 34950075,
+    "income": 10294421,
+    "balance": -24655654
+  }
+]

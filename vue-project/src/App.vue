@@ -1,104 +1,291 @@
 <script setup lang="ts">
-/**
- * App-Rahmen. Kopf- und Fußzeile sind hier einmal gesetzt und gelten damit für
- * jede Seite. `<wa-page>` von Web Awesome übernimmt das Grundraster und hält die
- * Fußzeile unten, auch wenn eine Seite wenig Inhalt hat.
- *
- * Geteilte Datei — bitte nicht für einzelne Seiten anpassen.
- */
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterView } from 'vue-router'
-import TheHeader from '@/components/layout/TheHeader.vue'
-import TheFooter from '@/components/layout/TheFooter.vue'
-import MuensterhackBadge from '@/components/layout/MuensterhackBadge.vue'
+import { computed, ref, watch } from 'vue'
+import { cash, income, expenses, result, source, topics } from './data/darmstadt'
+import { kinds, impact, valid, type Kind, type Measure } from './lib/massnahmen'
 
-const kopf = ref<HTMLElement | null>(null)
-let beobachter: ResizeObserver | undefined
-
-/* Der Seitenkopf klebt oben und ist auf schmalen Bildschirmen mehrzeilig. Seine
-   tatsächliche Höhe braucht main.css (scroll-padding-top), damit per Tastatur
-   fokussierte Elemente nicht unter ihm verschwinden. */
-onMounted(() => {
-  if (!kopf.value) return
-  beobachter = new ResizeObserver(() => {
-    document.documentElement.style.setProperty(
-      '--mm-kopf-hoehe',
-      `${kopf.value?.offsetHeight ?? 0}px`,
-    )
-  })
-  beobachter.observe(kopf.value)
-})
-onBeforeUnmount(() => beobachter?.disconnect())
-
-/* Eigener Sprunglink statt dem von <wa-page>: Dessen href="#main-content"
-   würde im Hash-Router als Route gelesen und auf die Startseite umleiten. */
-function zumInhalt(): void {
-  document.getElementById('inhalt')?.focus()
+const key = 'darmstadt-money:planung-2027:v1'
+const notice = ref('')
+function load(): Measure[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(key) || '[]')
+    if (Array.isArray(saved) && saved.every(valid)) return saved
+  } catch {
+    /* Das Szenario bleibt auch ohne Browserspeicher nutzbar. */
+  }
+  notice.value = 'Lokale Maßnahmen konnten nicht geladen werden.'
+  return []
+}
+const measures = ref(load())
+watch(
+  measures,
+  (value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      notice.value = 'Speichern ist in diesem Browser nicht möglich.'
+    }
+  },
+  { deep: true, flush: 'sync' },
+)
+const totals = computed(() =>
+  measures.value
+    .filter((m) => m.active)
+    .reduce(
+      (sum, m) => {
+        const x = impact(m)
+        return {
+          result: sum.result + x.result,
+          cash: sum.cash + x.cash,
+          annual: sum.annual + x.annual,
+        }
+      },
+      { result: 0, cash: 0, annual: 0 },
+    ),
+)
+const euro = (n: number) =>
+  n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+const signed = (n: number) => (n > 0 ? '+' : '') + euro(n)
+const million = (n: number) =>
+  (n / 1e6).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const months = Array.from({ length: 12 }, (_, i) =>
+  new Date(2027, i, 1).toLocaleString('de-DE', { month: 'long' }),
+)
+const name = ref(''),
+  kind = ref<Kind>('ausgabe'),
+  amount = ref<number | ''>(''),
+  month = ref(1)
+const editId = ref<string | null>(null)
+function clearForm() {
+  name.value = ''
+  kind.value = 'ausgabe'
+  amount.value = ''
+  month.value = 1
+  editId.value = null
+}
+function save() {
+  const m = {
+    id: editId.value ?? crypto.randomUUID(),
+    name: name.value.trim(),
+    kind: kind.value,
+    amount: amount.value,
+    month: month.value,
+    active: measures.value.find((v) => v.id === editId.value)?.active ?? true,
+  }
+  if (!valid(m)) {
+    notice.value = 'Bitte Bezeichnung und gültigen Betrag eingeben.'
+    return
+  }
+  measures.value = editId.value
+    ? measures.value.map((v) => (v.id === editId.value ? m : v))
+    : [...measures.value, m]
+  notice.value = 'Maßnahme übernommen.'
+  clearForm()
+}
+function edit(m: Measure) {
+  editId.value = m.id
+  name.value = m.name
+  kind.value = m.kind
+  amount.value = m.amount
+  month.value = m.month
+  document.getElementById('massnahme')?.focus()
+}
+function remove(id: string) {
+  measures.value = measures.value.filter((m) => m.id !== id)
+  if (editId.value === id) clearForm()
 }
 </script>
 
 <template>
-  <wa-page disable-navigation-toggle>
-    <header ref="kopf" slot="header" class="mm-shell__header">
-      <a href="#inhalt" class="mm-sprunglink" @click.prevent="zumInhalt">Zum Inhalt springen</a>
-      <TheHeader />
-    </header>
-
-    <main id="inhalt" tabindex="-1">
-      <RouterView />
-    </main>
-
-    <footer slot="footer" class="mm-shell__footer">
-      <TheFooter />
-    </footer>
-  </wa-page>
-
-  <MuensterhackBadge />
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="#start"><b>DA</b> Darmstadt Money</a>
+      <nav aria-label="Abschnitte">
+        <a href="#vergleich">Vergleich</a><a href="#quellen">Quellen</a>
+      </nav>
+    </div>
+  </header>
+  <main id="start" class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">HAUSHALTSWERKSTATT · DARMSTADT</p>
+        <h1>Haushalt 2027</h1>
+        <p>Den Plan mit 2026 vergleichen und eigene Maßnahmen durchrechnen.</p>
+      </div>
+      <a class="primary" href="#werkstatt">Zur Werkstatt ↓</a>
+    </section>
+    <div class="stand">
+      <strong>Planungsstand</strong> Mittelfristige Finanzplanung aus dem Doppelhaushalt 2025/26,
+      Stand der Änderungsvorlage 2026. Der eigenständige Entwurf 2027 ist in dieser Demo noch offen.
+      <a href="#quellen">Quellen ansehen ↗</a>
+    </div>
+    <section class="overview" aria-label="Haushaltsüberblick">
+      <article class="hero">
+        <p class="eyebrow">FINANZPLANUNG 2027</p>
+        <h2>Ordentliches Ergebnis</h2>
+        <p class="big">{{ million(result.b) }} <small>Mio. €</small></p>
+        <div class="rule"></div>
+        <div class="compare">
+          <span
+            >Ansatz 2026<br /><b>{{ million(result.a) }} Mio. €</b></span
+          ><span
+            >Differenz<br /><b>+{{ million(result.b - result.a) }} Mio. €</b></span
+          >
+        </div>
+      </article>
+      <article class="box chart">
+        <p class="eyebrow">GESAMTHAUSHALT</p>
+        <h2>Erträge und Aufwendungen</h2>
+        <div class="legend"><span>● Ansatz 2026</span><span>● Planung 2027</span></div>
+        <div v-for="(row, i) in [income, expenses]" :key="row.label" class="barset">
+          <strong
+            >{{ i === 0 ? 'Erträge' : 'Aufwendungen' }}
+            <small>inkl. Finanzpositionen</small></strong
+          >
+          <div v-for="year in ['a', 'b'] as const" :key="year" class="barrow">
+            <i :class="year" :style="{ width: (row[year] / 1100000000) * 100 + '%' }"></i
+            ><span>{{ million(row[year]) }} Mio. €</span>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="werkstatt">
+      <p class="eyebrow">SZENARIO · 2027</p>
+      <h2 class="section-title">Deine Haushaltswerkstatt</h2>
+      <p>Aktiviere Maßnahmen einzeln oder gemeinsam. Dein Szenario bleibt in diesem Browser.</p>
+      <div class="work">
+        <form class="box" @submit.prevent="save">
+          <h3>{{ editId ? 'Maßnahme bearbeiten' : 'Eigene Maßnahme' }}</h3>
+          <label
+            >Bezeichnung<input
+              id="massnahme"
+              v-model="name"
+              required
+              maxlength="120"
+              placeholder="z. B. Zuschuss für Vereinsarbeit"
+          /></label>
+          <label
+            >Art der Maßnahme<select v-model="kind">
+              <option v-for="(label, k) in kinds" :key="k" :value="k">{{ label }}</option>
+            </select></label
+          >
+          <div class="pair">
+            <label
+              >{{ kind === 'invest' ? 'Einmalbetrag (€)' : 'Jahresbetrag (€)'
+              }}<input
+                v-model.number="amount"
+                type="number"
+                step="1"
+                min="1"
+                max="10000000000"
+                required
+                placeholder="120000" /></label
+            ><label
+              >{{ kind === 'invest' ? 'Auszahlung' : 'Wirksam ab'
+              }}<select v-model="month">
+                <option v-for="(label, i) in months" :key="i" :value="i + 1">{{ label }}</option>
+              </select></label
+            >
+          </div>
+          <button class="primary">
+            {{ editId ? 'Änderung übernehmen' : '+ Maßnahme hinzufügen' }}
+          </button>
+          <button v-if="editId" type="button" @click="clearForm">Abbrechen</button
+          ><small role="status">{{ notice }}</small>
+        </form>
+        <article class="box balance">
+          <p class="eyebrow">DEIN SZENARIO</p>
+          <h3>Ergebnis nach Maßnahmen</h3>
+          <div class="total">{{ euro(result.b + totals.result) }}</div>
+          <dl>
+            <div>
+              <dt>Ergebniswirkung 2027</dt>
+              <dd>{{ signed(totals.result) }}</dd>
+            </div>
+            <div>
+              <dt>Ergebniswirkung im vollen Folgejahr</dt>
+              <dd>{{ signed(totals.annual) }}</dd>
+            </div>
+            <div>
+              <dt>Zahlungswirkung 2027</dt>
+              <dd>{{ signed(totals.cash) }}</dd>
+            </div>
+            <div>
+              <dt>Zahlungsmittelsaldo vor Finanzierung mit Maßnahmen</dt>
+              <dd>{{ euro(cash.b + totals.cash) }}</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+      <div v-if="measures.length" class="box list">
+        <h3>Meine Maßnahmen</h3>
+        <div v-for="m in measures" :key="m.id" class="item">
+          <label><input v-model="m.active" type="checkbox" />{{ m.name }}</label
+          ><span>{{ kinds[m.kind] }} · {{ euro(m.amount) }} · {{ months[m.month - 1] }}</span
+          ><button @click="edit(m)">Bearbeiten</button
+          ><button @click="remove(m.id)">Entfernen</button>
+        </div>
+      </div>
+      <details>
+        <summary>Wie wird gerechnet?</summary>
+        <p>
+          Laufende Beträge wirken ab dem Startmonat anteilig bis Dezember, auf volle Euro gerundet.
+          Im Folgejahr wirken sie zwölf Monate. Die Demo nimmt für laufende Maßnahmen eine
+          gleichzeitige Zahlung an. Eine Investition verändert im Modell nur den Zahlungsmittelsaldo
+          2027 um den Einmalbetrag. Abschreibung, Finanzierung und Folgekosten sind separat zu
+          modellieren.
+        </p>
+      </details>
+    </section>
+    <section id="vergleich">
+      <p class="eyebrow">PLANVERGLEICH</p>
+      <h2 class="section-title">2026 und 2027 im Detail</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Haushaltsposition</th>
+              <th>Ansatz 2026</th>
+              <th>Planung 2027</th>
+              <th>Differenz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in topics" :key="r.label">
+              <th>{{ r.label }}</th>
+              <td>{{ euro(r.a) }}</td>
+              <td>{{ euro(r.b) }}</td>
+              <td>{{ signed(r.b - r.a) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="quellen">
+      <p class="eyebrow">DATENGRUNDLAGE</p>
+      <h2 class="section-title">Quellen und Planungsstand</h2>
+      <p>
+        Die Werte stammen aus den Detailtabellen des Ergebnis- und Finanzhaushalts, PDF-Seiten 7–10
+        der Anlage 2 zur öffentlichen Magistratsvorlage 2026/0036. Die Spalte 2027 ist der damalige
+        Ausblick. Für 2026 wird einheitlich die Detailtabelle verwendet. Die Satzungsübersicht auf
+        PDF-Seite 4 weicht bei den Aufwendungen um 347 € ab.
+      </p>
+      <a :href="source">Haushaltsplan 2025/26 zur Änderungsvorlage öffnen ↗</a>
+      <p>
+        Im September meldete die Stadt für die neueren Beratungen 2027 ein vorläufiges Plandefizit
+        von rund 110 Mio. €. Die Szenariorechnung nutzt ausschließlich die oben belegte
+        Finanzplanung. Datenprüfung am 10. Dezember 2026.
+      </p>
+      <a
+        href="https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/haushaltsberatungen-2027-werden-zeitlich-angepasst"
+        >Mitteilung der Stadt vom 22. September 2026 ↗</a
+      >
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      Darmstadt Money · Öffentliche Demo auf Grundlage von
+      <a href="https://github.com/codeformuenster/haushalt-muenster-2026">Münster Money</a> ·
+      <a href="https://github.com/FreDJ1996/haushalt-darmstadt">Quellcode</a>
+    </div>
+  </footer>
 </template>
-
-<style scoped>
-/* Der eingebaute Sprunglink von <wa-page> (englisch, bricht den Hash-Router). */
-wa-page::part(skip-to-content) {
-  display: none;
-}
-
-/* Unsichtbar, bis er per Tab den Fokus bekommt. */
-.mm-sprunglink {
-  position: absolute;
-  inset-inline-start: var(--wa-space-m);
-  top: var(--wa-space-s);
-  z-index: 10;
-  padding: var(--wa-space-xs) var(--wa-space-m);
-  border-radius: var(--wa-border-radius-m);
-  background: var(--wa-color-surface-raised);
-  color: var(--wa-color-text-link);
-  font-weight: var(--wa-font-weight-semibold);
-  transform: translateY(-200%);
-}
-
-.mm-sprunglink:focus {
-  transform: none;
-  outline: var(--wa-focus-ring);
-  outline-offset: 2px;
-}
-
-.mm-shell__header {
-  /* <wa-page> setzt seine slotted Kopf- und Fusszeile auf display:flex und
-     zentriert sie. Dadurch schrumpfen sie auf Inhaltsbreite und sitzen nicht
-     mehr buendig ueber dem Seiteninhalt — deshalb hier zurueck auf block. */
-  display: block;
-  /* <wa-page> gibt den Slot-Bereichen eigenes Padding, das sich zu dem der
-     Kopfzeile addieren würde — dann stünde sie nicht mehr bündig zum Inhalt. */
-  padding: 0;
-  position: relative;
-  border-bottom: 1px solid var(--wa-color-surface-border);
-  background-color: var(--wa-color-surface-raised);
-}
-
-.mm-shell__footer {
-  display: block;
-  padding: 0;
-  border-top: 1px solid var(--wa-color-surface-border);
-  background-color: var(--wa-color-surface-raised);
-}
-</style>

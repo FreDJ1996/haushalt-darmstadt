@@ -98,6 +98,7 @@ export default { ...${JSON.stringify({ titel, datum, teaser })}, bild: ${bild}, 
 
 // https://vite.dev/config/
 export default defineConfig({
+  publicDir: false,
   plugins: [
     newsMarkdown(),
     vue({

@@ -13,11 +13,16 @@ const ISSUES_URL = 'https://github.com/FreDJ1996/haushalt-darmstadt/issues'
     />
 
     <section class="mm-impressum" aria-labelledby="impressum-anbieter">
-      <h2 id="impressum-anbieter">Anbieter</h2>
+      <h2 id="impressum-anbieter">Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV</h2>
       <p>
-        Darmstadt Money ist ein privates, nicht-kommerzielles Hobbyprojekt von Frederik Jobst. Es
-        steht in keiner Verbindung zu einer Partei, Fraktion oder Organisation und wird weder
-        gefördert noch beauftragt.
+        Frederik Jobst<br />
+        Jahnstraße 63<br />
+        64285 Darmstadt
+      </p>
+      <p>
+        Darmstadt Money ist ein privates, nicht-kommerzielles Hobbyprojekt. Es steht in keiner
+        Verbindung zu einer Partei, Fraktion oder Organisation und wird weder gefördert noch
+        beauftragt. Verantwortlich für den Inhalt ist die oben genannte Person.
       </p>
 
       <h3>Kontakt</h3>

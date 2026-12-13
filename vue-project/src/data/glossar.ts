@@ -1,20 +1,15 @@
 /**
- * Glossar: kurze Erklärungen zu den Fachwörtern, die in Münster Money vorkommen.
+ * Glossar: kurze Erklärungen zu den Fachwörtern rund um den Haushalt der
+ * Wissenschaftsstadt Darmstadt (hessisches NKHR / kommunale Doppik).
  *
  * Die Einträge erscheinen an zwei Stellen: `kurz` im Aufklappfenster von
  * <GlossarBegriff id="..."> direkt im Text, `kurz` und `lang` zusammen auf der
- * Glossar-Seite (Komponente BegriffeListe).
- *
- * Die Texte sind ein Entwurf, Review durch das Team steht aus. Sie erklären
- * allgemein, wie ein kommunaler Haushalt in NRW (NKF) funktioniert, und nennen
- * bewusst keine Zahlen aus dem Münsteraner Plan.
+ * Glossar-Seite.
  *
  * Neuer Begriff: einen Eintrag unten ergänzen. Der Schlüssel ist die ID, in
  * Kleinbuchstaben ohne Umlaute und mit Bindestrichen (z. B. `freiwillige-leistung`).
- * `kurz` hat ein bis zwei Sätze und muss ins Aufklappfenster passen, `lang` ist
- * optional und ergänzt zwei bis vier Sätze für die Glossar-Seite. `siehe`
- * verweist auf verwandte Einträge. Tippfehler in IDs, sowohl in `siehe` als auch
- * in <GlossarBegriff id="...">, lassen die Typprüfung (vue-tsc) scheitern.
+ * Tippfehler in IDs, sowohl in `siehe` als auch in <GlossarBegriff id="...">,
+ * lassen die Typprüfung (vue-tsc) scheitern.
  */
 
 export interface Begriff {
@@ -33,184 +28,214 @@ export interface Begriff {
 export const GLOSSAR = {
   haushalt: {
     begriff: 'Haushalt',
-    kurz: 'Der Haushalt, genauer der Haushaltsplan, legt fest, mit welchen Erträgen die Stadt rechnet und wofür sie Geld ausgeben darf. Der Rat beschließt ihn als Teil der Haushaltssatzung.',
-    lang: 'Für die Verwaltung ist der Haushaltsplan verbindlich: Sie darf grundsätzlich nur ausgeben, was darin vorgesehen ist. Ausnahmen für über- und außerplanmäßige Ausgaben sind eng begrenzt. In NRW besteht er vor allem aus dem Ergebnisplan, dem Finanzplan und den Teilplänen für die einzelnen Produktbereiche. Dazu kommen Anlagen wie der Stellenplan.',
-    siehe: ['doppelhaushalt', 'ergebnisplan', 'finanzplan', 'stellenplan'],
+    kurz: 'Der Haushalt, genauer der Haushaltsplan, legt fest, mit welchen Erträgen die Stadt rechnet und wofür sie Geld ausgeben darf. Die Stadtverordnetenversammlung beschließt ihn als Teil der Haushaltssatzung.',
+    lang: 'Für den Magistrat und die Verwaltung ist der Haushaltsplan verbindlich: Ausgaben dürfen grundsätzlich nur geleistet werden, wenn Mittel dafür veranschlagt sind. In Hessen gliedert sich der Haushalt nach dem Neuen Kommunalen Haushalts- und Rechnungswesen (NKHR) in den Ergebnishaushalt, den Finanzhaushalt und die Teilhaushalte für die Produktbereiche und Produktgruppen. Hinzu kommen Anlagen wie der Stellenplan und die Übersicht über Verpflichtungsermächtigungen.',
+    siehe: ['doppelhaushalt', 'ansatz', 'ergebnisplan', 'finanzplan', 'stellenplan'],
   },
   doppelhaushalt: {
     begriff: 'Doppelhaushalt',
-    kurz: 'Ein Doppelhaushalt regelt zwei Haushaltsjahre in einem Plan, hier 2026 und 2027. Der Rat beschließt beide Jahre auf einmal, die Zahlen stehen aber für jedes Jahr getrennt.',
-    lang: 'Das spart Arbeit und gibt der Verwaltung Planungssicherheit. Die Zahlen für das zweite Jahr beruhen allerdings auf älteren Annahmen und sind unsicherer. Ändert sich die Lage stark, kann der Rat einen Nachtragshaushalt beschließen.',
-    siehe: ['haushalt', 'haushaltssperre'],
+    kurz: 'Ein Doppelhaushalt regelt zwei Haushaltsjahre in einer gemeinsamen Haushaltssatzung, etwa in Darmstadt für 2025 und 2026. Die Stadtverordnetenversammlung beschließt beide Jahre zusammen, die Ansätze stehen jedoch getrennt je Jahr.',
+    lang: 'Das spart Beratungsaufwand und gibt Verwaltung und Trägern Planungssicherheit über zwei Jahre. Die Werte für das zweite Jahr beruhen allerdings auf früheren Schätzungen und können sich verändern. Ändern sich Rahmenbedingungen deutlich, wird eine Nachtragssatzung oder ein neuer Entwurf nötig.',
+    siehe: ['haushalt', 'ansatz', 'finanzplanung', 'haushaltssperre'],
+  },
+  ansatz: {
+    begriff: 'Ansatz',
+    kurz: 'Der Ansatz ist der verbindlich geplante Betrag für ein bestimmtes Haushaltsjahr. Er steht im beschlossenen Haushaltsplan oder im Entwurf für dieses Jahr.',
+    lang: 'Vom Ansatz zu unterscheiden sind das spätere tatsächliche Ist-Ergebnis im Jahresabschluss sowie die bloßen Ausblicke in der mittelfristigen Finanzplanung für spätere Jahre. In den Darmstädter Tabellen stammen die Ansätze 2024 bis 2026 aus dem Doppelhaushalt beziehungsweise der Änderungsvorlage.',
+    siehe: ['haushalt', 'finanzplanung', 'jahresergebnis'],
+  },
+  finanzplanung: {
+    begriff: 'Finanzplanung',
+    kurz: 'Die mittelfristige Ergebnis- und Finanzplanung (FiPla) blickt auf die drei Jahre nach dem laufenden Planjahr voraus. Sie zeigt erwartete Entwicklungen, begründet aber noch keine unmittelbare Ausgabeermächtigung.',
+    lang: 'Im Darmstädter Doppelhaushalt 2025/26 umfasst die Finanzplanung die Jahre 2027 bis 2029. Diese Zahlen bilden den damals absehbaren Trend ab, werden bei der Aufstellung des eigentlichen Haushalts für 2027 jedoch vollständig neu berechnet und können durch aktuelle Steuer- oder Tarifentwicklungen stark abweichen.',
+    siehe: ['ansatz', 'doppelhaushalt', 'ergebnisplan', 'finanzplan'],
+  },
+  nkhr: {
+    begriff: 'Neues Kommunales Haushalts- und Rechnungswesen',
+    abkuerzung: 'NKHR',
+    kurz: 'Das NKHR ist das doppische Rechnungswesen der hessischen Kommunen nach der Hessischen Gemeindeordnung (HGO) und der GemHVO. Es orientiert sich an der kaufmännischen doppelten Buchführung.',
+    lang: 'Im Gegensatz zur früheren Kameralistik betrachtet die Doppik nicht nur den Geldfluss (Einzahlungen und Auszahlungen), sondern bildet auch den Ressourcenverbrauch und den Wertverzehr ab. Dazu gehören insbesondere Abschreibungen auf Infrastruktur und Gebäude sowie Rückstellungen für künftige Verpflichtungen.',
+    siehe: ['ergebnisplan', 'finanzplan', 'investitionen', 'ergebnisruecklage'],
   },
   ergebnisplan: {
-    begriff: 'Ergebnisplan',
-    kurz: 'Der Ergebnisplan stellt alle geplanten Erträge und Aufwendungen eines Jahres gegenüber. Er ähnelt der Gewinn-und-Verlust-Rechnung eines Unternehmens.',
-    lang: 'Er enthält auch Posten, bei denen kein Geld fließt, zum Beispiel Abschreibungen auf Gebäude und Straßen oder Rückstellungen für Pensionen. Unter dem Strich steht das Jahresergebnis. Für jeden Produktbereich gibt es einen eigenen Teilergebnisplan, im Münsteraner Plan sogar für jede Produktgruppe.',
-    siehe: ['ertraege', 'aufwendungen', 'jahresergebnis', 'finanzplan'],
+    begriff: 'Ergebnishaushalt',
+    kurz: 'Der Ergebnishaushalt (auch Ergebnisplan) stellt alle geplanten Erträge und Aufwendungen eines Haushaltsjahres gegenüber. Er entspricht im Aufbau der Gewinn- und Verlustrechnung eines Unternehmens.',
+    lang: 'Im Ergebnishaushalt stehen auch nicht zahlungswirksame Vorgänge wie Abschreibungen auf Gebäude oder Zuführungen zu Pensionsrückstellungen. Die Differenz aus Erträgen und Aufwendungen bildet das ordentliche Ergebnis und zusammen mit dem außerordentlichen Ergebnis das Jahresergebnis. Für jeden Aufgabenbereich gibt es eigene Teilergebnishaushalte.',
+    siehe: ['ertraege', 'aufwendungen', 'ordentliches-ergebnis', 'jahresergebnis', 'finanzplan'],
   },
   finanzplan: {
-    begriff: 'Finanzplan',
-    kurz: 'Der Finanzplan zeigt, wie viel Geld tatsächlich in die Stadtkasse fließt und wieder hinaus, also alle Einzahlungen und Auszahlungen. Dazu gehören auch Investitionen und Kredite.',
-    lang: 'Posten ohne Zahlung wie Abschreibungen fehlen hier. Der Plan ist in drei Teile gegliedert: laufende Verwaltungstätigkeit, Investitionstätigkeit und Finanzierungstätigkeit. Daran lässt sich ablesen, ob die Stadt für ihre Ausgaben Kredite aufnehmen muss.',
-    siehe: ['einzahlungen-auszahlungen', 'investitionen', 'ergebnisplan'],
-  },
-  jahresergebnis: {
-    begriff: 'Jahresergebnis',
-    kurz: 'Das Jahresergebnis ist die Differenz aus allen Erträgen und Aufwendungen eines Jahres. Ist es negativ, spricht man von einem Fehlbetrag oder Defizit.',
-    lang: 'Es setzt sich vor allem aus dem ordentlichen Ergebnis (laufender Betrieb der Stadt) und dem Finanzergebnis (Zinsen, Gewinnausschüttungen von Beteiligungen) zusammen. Ein außerordentliches Ergebnis kommt nur bei seltenen, ungewöhnlichen Ereignissen hinzu. Das Jahresergebnis entscheidet, ob der Haushalt ausgeglichen ist. Ein Fehlbetrag verringert das Eigenkapital der Stadt: zuerst die Ausgleichsrücklage, danach die allgemeine Rücklage.',
+    begriff: 'Finanzhaushalt',
+    kurz: 'Der Finanzhaushalt (auch Finanzplan) erfasst alle tatsächlichen Geldflüsse in die Stadtkasse und aus ihr heraus: alle Einzahlungen und Auszahlungen eines Jahres, inklusive Investitionen und Krediten.',
+    lang: 'Buchhalterische Posten ohne Geldfluss wie Abschreibungen kommen hier nicht vor. Er gliedert sich in die laufende Verwaltungstätigkeit, die Investitionstätigkeit und die Finanzierungstätigkeit. Daraus lässt sich ablesen, ob die laufenden Einnahmen für Investitionen reichen oder wie hoch der Kreditbedarf ist.',
     siehe: [
-      'ordentliches-ergebnis',
-      'finanzergebnis',
-      'ausgleichsruecklage',
-      'allgemeine-ruecklage',
-      'haushaltssicherungskonzept',
+      'einzahlungen-auszahlungen',
+      'zahlungsmittelsaldo',
+      'investitionen',
+      'ergebnisplan',
     ],
   },
-  'ordentliches-ergebnis': {
-    begriff: 'Ordentliches Ergebnis',
-    kurz: 'Das ordentliche Ergebnis ist der Saldo aus den ordentlichen Erträgen und Aufwendungen, also aus dem laufenden Betrieb der Stadt. Zinsen und Gewinnausschüttungen zählen nicht dazu.',
-    lang: 'Zum laufenden Betrieb gehören auf der einen Seite zum Beispiel Steuern, Gebühren und Zuweisungen, auf der anderen Personal, Sozialleistungen und Abschreibungen. Zusammen mit dem Finanzergebnis ergibt es das Jahresergebnis.',
-    siehe: ['jahresergebnis', 'finanzergebnis', 'ertraege', 'aufwendungen'],
-  },
-  finanzergebnis: {
-    begriff: 'Finanzergebnis',
-    kurz: 'Das Finanzergebnis ist der Saldo aus Finanzerträgen und Zinsaufwendungen. Finanzerträge sind etwa Gewinnausschüttungen städtischer Unternehmen, Zinsaufwendungen vor allem Zinsen für Kredite.',
-    lang: 'Je mehr Kredite eine Stadt hat und je höher die Zinsen sind, desto stärker belastet das Finanzergebnis den Haushalt. Es steht im Ergebnisplan getrennt vom ordentlichen Ergebnis, zählt für den Haushaltsausgleich aber mit.',
-    siehe: ['jahresergebnis', 'ordentliches-ergebnis'],
-  },
   ertraege: {
-    begriff: 'Erträge',
-    kurz: 'Erträge sind alles, was der Stadt in einem Jahr an Werten zufließt, etwa Steuern, Zuweisungen vom Land oder Gebühren. Sie stehen im Ergebnisplan.',
-    lang: 'Nicht jeder Ertrag bringt im selben Jahr Geld in die Kasse. Hat die Stadt zum Beispiel für einen Neubau Fördergeld bekommen, bucht sie es verteilt über die Nutzungsdauer als Ertrag, obwohl das Geld schon früher kam. Die tatsächlichen Geldeingänge zeigt der Finanzplan als Einzahlungen.',
+    begriff: 'Ertrag',
+    kurz: 'Erträge sind alle Wertzuwächse, die der Stadt in einem Haushaltsjahr zuzurechnen sind — etwa Steuern, Schlüsselzuweisungen, Gebühren oder aufgelöste Sonderposten.',
+    lang: 'Erträge stehen im Ergebnishaushalt und müssen nicht im selben Jahr zu einem Geldeingang führen. Erhält die Stadt etwa Fördermittel für ein Schulgebäude, wird der Ertrag oft über die Nutzungsdauer des Gebäudes verteilt gebucht, während das Geld bereits beim Bau eingezahlt wird.',
     siehe: ['aufwendungen', 'ergebnisplan', 'einzahlungen-auszahlungen'],
   },
   aufwendungen: {
-    begriff: 'Aufwendungen',
-    kurz: 'Aufwendungen sind alles, was die Stadt in einem Jahr an Werten verbraucht, etwa für Personal, Sozialleistungen, Sachkosten oder Zuschüsse. Sie stehen im Ergebnisplan.',
-    lang: 'Dazu zählen auch Abschreibungen, bei denen kein Geld fließt: Sie verteilen die Kosten eines Gebäudes oder einer Straße auf die Jahre, in denen sie genutzt werden. Die tatsächlichen Zahlungen zeigt der Finanzplan als Auszahlungen.',
+    begriff: 'Aufwand',
+    kurz: 'Aufwendungen sind der gesamte Werteverbrauch der Stadt in einem Haushaltsjahr — darunter Personal, Sach- und Dienstleistungen, Transferaufwendungen (wie Sozialleistungen und Zuschüsse), Zinsen und Abschreibungen.',
+    lang: 'Auch wenn bei Abschreibungen oder Rückstellungen im selben Jahr kein Geld abfließt, belasten sie das Jahresergebnis im Ergebnishaushalt. Die tatsächlichen Geldabflüsse stehen im Finanzhaushalt als Auszahlungen.',
     siehe: ['ertraege', 'ergebnisplan', 'einzahlungen-auszahlungen'],
   },
   'einzahlungen-auszahlungen': {
     begriff: 'Einzahlungen und Auszahlungen',
-    kurz: 'Einzahlungen und Auszahlungen sind Geld, das tatsächlich in die Stadtkasse fließt oder sie verlässt. Sie stehen im Finanzplan.',
-    lang: 'Von Erträgen und Aufwendungen unterscheiden sie sich vor allem im Zeitpunkt. Kauft die Stadt ein Feuerwehrauto, ist der Kaufpreis sofort eine Auszahlung. Als Aufwand erscheint er dagegen über viele Jahre verteilt als Abschreibung.',
-    siehe: ['finanzplan', 'ertraege', 'aufwendungen'],
+    kurz: 'Einzahlungen und Auszahlungen sind reale Geldbewegungen auf den Konten der Stadt. Sie werden vollständig im Finanzhaushalt abgebildet.',
+    lang: 'Kauft die Stadt ein neues Feuerwehrfahrzeug oder baut eine Kita, fällt die gesamte Kauf- oder Bausumme sofort als Investitionsauszahlung an. Im Ergebnishaushalt erscheint derselbe Vorgang hingegen verteilt über viele Jahre als Abschreibung.',
+    siehe: ['finanzplan', 'zahlungsmittelsaldo', 'ertraege', 'aufwendungen'],
+  },
+  zahlungsmittelsaldo: {
+    begriff: 'Zahlungsmittelsaldo',
+    kurz: 'Der Zahlungsmittelsaldo (vor Finanzierung) zeigt, ob alle Einzahlungen aus laufender Tätigkeit und Investitionen die entsprechenden Auszahlungen decken oder eine Liquiditätslücke entsteht.',
+    lang: 'Ein negativer Zahlungsmittelsaldo vor Finanzierungstätigkeit bedeutet, dass die Stadt die Lücke über Kreditaufnahmen, Kassenkredite oder vorhandene liquide Mittel schließen muss. In Investitionsjahren mit hohen Bauausgaben fällt dieser Saldo oft deutlich negativer aus als das Jahresergebnis.',
+    siehe: ['finanzplan', 'einzahlungen-auszahlungen', 'investitionen'],
+  },
+  'ordentliches-ergebnis': {
+    begriff: 'Ordentliches Ergebnis',
+    kurz: 'Das ordentliche Ergebnis ist der Saldo aus allen ordentlichen Erträgen und ordentlichen Aufwendungen eines Jahres — in den Darmstädter Übersichten einschließlich Finanzerträgen und Zinsaufwendungen.',
+    lang: 'Es zeigt, ob die Stadt ihre laufenden Aufgaben aus den laufenden Erträgen (Steuern, Gebühren, Zuweisungen, Finanzerträge) finanzieren kann. Zusammen mit dem außerordentlichen Ergebnis ergibt es das Jahresergebnis.',
+    siehe: ['jahresergebnis', 'finanzergebnis', 'ertraege', 'aufwendungen'],
+  },
+  finanzergebnis: {
+    begriff: 'Finanzergebnis',
+    kurz: 'Das Finanzergebnis stellt Finanzerträge (z. B. Gewinnabführungen städtischer Beteiligungen) den Zinsen und ähnlichen Finanzaufwendungen für Kredite gegenüber.',
+    lang: 'Steigt die Verschuldung oder steigen die Zinsen, wächst der Zinsaufwand und belastet sowohl das ordentliche Ergebnis als auch das Jahresergebnis. Bei manchen Übersichten werden Finanzerträge und Zinsen als Teil der ordentlichen Positionen direkt mitausgewiesen.',
+    siehe: ['ordentliches-ergebnis', 'jahresergebnis'],
+  },
+  jahresergebnis: {
+    begriff: 'Jahresergebnis',
+    kurz: 'Das Jahresergebnis fasst das ordentliche und das außerordentliche Ergebnis eines Haushaltsjahres zusammen. Ist es negativ, entsteht ein Fehlbetrag (Defizit).',
+    lang: 'Nach § 92 Abs. 4 HGO soll der Haushalt in jedem Jahr in Planung und Rechnung ausgeglichen sein. Reichen die ordentlichen Erträge nicht aus, gilt der Ergebnishaushalt nach § 92 Abs. 5 Nr. 1 HGO als ausgeglichen, wenn der Fehlbedarf durch Rücklagenmittel gedeckt werden kann — ansonsten greifen die Regeln zum Haushaltssicherungskonzept.',
+    siehe: [
+      'ordentliches-ergebnis',
+      'ergebnisruecklage',
+      'haushaltssicherungskonzept',
+      'finanzergebnis',
+    ],
+  },
+  ergebnisruecklage: {
+    begriff: 'Ergebnisrücklage',
+    kurz: 'Die ordentliche Ergebnisrücklage ist ein bilanzielles Eigenkapitalpolster aus Überschüssen früherer Jahre, mit dem ein Defizit im Ergebnishaushalt ausgeglichen werden darf.',
+    lang: 'Wichtig: Rücklagen sind kein Bargeld auf einem Konto, sondern Rechengrößen auf der Passivseite der Bilanz. Ist die Ergebnisrücklage aufgebraucht — wie in Darmstadt laut Änderungsvorlage 2026 mit einem erwarteten Stand von 0 € —, steht kein bilanzielles Ausgleichspolster mehr zur Verfügung.',
+    siehe: ['jahresergebnis', 'haushaltssicherungskonzept', 'ausgleichsruecklage'],
+  },
+  ausgleichsruecklage: {
+    begriff: 'Rücklage zum Haushaltsausgleich',
+    kurz: 'Ein Eigenkapitalpolster aus Überschüssen der Vorjahre, das Fehlbeträge im Ergebnishaushalt abfedert. In Hessen wird sie als ordentliche Ergebnisrücklage geführt.',
+    lang: 'Solange ein Defizit durch Entnahme aus der Rücklage gedeckt werden kann, lässt sich der Haushaltsausgleich rechnerisch herstellen. Ist sie aufgezehrt, drohen strikte Vorgaben der Kommunalaufsicht.',
+    siehe: ['ergebnisruecklage', 'allgemeine-ruecklage', 'jahresergebnis'],
+  },
+  'allgemeine-ruecklage': {
+    begriff: 'Basiskapital und Rücklagen',
+    kurz: 'Das Eigenkapital einer Kommune setzt sich aus Nettovermögen (Basiskapital) und verschiedenen Rücklagen auf der Passivseite der Bilanz zusammen.',
+    lang: 'Dauerhafte Fehlbeträge ohne vorhandene Ergebnisrücklage zehren schrittweise am Eigenkapital und lösen nach der Hessischen Gemeindeordnung Pflichten zur Haushaltskonsolidierung aus.',
+    siehe: ['ergebnisruecklage', 'jahresergebnis', 'haushaltssicherungskonzept'],
   },
   investitionen: {
-    begriff: 'Investitionen',
-    kurz: 'Investitionen sind Ausgaben für Dinge, die viele Jahre genutzt werden, etwa Schulgebäude, Straßen oder Fahrzeuge. Sie stehen im Finanzplan, die einzelnen Vorhaben als Investitionsmaßnahmen.',
-    lang: 'Im Ergebnisplan tauchen sie nicht auf einmal auf, sondern verteilt über die Nutzungsdauer als Abschreibungen. Bezahlt werden Investitionen oft zum Teil mit Krediten oder mit Fördergeld von Land und Bund.',
-    siehe: ['finanzplan', 'einzahlungen-auszahlungen'],
+    begriff: 'Investition',
+    kurz: 'Investitionen sind Auszahlungen für langlebige Vermögensgegenstände wie Schulen, Straßen, Kitas, Grundstücke oder Fahrzeuge. Sie stehen im Finanzhaushalt.',
+    lang: 'Im Ergebnishaushalt tauchen Investitionen nicht auf einmal als Aufwand auf, sondern über ihre Nutzungsdauer verteilt als jährliche Abschreibungen. Finanziert werden sie aus laufenden Überschüssen, Fördermitteln oder Investitionskrediten.',
+    siehe: ['finanzplan', 'einzahlungen-auszahlungen', 'zahlungsmittelsaldo'],
   },
   produktbereich: {
     begriff: 'Produktbereich',
-    kurz: 'Ein Produktbereich fasst verwandte Aufgaben der Stadt zusammen, zum Beispiel Schulträgeraufgaben oder Kultur und Wissenschaft. Die 17 Produktbereiche gibt das Land NRW allen Kommunen einheitlich vor.',
-    lang: 'Sie sind die oberste Gliederungsebene des Haushalts. Jeder Produktbereich hat einen eigenen Teilergebnisplan und Teilfinanzplan und ist in Produktgruppen unterteilt.',
-    siehe: ['produktgruppe', 'produkt'],
+    kurz: 'Ein Produktbereich (Aufgabenbereich) bündelt verwandte kommunale Aufgaben — etwa Schulträgeraufgaben, Soziale Leistungen oder Verkehrsflächen. Der Darmstädter Haushalt umfasst 16 Produktbereiche.',
+    lang: 'Die Produktbereiche sind die oberste fachliche Gliederungsebene im NKHR. Jeder Produktbereich besitzt einen eigenen Teilergebnishaushalt und Teilfinanzhaushalt und gliedert sich weiter in Produktgruppen und einzelne Produkte.',
+    siehe: ['produktgruppe', 'produkt', 'zuschussbedarf'],
   },
   produktgruppe: {
     begriff: 'Produktgruppe',
-    kurz: 'Eine Produktgruppe ist die mittlere Gliederungsebene des Haushalts, etwa die Kindertagesbetreuung. Mehrere Produktgruppen bilden einen Produktbereich.',
-    lang: 'Im Münsteraner Haushaltsplan hat jede Produktgruppe eigene Ziele und Kennzahlen sowie einen eigenen Teilergebnisplan und Teilfinanzplan. Viele Zahlen in dieser App sind deshalb nach Produktgruppen aufgeschlüsselt.',
+    kurz: 'Eine Produktgruppe ist die mittlere Ebene unterhalb des Produktbereichs — etwa Kindertagesbetreuung oder Feuerwehr und Brandschutz. Das Darmstädter Produktbuch zählt 68 Produktgruppen.',
+    lang: 'Im Produktbuch sind für jede Produktgruppe die verantwortlichen Leistungen, Erträge, Aufwendungen (darunter der Personalaufwand) und Kennzahlen ausgewiesen.',
     siehe: ['produktbereich', 'produkt'],
   },
   produkt: {
     begriff: 'Produkt',
-    kurz: 'Ein Produkt ist die kleinste Einheit im Haushalt: eine bestimmte Leistung der Stadt, etwa das Meldewesen oder die Musikschule. Mehrere Produkte bilden eine Produktgruppe.',
+    kurz: 'Ein Produkt beschreibt eine konkrete Leistung der Stadt für Bürgerinnen, Bürger oder die Verwaltung selbst — etwa das Meldewesen oder die Volkshochschule. In Darmstadt sind 157 Produkte erfasst.',
+    lang: 'Mehrere Produkte bilden zusammen eine Produktgruppe. Im Produktbuch stehen bei jedem Produkt die Beschreibung, Ziele und der geplante Zuschussbedarf bzw. Saldo.',
     siehe: ['produktgruppe', 'produktbereich'],
+  },
+  zuschussbedarf: {
+    begriff: 'Zuschussbedarf',
+    kurz: 'Der Zuschussbedarf (oft als negatives ordentliches Ergebnis sichtbar) zeigt, wie viel Geld aus allgemeinen Mitteln wie Steuern in eine Aufgabe fließen muss, weil ihre Aufwendungen höher sind als ihre eigenen Erträge.',
+    lang: 'Bereiche wie Schulen, Kitas, Soziales oder Kultur erzielen nur begrenzte eigene Gebühren oder Zuweisungen und weisen daher einen hohen Zuschussbedarf auf. Demgegenüber stehen Überschussbereiche wie die Allgemeine Finanzwirtschaft, in der die Steuereinnahmen verbucht werden.',
+    siehe: ['ordentliches-ergebnis', 'produktbereich', 'zuschuss'],
   },
   stellenplan: {
     begriff: 'Stellenplan',
-    kurz: 'Der Stellenplan legt fest, wie viele Stellen die Stadt für Beamtinnen, Beamte und Tarifbeschäftigte haben darf. Er gehört zum Haushaltsplan und ist für die Verwaltung verbindlich.',
-    lang: 'Er zählt Stellen, keine Personen: Eine Stelle kann unbesetzt sein, und eine volle Stelle kann auf zwei Teilzeitkräfte verteilt sein. Angegeben werden die Stellen in Vollzeitäquivalenten.',
+    kurz: 'Der Stellenplan ist eine verbindliche Anlage zum Haushaltsplan und legt fest, wie viele Stellen für Beamtinnen, Beamte und Tarifbeschäftigte eingerichtet sind — getrennt nach Kernverwaltung und Eigenbetrieben.',
+    lang: 'Er zählt Stellenanteile in Vollzeitäquivalenten (VZÄ), nicht einzelne Köpfe: Eine volle Stelle kann etwa mit zwei Teilzeitkräften besetzt sein, und nicht jede geplante Stelle ist zu jedem Zeitpunkt besetzt.',
     siehe: ['vzae', 'beamte', 'tarifbeschaeftigte'],
   },
   vzae: {
     begriff: 'Vollzeitäquivalent',
     abkuerzung: 'VZÄ',
-    kurz: 'Ein Vollzeitäquivalent (VZÄ) entspricht einer vollen Stelle. Zwei halbe Stellen ergeben zusammen 1,0 VZÄ.',
-    lang: 'So lassen sich Stellen vergleichen, egal ob sie in Vollzeit oder Teilzeit besetzt sind. Wie viele Menschen tatsächlich bei der Stadt arbeiten, lässt sich daraus nicht ablesen.',
+    kurz: 'Ein Vollzeitäquivalent (VZÄ) entspricht der Arbeitszeit einer Vollzeitstelle. Zwei halbe Stellen (je 50 %) ergeben zusammen 1,0 VZÄ.',
+    lang: 'Durch VZÄ lassen sich Stellenumfänge zwischen Ämtern und Jahren sauber vergleichen, unabhängig davon, wie viele Personen in Voll- oder Teilzeit arbeiten.',
     siehe: ['stellenplan'],
   },
   beamte: {
     begriff: 'Beamtinnen und Beamte',
-    kurz: 'Beamtinnen und Beamte stehen in einem besonderen Dienst- und Treueverhältnis zur Stadt. Ihre Bezahlung (Besoldung) regelt das Land NRW per Gesetz, in Besoldungsgruppen wie A 9 oder A 13.',
-    lang: 'Sie dürfen nicht streiken und sind meist auf Lebenszeit ernannt. Im Ruhestand zahlt ihnen der Dienstherr eine Pension. Für diese späteren Zahlungen bildet die Stadt Rückstellungen. Sie stehen in der Bilanz, ihre jährliche Zuführung als Aufwand im Ergebnisplan.',
+    kurz: 'Beamtinnen und Beamte stehen in einem öffentlich-rechtlichen Dienst- und Treueverhältnis. Ihre Besoldung regelt das Hessische Besoldungsgesetz (HBesG) nach Besoldungsgruppen.',
+    lang: 'Für spätere Pensionsansprüche muss die Stadt bereits während der aktiven Dienstzeit Rückstellungen bilden. Die jährlichen Zuführungen belasten den Personal- bzw. Versorgungsaufwand im Ergebnishaushalt.',
     siehe: ['tarifbeschaeftigte', 'stellenplan'],
   },
   tarifbeschaeftigte: {
     begriff: 'Tarifbeschäftigte',
-    kurz: 'Tarifbeschäftigte arbeiten mit einem Arbeitsvertrag bei der Stadt. Ihre Bezahlung richtet sich nach dem Tarifvertrag für den öffentlichen Dienst (TVöD) der kommunalen Arbeitgeber.',
-    lang: 'Der TVöD kennt Entgeltgruppen wie E 9 und darin Erfahrungsstufen. Für den Sozial- und Erziehungsdienst gibt es eigene S-Gruppen, für die Pflege eigene P-Gruppen.',
+    kurz: 'Tarifbeschäftigte arbeiten auf Basis eines Arbeitsvertrags bei der Stadt. Ihre Bezahlung richtet sich nach dem Tarifvertrag für den öffentlichen Dienst (TVöD / VKA).',
+    lang: 'Der TVöD unterscheidet Entgeltgruppen (z. B. E 5 bis E 15) sowie eigene Tabellen für Sozial- und Erziehungsdienste (S-Gruppen) und Pflegekräfte (P-Gruppen). Tarifabschlüsse schlagen unmittelbar auf den Personalaufwand durch.',
     siehe: ['beamte', 'stellenplan'],
   },
   zuschuss: {
     begriff: 'Zuschuss',
-    kurz: 'Ein Zuschuss, auch Zuwendung genannt, ist Geld, das die Stadt anderen gibt, ohne dafür direkt eine Leistung zu kaufen, etwa Vereinen, Verbänden oder freien Trägern.',
-    lang: 'Manche Zuschüsse muss die Stadt zahlen, weil ein Gesetz es verlangt, zum Beispiel für Kitas freier Träger. Andere sind freiwillig, über sie entscheidet der Rat selbst. Eine Übersicht steht im Zuschussbericht des Haushaltsplans.',
-    siehe: ['freiwillige-leistung', 'pflichtaufgabe'],
+    kurz: 'Ein Zuschuss (Zuwendung) ist eine finanzielle Förderung der Stadt an Dritte — etwa Vereine, Kulturinitiativen, Wohlfahrtsverbände oder freie Kitaträger — ohne unmittelbare marktübliche Gegenleistung.',
+    lang: 'Manche Zuschüsse sind durch Gesetz oder bestehende Verträge gebunden, andere gewährt die Stadt freiwillig auf Beschluss der Stadtverordnetenversammlung. In den Darmstädter Übersichten werden Empfänger, Zweck, Produktzuordnung und rechtliche Bindung ausgewiesen.',
+    siehe: ['freiwillige-leistung', 'pflichtaufgabe', 'zuschussbedarf'],
   },
   pflichtaufgabe: {
     begriff: 'Pflichtaufgabe',
-    kurz: 'Pflichtaufgaben muss die Stadt erfüllen, weil ein Gesetz es vorschreibt, zum Beispiel Sozialhilfe, Kitaplätze oder die Feuerwehr.',
-    lang: 'Manchmal schreibt das Gesetz nur vor, dass es eine Leistung geben muss (pflichtig „dem Grunde nach“), manchmal auch, wie hoch sie ist („der Höhe nach“). Ein großer Teil des städtischen Haushalts ist so gebunden. Spielraum hat der Rat vor allem bei den freiwilligen Leistungen.',
+    kurz: 'Pflichtaufgaben muss die Stadt aufgrund von Bundes-, Landesrecht oder vertraglichen Verpflichtungen erfüllen — etwa Kinderbetreuung, Sozialleistungen, Schulträgerschaft oder Brandschutz.',
+    lang: 'Der finanzielle Spielraum der Stadtverordnetenversammlung ist bei Pflichtaufgaben stark begrenzt: Zum Teil steht bereits der Leistungsumfang gesetzlich fest, zum Teil mindestens das grundsätzliche Ob der Aufgabenerfüllung.',
     siehe: ['freiwillige-leistung', 'zuschuss'],
   },
   'freiwillige-leistung': {
     begriff: 'Freiwillige Leistung',
-    kurz: 'Freiwillige Leistungen erbringt die Stadt, ohne dass ein Gesetz sie verlangt, etwa Zuschüsse für Kultur, Sport oder Vereine. Über sie entscheidet der Rat selbst.',
-    lang: 'Muss eine Stadt sparen, geraten freiwillige Leistungen oft als Erstes unter Druck. Während einer Haushaltssperre oder unter einem Haushaltssicherungskonzept sind neue freiwillige Leistungen meist nur eingeschränkt möglich.',
-    siehe: ['pflichtaufgabe', 'zuschuss', 'haushaltssperre'],
+    kurz: 'Freiwillige Leistungen erbringt die Stadt aus eigener Entscheidung ohne gesetzlichen Zwang — etwa viele Förderungen in Kultur, Sport, Ehrenamt oder Stadtteilarbeit.',
+    lang: 'In Konsolidierungsphasen oder unter einem Haushaltssicherungskonzept geraten freiwillige Leistungen besonders unter Druck, obwohl sie oft nur einen kleinen Teil des Gesamthaushalts ausmachen.',
+    siehe: ['pflichtaufgabe', 'zuschuss', 'haushaltssicherungskonzept'],
   },
   schluesselzuweisungen: {
     begriff: 'Schlüsselzuweisungen',
-    kurz: 'Schlüsselzuweisungen sind Geld vom Land NRW, das die Kommunen frei verwenden dürfen. Wie viel eine Stadt bekommt, berechnet das Land jedes Jahr nach dem Gemeindefinanzierungsgesetz (GFG).',
-    lang: 'Vereinfacht vergleicht die Berechnung, was eine Kommune für ihre Aufgaben braucht, mit dem, was sie selbst an Steuern einnehmen kann. Je höher die eigene Steuerkraft, desto weniger Schlüsselzuweisungen gibt es. Die endgültigen Beträge stehen oft erst fest, nachdem der Rat den Haushalt beschlossen hat.',
-    siehe: ['ertraege', 'haushaltssperre'],
+    kurz: 'Schlüsselzuweisungen sind allgemeine Finanzzuweisungen des Landes Hessen im Rahmen des Kommunalen Finanzausgleichs (KFA), die die Stadt frei zur Deckung ihres Haushalts einsetzen darf.',
+    lang: 'Ihre Höhe hängt davon ab, wie hoch der rechnerische Finanzbedarf der Kommune im Vergleich zu ihrer eigenen Steuerkraft ausfällt. Änderungen in der KFA-Berechnung oder bei den Steuereinnahmen wirken sich direkt auf die Ertragsplanung aus.',
+    siehe: ['ertraege', 'haushalt'],
   },
   haushaltssperre: {
     begriff: 'Haushaltssperre',
-    kurz: 'Mit einer Haushaltssperre stoppt die Stadt vorübergehend Ausgaben, die im Haushaltsplan eigentlich vorgesehen sind. Sie wird verhängt, wenn sich die Finanzlage deutlich verschlechtert.',
-    lang: 'Weiter bezahlt wird, wozu die Stadt rechtlich verpflichtet ist, etwa Gehälter, Sozialleistungen und laufende Verträge. Neue freiwillige Ausgaben und Vorhaben, die noch nicht begonnen haben, werden in der Regel zurückgestellt.',
+    kurz: 'Mit einer haushaltswirtschaftlichen Sperre (nach § 107 HGO) hält der Magistrat vorgesehene Mittel zurück, wenn sich im laufenden Jahr erhebliche Einnahmeausfälle oder Mehrausgaben abzeichnen.',
+    lang: 'Rechtlich zwingende Verpflichtungen (Gehälter, gesetzliche Sozialleistungen, laufende Verträge) werden weiter bedient. Freiwillige Ausgaben und noch nicht begonnene Maßnahmen können vorübergehend blockiert oder gekürzt werden.',
     siehe: ['freiwillige-leistung', 'pflichtaufgabe', 'haushalt'],
-  },
-  ausgleichsruecklage: {
-    begriff: 'Ausgleichsrücklage',
-    kurz: 'Die Ausgleichsrücklage ist ein Polster im Eigenkapital der Stadt, aus dem sie Fehlbeträge im Ergebnisplan decken darf. Solange sie reicht, gilt der Haushalt rechtlich als ausgeglichen.',
-    lang: 'Gebildet wird sie aus Überschüssen früherer Jahre. Ist sie aufgebraucht, muss die Stadt die allgemeine Rücklage angreifen, und das muss die Aufsichtsbehörde genehmigen. Schrumpft die allgemeine Rücklage zu stark, wird ein Haushaltssicherungskonzept nötig.',
-    siehe: ['jahresergebnis', 'allgemeine-ruecklage', 'haushaltssicherungskonzept'],
-  },
-  'allgemeine-ruecklage': {
-    begriff: 'Allgemeine Rücklage',
-    kurz: 'Die allgemeine Rücklage ist der größte Teil des Eigenkapitals der Stadt. Sie ist kein Geld auf einem Konto, sondern eine Rechengröße in der Bilanz.',
-    lang: 'Ist die Ausgleichsrücklage aufgebraucht, verringert jeder Fehlbetrag die allgemeine Rücklage. Das muss die Aufsichtsbehörde genehmigen. Sinkt sie zu schnell, muss die Stadt ein Haushaltssicherungskonzept aufstellen.',
-    siehe: ['ausgleichsruecklage', 'jahresergebnis', 'haushaltssicherungskonzept'],
   },
   'globaler-minderaufwand': {
     begriff: 'Globaler Minderaufwand',
-    kurz: 'Ein globaler Minderaufwand ist eine pauschale Kürzung der Aufwendungen im Plan, ohne schon festzulegen, wo genau gespart wird. Er verbessert das geplante Jahresergebnis.',
-    lang: 'Die Verwaltung muss die Einsparung im Lauf des Jahres erbringen, zum Beispiel weil erfahrungsgemäß nicht alle eingeplanten Mittel ausgegeben werden. Gelingt das nicht, fällt das tatsächliche Ergebnis schlechter aus als geplant. In NRW ist er nur in begrenzter Höhe zulässig.',
+    kurz: 'Ein globaler Minderaufwand ist eine pauschale Einsparvorgabe über den Haushalt hinweg, ohne im Plan vorab festzulegen, bei welcher konkreten Position gekürzt wird.',
+    lang: 'Er verbessert rechnerisch das geplante Jahresergebnis, muss im Haushaltsvollzug aber tatsächlich durch Minderausgaben erwirtschaftet werden — gelingt das nicht, fällt das Ist-Ergebnis schlechter aus.',
     siehe: ['jahresergebnis', 'aufwendungen'],
-  },
-  nkf: {
-    begriff: 'Neues Kommunales Finanzmanagement',
-    abkuerzung: 'NKF',
-    kurz: 'Das NKF ist das Rechnungswesen der Kommunen in NRW. Es lehnt sich an die doppelte Buchführung von Unternehmen an und hat die frühere Kameralistik abgelöst.',
-    lang: 'Seit spätestens 2009 wenden alle Kommunen in NRW es an. Der Haushalt zeigt dadurch auch den Werteverzehr, etwa die Abnutzung von Gebäuden, und die Stadt führt eine Bilanz mit Vermögen und Schulden.',
-    siehe: ['ergebnisplan', 'finanzplan'],
   },
   haushaltssicherungskonzept: {
     begriff: 'Haushaltssicherungskonzept',
     abkuerzung: 'HSK',
-    kurz: 'Ein Haushaltssicherungskonzept muss eine Kommune aufstellen, wenn Fehlbeträge ihre Rücklagen stark schrumpfen lassen. Darin legt sie fest, wie sie den Haushalt innerhalb einer gesetzlichen Frist wieder ausgleicht.',
-    lang: 'In NRW ist das der Fall, wenn die allgemeine Rücklage in einem Jahr um mehr als ein Viertel sinkt, in zwei Jahren nacheinander um jeweils mehr als ein Zwanzigstel (5 %) oder wenn sie aufgebraucht wird. Das Konzept muss die Aufsichtsbehörde genehmigen. Solange es gilt, hat die Kommune weniger Spielraum, vor allem bei freiwilligen Leistungen.',
-    siehe: [
-      'ausgleichsruecklage',
-      'allgemeine-ruecklage',
-      'jahresergebnis',
-      'freiwillige-leistung',
-    ],
+    kurz: 'Ein Haushaltssicherungskonzept (nach § 92a HGO) muss eine hessische Kommune aufstellen, wenn der Ergebnishaushalt nicht ausgeglichen werden kann und auch vorhandene Rücklagen zur Deckung nicht ausreichen.',
+    lang: 'Im HSK legt die Stadt verbindliche Konsolidierungsmaßnahmen fest, um innerhalb eines vorgegebenen Zeitraums wieder zu einem ausgeglichenen Haushalt zurückzukehren (§ 92a Abs. 2 HGO). Ausnahmsweise kann auf ein HSK verzichtet werden, wenn der Ausgleich innerhalb von bis zu zwei Jahren wieder erreicht werden soll (§ 92a Abs. 1a HGO). Das Konzept unterliegt der Genehmigung durch die Kommunalaufsicht (Regierungspräsidium Darmstadt) und schränkt den Spielraum bei neuen freiwilligen Ausgaben und Stellen spürbar ein.',
+    siehe: ['jahresergebnis', 'ergebnisruecklage', 'freiwillige-leistung', 'haushaltssperre'],
   },
 } as const satisfies Record<string, Begriff>
 

@@ -1,6 +1,6 @@
 # Darmstadt Money
 
-Öffentliche Haushaltswerkstatt für den Strategietag 2027, aufgebaut auf [Münster Money](https://github.com/codeformuenster/haushalt-muenster-2026). Die Startseite vergleicht den Ansatz 2026 mit der mittelfristigen Planung 2027 aus der Detailtabelle der Änderungsvorlage 2026. Die Daten stammen aus [Anlage 2 zu 2026/0036, PDF-Seiten 7–10](https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/).
+Öffentliche Haushaltsplattform für die Wissenschaftsstadt Darmstadt, aufgebaut auf [Münster Money](https://github.com/codeformuenster/haushalt-muenster-2026). Die Startseite vergleicht den Ansatz 2026 mit der mittelfristigen Planung 2027 aus der Detailtabelle der Änderungsvorlage 2026. Die Daten stammen aus [Anlage 2 zu 2026/0036, PDF-Seiten 7–10](https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/).
 
 Eigene Maßnahmen lassen sich erfassen, bearbeiten, ausschalten und löschen. Die Anwendung speichert das Szenario im lokalen Browserspeicher. Angabe und Einordnung des Planstands stehen direkt auf der Seite.
 

@@ -1,637 +1,436 @@
 <script setup lang="ts">
 /**
- * Die Bezirke — bezirksbezogene Haushaltsangaben aus Band 2.
- *
- * Die Daten kommen aus public/daten/bezirke-2026-2027.json und
- * public/daten/stadtbezirke.geojson, beide erzeugt von
- * preprocessing/bezirke.ts. Hier wird nur dargestellt und aggregiert,
- * nicht bereinigt — das passiert im Skript.
+ * Die neun statistischen Stadtteile Darmstadts: interaktive SVG-Karte,
+ * Detailkarte zum ausgewählten Stadtteil sowie Vergleichstabelle.
  */
-import { computed, onMounted, ref } from 'vue'
-import { registerMap } from 'echarts/core'
-import type { EChartsOption } from 'echarts'
+import { computed, ref } from 'vue'
 import PageIntro from '@/components/ui/PageIntro.vue'
 import ChartCard from '@/components/ui/ChartCard.vue'
 import DatenTabelle from '@/components/ui/DatenTabelle.vue'
-import BaseChart from '@/components/ui/BaseChart.vue'
-import { euro, euroKurz, zahl } from '@/charts/format'
+import { euro, prozent, zahl } from '@/charts/format'
 import { SEQUENZ_FARBEN } from '@/charts/echartsTheme'
-import { useSchmalerBildschirm } from '@/lib/bildschirm'
+import map from '@/data/da-karte.json'
 
-const QUELLE = 'Haushaltsplan 2026/27, Band 2, S. 143–324 (Bezirksbezogene Haushaltsangaben)'
+const PRODUCT_BOOK_PDF =
+  'https://mandari.de/insight/dokumente/b69a3f00-ee86-5866-8369-9051347364d0/preview/'
+const OPENDATA_URL = 'https://opendata.darmstadt.de/dataset/statistische-stadtteile-darmstadt'
+const ZAHLEN_IN_KUERZE_URL =
+  'https://github.com/FreDJ1996/darmstadt-kommunaldaten/blob/main/data/statistik/pdfs/ZahlenInKuerze2026.pdf'
 
-/** Name, unter dem die Geometrie bei ECharts angemeldet wird. */
-const KARTE = 'muenster-bezirke'
-
-/**
- * Breitengrad-Korrektur. ECharts rechnet Längen- und Breitengrade sonst 1:1 in
- * Pixel um; auf Münsters Breite (52°) wird die Stadt dadurch spürbar zu breit.
- * cos(52°) ≈ 0,62 rückt die Umrisse wieder ins richtige Verhältnis.
- */
-const BREITEN_KORREKTUR = 0.62
-
-/**
- * Lage und Zuschnitt der Karte. Beide Kartenebenen — Einfärbung und Umrandung —
- * verwenden dieselben Werte; nur dann liegen sie deckungsgleich übereinander.
- */
-const LAGE = {
-  map: KARTE,
-  roam: false,
-  aspectScale: BREITEN_KORREKTUR,
-  top: 8,
-  bottom: 56,
-} as const
-
-interface Posten {
-  bezirk: string
-  fachthema: string
-  bezirksspezifisch: boolean
-  ein2026: number
-  aus2026: number
-  ein2027: number
-  aus2027: number
-}
-
-interface Daten {
-  quelle: string
-  bezirke: { name: string; nr: string }[]
-  posten: Posten[]
-}
-
-// ------------------------------------------------------------------ Laden
-
-const daten = ref<Daten | null>(null)
-const karteBereit = ref(false)
-const ladefehler = ref(false)
-
-onMounted(async () => {
-  try {
-    // BASE_URL statt "/", damit es auch unter einem Unterpfad deployt funktioniert.
-    const basis = import.meta.env.BASE_URL
-    const [zahlen, geo] = await Promise.all([
-      hole(`${basis}daten/bezirke-2026-2027.json`),
-      hole(`${basis}daten/stadtbezirke.geojson`),
-    ])
-    // Erst anmelden, dann die Daten setzen — sonst zeichnet die Karte ins Leere.
-    // registerMap erwartet ein GeoJSON-Objekt; aus fetch kommt es als unknown.
-    registerMap(KARTE, geo as Parameters<typeof registerMap>[1])
-    karteBereit.value = true
-    daten.value = zahlen as Daten
-    bezirk.value = daten.value.bezirke[0]?.name ?? null
-  } catch {
-    ladefehler.value = true
-  }
-})
-
-async function hole(pfad: string): Promise<unknown> {
-  const antwort = await fetch(pfad)
-  if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`)
-  return antwort.json()
-}
-
-// ------------------------------------------------------------- Auswahl
-
-const JAHRE = ['2026', '2027'] as const
-type Jahr = (typeof JAHRE)[number]
-
-const jahr = ref<Jahr>('2026')
-
-/**
- * Immer genau ein Bezirk, nach dem Laden der erste. Eine Ansicht für die ganze
- * Stadt gibt es nicht: Bezirksübergreifende Maßnahmen stehen im Plan unter jedem
- * betroffenen Bezirk mit dem vollen Betrag, eine Summe über alle Bezirke zählt
- * sie mehrfach.
- */
-const bezirk = ref<string | null>(null)
-
-const alle = computed<Posten[]>(() => daten.value?.posten ?? [])
-const bezirke = computed(() => daten.value?.bezirke.map((b) => b.name) ?? [])
-
-const aus = (p: Posten): number => (jahr.value === '2026' ? p.aus2026 : p.aus2027)
-const ein = (p: Posten): number => (jahr.value === '2026' ? p.ein2026 : p.ein2027)
-
-const summeAus = (liste: Posten[]): number => liste.reduce((s, p) => s + aus(p), 0)
-const summeEin = (liste: Posten[]): number => liste.reduce((s, p) => s + ein(p), 0)
-
-const imBezirk = (name: string): Posten[] => alle.value.filter((p) => p.bezirk === name)
-
-/** Die Posten des gewählten Bezirks. */
-const auswahl = computed<Posten[]>(() => (bezirk.value === null ? [] : imBezirk(bezirk.value)))
-
-const auswahlName = computed(() => bezirk.value ?? '–')
-
-// --------------------------------------------------------------- Aggregate
-
-const jeBezirk = computed(() =>
-  bezirke.value.map((name) => ({ name, wert: summeAus(imBezirk(name)) })),
-)
-
-const groesster = computed(
-  () => [...jeBezirk.value].sort((a, b) => b.wert - a.wert)[0] ?? { name: '–', wert: 0 },
-)
-
-/** Fachthemen der aktuellen Auswahl, größtes zuerst, leere weggelassen. */
-const jeFachthema = computed(() => {
-  const themen = [...new Set(auswahl.value.map((p) => p.fachthema))]
-  return themen
-    .map((name) => {
-      const teil = auswahl.value.filter((p) => p.fachthema === name)
-      return { name, wert: summeAus(teil), ein: summeEin(teil) }
-    })
-    .filter((t) => t.wert > 0)
-    .sort((a, b) => b.wert - a.wert)
-})
-
-const groesstesThema = computed(() => jeFachthema.value[0] ?? { name: '–', wert: 0 })
-
-/** Für den Kartentooltip: das stärkste Fachthema eines einzelnen Bezirks. */
-function spitzenthema(name: string): { name: string; wert: number } {
-  const teil = imBezirk(name)
-  const themen = [...new Set(teil.map((p) => p.fachthema))]
-    .map((thema) => ({ name: thema, wert: summeAus(teil.filter((p) => p.fachthema === thema)) }))
-    .sort((a, b) => b.wert - a.wert)
-  return themen[0] ?? { name: '–', wert: 0 }
-}
-
-const kennzahlen = computed(() => [
-  {
-    titel: `Investitionen ${jahr.value} in ${auswahlName.value}`,
-    wert: euroKurz(summeAus(auswahl.value)),
-    zusatz: `verteilt auf ${zahl(jeFachthema.value.length)} Fachthemen`,
-  },
-  {
-    titel: 'davon gegenfinanziert',
-    wert: euroKurz(summeEin(auswahl.value)),
-    zusatz: 'Zuwendungen und Beiträge Dritter, die dagegen stehen',
-  },
-  {
-    titel: 'größter Posten',
-    wert: euroKurz(groesstesThema.value.wert),
-    zusatz: groesstesThema.value.name,
-  },
-])
-
-// --------------------------------------------------------------- Diagramme
-
-/**
- * Die Umrandung des gewählten Bezirks, als eigene Kartenebene über der
- * eingefärbten.
- *
- * Warum nicht einfach ein dicker Rand am Gebiet selbst: ECharts zeichnet die
- * Gebiete in der Reihenfolge des GeoJSON, und eine Konturlinie liegt zur Hälfte
- * außerhalb ihres Gebiets. Jeder später gezeichnete Nachbar übermalt sie dort
- * mit seinem weißen Rand — die Umrandung bekam dadurch Lücken, und zwar je nach
- * Bezirk an anderen Kanten.
- *
- * Und warum eine `geo`-Ebene statt einer zweiten `map`-Serie: zwei map-Serien
- * mit derselben Karte legt ECharts zusammen, statt sie übereinanderzulegen —
- * die zweite Serie wäre unsichtbar.
- */
-const umrandung = computed(() => ({
-  ...LAGE,
-  // Eigene Zeichenebene, damit die Linie über der eingefärbten Karte liegt.
-  zlevel: 1,
-  // Diese Ebene ist nur Linie: Tooltip und Klick gehören der Karte darunter.
-  silent: true,
-  itemStyle: { areaColor: 'transparent', borderColor: 'transparent', borderWidth: 0 },
-  // Ohne Auswahl bleibt die Ebene leer. Sie ganz wegzulassen hinge davon ab, wie
-  // vue-echarts alte und neue Option zusammenführt — eine leere Liste ist eindeutig.
-  regions:
-    bezirk.value === null
-      ? []
-      : [
-          {
-            name: bezirk.value,
-            itemStyle: {
-              areaColor: 'transparent',
-              borderColor: '#1a1c23',
-              borderWidth: 3,
-              // Runde Ecken statt spitzer Gehrungen: die Bezirksgrenzen knicken
-              // tausendfach, dort franst eine dicke Linie sonst in Zacken aus.
-              borderJoin: 'round' as const,
-            },
-          },
-        ],
-}))
-
-const karte = computed<EChartsOption>(() => {
-  const werte = jeBezirk.value.map((b) => b.wert)
-  return {
-    tooltip: {
-      trigger: 'item',
-      formatter: (info: unknown) => {
-        const { name, value } = info as { name: string; value: number }
-        if (!Number.isFinite(value)) return name
-        const spitze = spitzenthema(name)
-        return [
-          `<strong>${name}</strong>`,
-          `${euro(value)} in ${jahr.value}`,
-          `<br>größter Posten: ${spitze.name}`,
-          euro(spitze.wert),
-        ].join('<br>')
-      },
-    },
-    visualMap: {
-      min: Math.min(...werte),
-      max: Math.max(...werte),
-      orient: 'horizontal',
-      left: 'center',
-      bottom: 0,
-      itemWidth: 14,
-      itemHeight: 140,
-      // Bei waagerechter Skala steht text[0] rechts, also der große Wert.
-      text: [euroKurz(Math.max(...werte)), euroKurz(Math.min(...werte))],
-      inRange: { color: [...SEQUENZ_FARBEN] },
-      // Nur die eingefärbte Ebene, nicht die Umrandung darüber.
-      seriesIndex: 0,
-    },
-    series: [
-      {
-        ...LAGE,
-        type: 'map',
-        // Die Auswahl verwalten wir selbst, damit sie zu den Schaltflächen passt.
-        selectedMode: false,
-        itemStyle: { borderColor: '#ffffff', borderWidth: 1.5 },
-        // Dunkle Schrift mit weißem Rand bleibt auf jeder Stufe der Skala lesbar.
-        label: {
-          show: true,
-          color: '#1a1c23',
-          fontSize: 13,
-          fontWeight: 'bold',
-          textBorderColor: '#ffffff',
-          textBorderWidth: 3,
-        },
-        emphasis: {
-          label: { color: '#1a1c23', textBorderColor: '#ffffff', textBorderWidth: 3 },
-        },
-        data: jeBezirk.value.map((b) => ({ name: b.name, value: b.wert })),
-      },
-    ],
-    geo: umrandung.value,
-  }
-})
-
-/**
- * Das Fachthemen-Diagramm besteht immer aus liegenden Balken, größtes Thema
- * oben. Auf breiten Bildschirmen stehen die Themennamen links an der Achse.
- * Auf Handybreite wäre dort kein Platz mehr für den Balken — dann steht der
- * Name in voller Länge (bei Bedarf zweizeilig) über seinem Balken, und das
- * Diagramm wird entsprechend höher. Gedrehte, abgeschnittene Beschriftungen
- * gibt es so nicht.
- */
-const schmal = useSchmalerBildschirm()
-
-/** Höhe einer Zeile (Name über Balken) in der schmalen Ansicht, in Pixeln. */
-const ZEILE_SCHMAL = 48
-
-const fachthemenHoehe = computed(() =>
-  schmal.value ? `${jeFachthema.value.length * ZEILE_SCHMAL + 40}px` : '480px',
-)
-
-const fachthemen = computed<EChartsOption>(() => {
-  // jeFachthema ist absteigend sortiert. Die Kategorieachse liegender Balken
-  // läuft von unten nach oben — die Reihenfolge muss kippen, damit das größte
-  // Thema oben steht.
-  const reihen = [...jeFachthema.value].reverse()
-
-  return {
-    tooltip: {
-      trigger: 'axis',
-      axisPointer: { type: 'shadow' },
-      formatter: (info: unknown) => {
-        const teile = info as Array<{ axisValue: string; value: number }>
-        const erste = teile[0]
-        if (!erste) return ''
-        return `<strong>${erste.axisValue}</strong><br>${euro(erste.value)}`
-      },
-    },
-    // containLabel rechnet den Platz der Achsenbeschriftungen selbst dazu.
-    grid: schmal.value
-      ? { left: 0, right: 16, top: 32, bottom: 8, containLabel: true }
-      : { left: 8, right: 24, top: 8, bottom: 8, containLabel: true },
-    xAxis: {
-      type: 'value',
-      axisLabel: { formatter: (wert: number) => euroKurz(wert) },
-    },
-    yAxis: {
-      type: 'category',
-      data: reihen.map((t) => t.name),
-      axisLabel: schmal.value ? { show: false } : { width: 210, overflow: 'truncate' as const },
-      axisTick: { show: !schmal.value },
-    },
-    series: [
-      {
-        name: 'Auszahlungen',
-        type: 'bar',
-        data: reihen.map((t) => t.wert),
-        // Nur die Kante am Wertende runden.
-        itemStyle: { borderRadius: [0, 4, 4, 0] },
-        ...(schmal.value
-          ? {
-              barWidth: 12,
-              // Der Themenname steht über dem Balken, von dessen linker Kante
-              // aus, und wächst bei zwei Zeilen nach oben.
-              label: {
-                show: true,
-                position: [0, -4],
-                align: 'left' as const,
-                verticalAlign: 'bottom' as const,
-                formatter: '{b}',
-                fontSize: 12,
-                lineHeight: 15,
-                color: '#1a1c23',
-                width: 240,
-                overflow: 'break' as const,
-              },
-            }
-          : {}),
-      },
-    ],
-  }
-})
-
-/* Textalternativen für die beiden Diagramme: Kernaussage plus Verweis auf die Tabelle. */
-const karteBeschreibung = computed(
-  () =>
-    `Karte der Stadtbezirke, eingefärbt nach den Investitionen ${jahr.value}: je dunkler, desto mehr. ` +
-    `Am meisten ist in ${groesster.value.name} vorgesehen (${euroKurz(groesster.value.wert)}). ` +
-    `Die Werte je Bezirk stehen in der Tabelle „Alle Zahlen“ weiter unten.`,
-)
-
-const fachthemenBeschreibung = computed(
-  () =>
-    `Balkendiagramm der Investitionen ${jahr.value} in ${auswahlName.value} nach Fachthema. ` +
-    `Größter Posten ist ${groesstesThema.value.name} mit ${euroKurz(groesstesThema.value.wert)}. ` +
-    `Alle Werte stehen in der Tabelle „Alle Zahlen“ weiter unten.`,
-)
-
-// ----------------------------------------------------------------- Tabelle
-
-/**
- * Alle Fachthemen je Bezirk, die Karte als Zahlen. Sortiert nach dem größten
- * Einzelbetrag in einem Bezirk; eine Zeilensumme würde Mehrfachnennungen addieren.
- */
-const matrix = computed(() => {
-  const themen = [...new Set(alle.value.map((p) => p.fachthema))]
-  return themen
-    .map((name) => {
-      const teil = alle.value.filter((p) => p.fachthema === name)
-      const werte = bezirke.value.map((b) => summeAus(teil.filter((p) => p.bezirk === b)))
-      return {
-        name,
-        werte,
-        hoechster: Math.max(0, ...werte),
-        nurGesamtstaedtisch: teil.every((p) => !p.bezirksspezifisch),
-      }
-    })
-    .sort((a, b) => b.hoechster - a.hoechster)
-})
-
-// ------------------------------------------------------------ Interaktion
-
-/** Kurze Ansage für Screenreader, wenn Bezirk oder Jahr wechseln. */
+const ausgewaehlt = ref(map[0]!.name)
+const schwebend = ref<string | null>(null)
 const ansage = ref('')
 
-function sageAuswahlAn(): void {
-  ansage.value = `${auswahlName.value}, ${jahr.value}: Investitionen ${euroKurz(summeAus(auswahl.value))}.`
-}
+const gesamtBevoelkerung = map.reduce((sum, d) => sum + d.population, 0)
+const minPop = Math.min(...map.map((d) => d.population))
+const maxPop = Math.max(...map.map((d) => d.population))
+
+const place = computed(() => map.find((d) => d.name === ausgewaehlt.value) ?? map[0]!)
+const sortiert = computed(() => [...map].sort((a, b) => b.population - a.population))
 
 function waehle(name: string): void {
-  bezirk.value = name
-  sageAuswahlAn()
+  ausgewaehlt.value = name
+  const ziel = map.find((d) => d.name === name)
+  if (!ziel) return
+  const kostenInfo =
+    ziel.cost != null
+      ? `Bezirksverwaltungskosten 2026: ${euro(ziel.cost)}.`
+      : 'Kein gesonderter Ansatz für eine Bezirksverwaltung.'
+  ansage.value = `${ziel.name}: ${zahl(ziel.population)} Einwohnerinnen und Einwohner. ${kostenInfo}`
 }
 
-function kartenKlick(ereignis: unknown): void {
-  const { name } = ereignis as { name?: string }
-  if (name && bezirke.value.includes(name)) waehle(name)
+function auswahlGeaendert(ereignis: Event): void {
+  const wert = (ereignis.target as HTMLInputElement).value
+  if (wert) waehle(wert)
 }
 
-function jahrGewaehlt(ereignis: Event): void {
-  const gewaehlt = (ereignis.target as HTMLInputElement).value
-  if (JAHRE.includes(gewaehlt as Jahr)) {
-    jahr.value = gewaehlt as Jahr
-    sageAuswahlAn()
-  }
+function bevoelkerungsFarbe(population: number): string {
+  const anteil = maxPop === minPop ? 0 : (population - minPop) / (maxPop - minPop)
+  const index = Math.min(SEQUENZ_FARBEN.length - 1, Math.floor(anteil * SEQUENZ_FARBEN.length))
+  return SEQUENZ_FARBEN[index] ?? SEQUENZ_FARBEN[0]
 }
 </script>
 
 <template>
   <div class="mm-seite">
     <PageIntro
-      titel="Die Bezirke"
-      beschreibung="Münster hat sechs Stadtbezirke mit eigenen Bezirksvertretungen. Für jeden von ihnen weist der Haushaltsplan aus, welche Investitionen im Bezirk geplant sind, von der Schulsanierung über den Kanalbau bis zum Spielplatz. Die Karte zeigt die Investitionen je Bezirk und wofür sie vorgesehen sind."
+      titel="Die neun Stadtteile"
+      beschreibung="Wie verteilen sich die Einwohnerinnen und Einwohner auf die neun statistischen Stadtteile Darmstadts, und wo weist der Haushalt eigene Ansätze für Bezirksverwaltungen aus?"
     />
 
     <wa-callout variant="brand" appearance="filled">
-      <wa-icon slot="icon" name="info" aria-hidden="true"></wa-icon>
-      <strong>Investitionen im Bezirk, nicht Geld der Bezirksvertretung.</strong> Gezeigt werden
-      Bauvorhaben und Anschaffungen, die der Haushaltsplan einem Bezirk zuordnet.
-      Bezirksübergreifende Maßnahmen (z. B. Velorouten, Schulerweiterungen) stehen dort unter jedem
-      betroffenen Bezirk mit dem vollen Betrag. Bezahlt und beschlossen werden die Investitionen
-      überwiegend gesamtstädtisch. Über die frei verfügbaren Mittel der Bezirksvertretungen selbst
-      entscheidet der Haushalt an anderer Stelle; das sind erheblich kleinere Beträge. Nicht
-      enthalten ist außerdem der laufende Betrieb: Personal, Sozialleistungen und Zuschüsse sind
-      räumlich nicht aufgeteilt.
+      <wa-icon slot="icon" name="circle-info" aria-hidden="true"></wa-icon>
+      <div>
+        <strong>Kein vollständiger Stadtteilhaushalt.</strong> Stadtweite Leistungen wie Schulen,
+        Verkehr oder Soziales werden im Darmstädter Haushalt nicht räumlich auf Stadtteile
+        aufgeteilt. Eigenständige Ansätze für Bezirksverwaltungen existieren nur in den drei
+        Stadtteilen mit eigener Bezirksverwaltung (Arheilgen, Eberstadt, Wixhausen).
+      </div>
     </wa-callout>
 
-    <!-- Bleibt immer im DOM; nur der Text wechselt. -->
-    <p class="mm-visually-hidden" role="status">{{ ansage }}</p>
+    <p class="mm-visually-hidden" aria-live="polite">{{ ansage }}</p>
 
-    <p v-if="!daten && !ladefehler" class="mm-laden" role="status">Zahlen werden geladen …</p>
-
-    <wa-callout v-if="ladefehler" variant="danger" appearance="outlined" role="alert">
-      <strong>Die Zahlen konnten nicht geladen werden.</strong> Die Dateien
-      <code>daten/bezirke-2026-2027.json</code> und <code>daten/stadtbezirke.geojson</code> fehlen
-      oder sind nicht lesbar. Sie entstehen mit <code>node preprocessing/bezirke.ts</code>.
-    </wa-callout>
-
-    <template v-if="daten">
+    <div class="bz-hauptbereich">
       <ChartCard
-        titel="Wo investiert die Stadt?"
-        beschreibung="Je dunkler ein Bezirk, desto mehr Geld ist dort für Investitionen vorgesehen. Ein Klick auf einen Bezirk zeigt unten, wofür."
-        :quelle="QUELLE"
-        :pdf="{ band: 2, seite: 147 }"
+        titel="Statistische Stadtteile im Überblick"
+        beschreibung="Stadtteil in der Karte anklicken oder über die Auswahlliste wechseln. Die Blautöne zeigen die Bevölkerung 2025."
+        quelle="Open Data Darmstadt (Geometrien) · Zahlen in Kürze 2026, S. 2"
       >
-        <div class="mm-steuerung">
-          <wa-select label="Haushaltsjahr" :value="jahr" @change="jahrGewaehlt">
-            <wa-option v-for="j in JAHRE" :key="j" :value="j">{{ j }}</wa-option>
+        <div class="bz-steuerung">
+          <wa-select
+            label="Stadtteil auswählen"
+            :value="ausgewaehlt"
+            @change="auswahlGeaendert"
+          >
+            <wa-option v-for="d in map" :key="d.name" :value="d.name">{{ d.name }}</wa-option>
           </wa-select>
-
-          <div class="mm-bezirkswahl" role="group" aria-label="Bezirk auswählen">
-            <wa-button
-              v-for="b in bezirke"
-              :key="b"
-              size="small"
-              :appearance="bezirk === b ? 'filled-outlined' : 'outlined'"
-              :class="{ 'mm-aktiv': bezirk === b }"
-              :aria-pressed="bezirk === b"
-              @click="waehle(b)"
-            >
-              {{ b }}
-            </wa-button>
-          </div>
         </div>
 
-        <dl class="mm-kennzahlen">
-          <div v-for="k in kennzahlen" :key="k.titel" class="mm-kennzahl">
-            <dt>{{ k.titel }}</dt>
-            <dd>{{ k.wert }}</dd>
-            <dd class="mm-kennzahl__zusatz">{{ k.zusatz }}</dd>
+        <div class="bz-karte-rahmen">
+          <svg
+            viewBox="162 127 282 357"
+            class="bz-svg"
+            role="group"
+            aria-label="Interaktive Karte der neun statistischen Stadtteile Darmstadts"
+          >
+            <path
+              v-for="d in map"
+              :key="d.name"
+              :d="d.path"
+              :fill="
+                ausgewaehlt === d.name
+                  ? '#b34700'
+                  : schwebend === d.name
+                    ? '#0077b6'
+                    : bevoelkerungsFarbe(d.population)
+              "
+              :stroke="ausgewaehlt === d.name ? '#03045e' : '#ffffff'"
+              :stroke-width="ausgewaehlt === d.name ? 2.4 : 1.2"
+              fill-rule="evenodd"
+              tabindex="0"
+              role="button"
+              :aria-pressed="ausgewaehlt === d.name"
+              :aria-label="`${d.name}, Bevölkerung ${zahl(d.population)}`"
+              class="bz-pfad"
+              @click="waehle(d.name)"
+              @keydown.enter.prevent="waehle(d.name)"
+              @keydown.space.prevent="waehle(d.name)"
+              @mouseenter="schwebend = d.name"
+              @mouseleave="schwebend = null"
+            >
+              <title>{{ d.name }} · {{ zahl(d.population) }} EW</title>
+            </path>
+          </svg>
+        </div>
+
+        <div class="bz-legende" aria-label="Legende der Karte">
+          <div class="bz-legende__skala">
+            <span>Weniger Bevölkerung ({{ zahl(minPop) }})</span>
+            <span class="bz-legende__stufen" aria-hidden="true">
+              <i v-for="f in SEQUENZ_FARBEN" :key="f" :style="{ background: f }"></i>
+            </span>
+            <span>Mehr ({{ zahl(maxPop) }})</span>
+          </div>
+          <div class="bz-legende__auswahl">
+            <i aria-hidden="true"></i>
+            <span>Ausgewählter Stadtteil ({{ place.name }})</span>
+          </div>
+        </div>
+      </ChartCard>
+
+      <wa-card class="mm-card bz-detail">
+        <div slot="header" class="bz-detail__kopf">
+          <wa-tag variant="brand" size="small">Ausgewählt</wa-tag>
+          <h2>{{ place.name }}</h2>
+        </div>
+
+        <dl class="bz-kennzahlen">
+          <div>
+            <dt>Bevölkerung (2025)</dt>
+            <dd>{{ place.population.toLocaleString('de-DE') }}</dd>
+            <dd class="bz-zusatz">
+              {{ prozent(place.population / gesamtBevoelkerung) }} der Gesamtstadt
+            </dd>
+          </div>
+          <div>
+            <dt>Bezirksverwaltung (Ansatz 2026)</dt>
+            <dd v-if="place.cost != null">{{ euro(place.cost) }}</dd>
+            <dd v-else class="bz-leerwert">Kein eigener Ansatz</dd>
+            <dd v-if="place.cost != null && place.page != null" class="bz-zusatz">
+              <a :href="`${PRODUCT_BOOK_PDF}#page=${place.page}`" target="_blank" rel="noopener">
+                Produktbuch S. {{ place.page }}
+                <span class="mm-visually-hidden">(öffnet in neuem Tab)</span>
+                <wa-icon name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
+              </a>
+            </dd>
+            <dd v-else class="bz-zusatz">
+              In der erfassten Tabelle ohne gesonderte Bezirksverwaltung
+            </dd>
           </div>
         </dl>
 
-        <BaseChart
-          v-if="karteBereit"
-          :option="karte"
-          hoehe="440px"
-          :beschreibung="karteBeschreibung"
-          @chart-click="kartenKlick"
-        />
-
-        <p class="mm-fussnote">
-          Die Bezirke sind unterschiedlich groß und unterschiedlich dicht bewohnt. Dass in
-          {{ groesster.name }} am meisten investiert wird ({{ euroKurz(groesster.wert) }}), heißt
-          für sich genommen wenig. Aussagekräftiger ist, <em>wofür</em> das Geld vorgesehen ist: ein
-          einzelnes Schulbauvorhaben verschiebt die Verteilung um zweistellige Millionenbeträge.
+        <p class="bz-hinweis">
+          Die Ausgaben für Bezirksverwaltungen betreffen den Aufwand des jeweiligen Produkts
+          „Bezirksverwaltung“ im ursprünglichen Ansatz 2026 (Stand vor Magistrat).
         </p>
-      </ChartCard>
 
-      <ChartCard
-        :titel="`Wofür: ${auswahlName}`"
-        beschreibung="Die Investitionen der Auswahl nach Fachthema. Über der Karte lässt sich der Bezirk wechseln."
-        :quelle="QUELLE"
-        :pdf="{ band: 2, seite: 147 }"
-      >
-        <BaseChart
-          :key="schmal ? 'schmal' : 'breit'"
-          :option="fachthemen"
-          :hoehe="fachthemenHoehe"
-          :beschreibung="fachthemenBeschreibung"
-        />
-      </ChartCard>
+        <small slot="footer" class="bz-quellen">
+          Quellen:
+          <a :href="OPENDATA_URL" target="_blank" rel="noopener">
+            Open Data Darmstadt
+            <wa-icon name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
+          </a>
+          ·
+          <a :href="ZAHLEN_IN_KUERZE_URL" target="_blank" rel="noopener">
+            Zahlen in Kürze 2026, S. 2
+            <wa-icon name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
+          </a>
+        </small>
+      </wa-card>
+    </div>
 
-      <ChartCard
-        titel="Alle Zahlen"
-        :beschreibung="`Auszahlungen ${jahr} je Fachthema und Bezirk, größtes Thema zuerst.`"
-        :quelle="QUELLE"
-        :pdf="{ band: 2, seite: 147 }"
-      >
-        <DatenTabelle :beschriftung="`Investitionen ${jahr} je Fachthema und Bezirk`">
-          <thead>
-            <tr>
-              <th scope="col">Fachthema</th>
-              <th v-for="b in bezirke" :key="b" scope="col" class="mm-zahl">{{ b }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="zeile in matrix" :key="zeile.name">
-              <th scope="row">
-                {{ zeile.name }}
-                <span v-if="zeile.nurGesamtstaedtisch" class="mm-zweck">
-                  gesamtstädtisch, je Bezirk nachrichtlich
-                </span>
-              </th>
-              <td v-for="(wert, i) in zeile.werte" :key="i" class="mm-zahl">
-                <template v-if="wert === 0">
-                  <span aria-hidden="true">–</span
-                  ><span class="mm-visually-hidden">kein Betrag</span>
-                </template>
-                <template v-else>{{ euro(wert) }}</template>
-              </td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Summe im Bezirk</th>
-              <td v-for="b in bezirke" :key="b" class="mm-zahl">
-                {{ euro(summeAus(imBezirk(b))) }}
-              </td>
-            </tr>
-          </tfoot>
-        </DatenTabelle>
-
-        <p class="mm-fussnote">
-          <strong>Keine Stadtsumme:</strong> Bezirksübergreifende Maßnahmen (z. B. Velorouten,
-          Schulerweiterungen) stehen im Haushaltsplan unter jedem betroffenen Bezirk mit dem vollen
-          Betrag. Sie sind deshalb in mehreren Bezirkssummen enthalten. Die Bezirkssummen lassen
-          sich nicht zu einer Stadtsumme addieren.
-        </p>
-      </ChartCard>
-
-      <p class="mm-fussnote">
-        Kartengrundlage: Stadtbezirke Münster, Stadt Münster, Open-Data-Portal, Lizenz
-        <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>.
-      </p>
-    </template>
+    <ChartCard
+      titel="Alle neun Stadtteile im Vergleich"
+      beschreibung="Sortiert nach Einwohnerzahl 2025. Ein Klick auf einen Stadtteil wählt ihn auch auf der Karte aus."
+      quelle="Open Data Darmstadt · Zahlen in Kürze 2026 · Produktbuch 2025/26"
+    >
+      <DatenTabelle beschriftung="Vergleich der neun statistischen Stadtteile Darmstadts">
+        <thead>
+          <tr>
+            <th scope="col">Stadtteil</th>
+            <th scope="col" class="mm-zahl">Bevölkerung 2025</th>
+            <th scope="col" class="mm-zahl">Anteil</th>
+            <th scope="col" class="mm-zahl">Bezirksverwaltung 2026</th>
+            <th scope="col">Beleg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="d in sortiert"
+            :key="d.name"
+            :class="{ 'bz-zeile-aktiv': d.name === ausgewaehlt }"
+          >
+            <th scope="row">
+              <button type="button" class="bz-zeilenknopf" @click="waehle(d.name)">
+                {{ d.name }}
+              </button>
+            </th>
+            <td class="mm-zahl">{{ d.population.toLocaleString('de-DE') }}</td>
+            <td class="mm-zahl">{{ prozent(d.population / gesamtBevoelkerung) }}</td>
+            <td class="mm-zahl">
+              {{ d.cost != null ? euro(d.cost) : '—' }}
+            </td>
+            <td>
+              <a
+                v-if="d.page != null"
+                :href="`${PRODUCT_BOOK_PDF}#page=${d.page}`"
+                target="_blank"
+                rel="noopener"
+              >
+                S. {{ d.page }}
+                <span class="mm-visually-hidden">(öffnet in neuem Tab)</span>
+              </a>
+              <span v-else class="bz-keine-angabe">—</span>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Darmstadt gesamt (9 Stadtteile)</th>
+            <td class="mm-zahl">{{ gesamtBevoelkerung.toLocaleString('de-DE') }}</td>
+            <td class="mm-zahl">100 %</td>
+            <td class="mm-zahl">
+              {{ euro(map.reduce((s, d) => s + (d.cost ?? 0), 0)) }}
+            </td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </DatenTabelle>
+    </ChartCard>
   </div>
 </template>
 
 <style scoped>
-.mm-laden {
+.bz-hauptbereich {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--wa-space-l);
+  align-items: start;
+}
+
+.bz-steuerung {
+  max-width: 24rem;
+  margin-bottom: var(--wa-space-m);
+}
+
+.bz-karte-rahmen {
+  display: flex;
+  justify-content: center;
+  padding: var(--wa-space-s);
+  border-radius: var(--wa-border-radius-m);
+  background: var(--wa-color-surface-lowered);
+}
+
+.bz-svg {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  display: block;
+}
+
+.bz-pfad {
+  cursor: pointer;
+  transition: fill 150ms ease, stroke-width 150ms ease;
+}
+
+.bz-pfad:focus-visible {
+  outline: var(--wa-focus-ring);
+  outline-offset: 2px;
+}
+
+.bz-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wa-space-s) var(--wa-space-l);
+  margin-top: var(--wa-space-m);
+  font-size: var(--wa-font-size-xs);
   color: var(--wa-color-text-quiet);
 }
 
-.mm-steuerung {
+.bz-legende__skala,
+.bz-legende__auswahl {
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--wa-space-m);
-  margin-bottom: var(--wa-space-l);
+  align-items: center;
+  gap: var(--wa-space-xs);
 }
 
-.mm-bezirkswahl {
+.bz-legende__stufen {
+  display: inline-flex;
+  border-radius: var(--wa-border-radius-s);
+  overflow: hidden;
+  border: 1px solid var(--wa-color-surface-border);
+}
+
+.bz-legende__stufen i {
+  display: block;
+  width: 1.1rem;
+  height: 0.75rem;
+}
+
+.bz-legende__auswahl i {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 2px;
+  background: #b34700;
+  border: 1.5px solid #03045e;
+}
+
+.mm-card {
+  width: 100%;
+  border-color: var(--wa-color-brand-fill-quiet);
+}
+
+.mm-card::part(header),
+.mm-card::part(footer) {
+  border-color: var(--wa-color-brand-fill-quiet);
+}
+
+.bz-detail__kopf {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--wa-space-2xs);
 }
 
-/* Der gewählte Bezirk: leicht orange hinterlegt mit passendem Rand. Web
-   Awesome liest diese Tokens im Shadow DOM, deshalb hier am Host setzen. */
-.mm-bezirkswahl .mm-aktiv {
-  --wa-color-fill-normal: var(--mm-auswahl-flaeche);
-  --wa-color-border-normal: var(--mm-auswahl-rand);
-  --wa-color-on-normal: var(--mm-auswahl-text);
-  font-weight: var(--wa-font-weight-semibold);
+.bz-detail__kopf h2 {
+  margin: 0;
+  font-size: var(--wa-font-size-xl);
 }
 
-/* Die drei großen Zahlen über der Karte. */
-.mm-kennzahlen {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+.bz-kennzahlen {
+  display: flex;
+  flex-direction: column;
   gap: var(--wa-space-l);
-  margin: 0 0 var(--wa-space-l);
+  margin: 0 0 var(--wa-space-m);
 }
 
-.mm-kennzahl dt {
+.bz-kennzahlen dt {
   color: var(--wa-color-text-quiet);
   font-size: var(--wa-font-size-s);
 }
 
-.mm-kennzahl dd {
+.bz-kennzahlen dd {
   margin: var(--wa-space-3xs) 0 0;
   font-size: var(--wa-font-size-2xl);
   font-weight: var(--wa-font-weight-bold);
-  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
-.mm-kennzahl .mm-kennzahl__zusatz {
-  margin: var(--wa-space-2xs) 0 0;
+.bz-kennzahlen dd.bz-leerwert {
+  font-size: var(--wa-font-size-l);
   color: var(--wa-color-text-quiet);
+}
+
+.bz-kennzahlen dd.bz-zusatz {
   font-size: var(--wa-font-size-s);
   font-weight: var(--wa-font-weight-normal);
-  line-height: var(--wa-line-height-normal);
-}
-
-.mm-zweck {
-  display: block;
-  max-width: 44ch;
   color: var(--wa-color-text-quiet);
 }
 
-.mm-fussnote {
-  margin: var(--wa-space-l) 0 0;
-  max-width: var(--mm-lesebreite);
-  color: var(--wa-color-text-quiet);
+.bz-hinweis {
+  margin: 0;
   font-size: var(--wa-font-size-s);
+  color: var(--wa-color-text-quiet);
+  line-height: 1.55;
+}
+
+.bz-quellen {
+  color: var(--wa-color-text-quiet);
+}
+
+.bz-quellen a,
+.bz-zusatz a {
+  color: var(--wa-color-brand-fill-loud);
+}
+
+.bz-quellen wa-icon,
+.bz-zusatz wa-icon {
+  font-size: 0.85em;
+  margin-left: 0.15em;
+}
+
+.bz-zeile-aktiv th,
+.bz-zeile-aktiv td {
+  background: var(--mm-auswahl-flaeche);
+}
+
+.bz-zeilenknopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wa-color-text-link);
+  font: inherit;
+  font-weight: var(--wa-font-weight-semibold);
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bz-zeilenknopf:focus-visible {
+  outline: var(--wa-focus-ring);
+  outline-offset: 2px;
+}
+
+.bz-keine-angabe {
+  color: var(--wa-color-text-quiet);
+}
+
+@media (max-width: 56rem) {
+  .bz-hauptbereich {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

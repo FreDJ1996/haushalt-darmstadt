@@ -4,17 +4,16 @@
  * und Quellenangabe auf allen Seiten gleich sitzen.
  */
 import { provide, useId } from 'vue'
-import { pdfLink } from '@/data/haushaltsplan'
 import { CHART_KONTEXT } from '@/components/ui/chartKontext'
 
 const props = defineProps<{
   titel: string
   /** Ein Satz, der erklärt, was man im Diagramm sieht. Optional, aber empfohlen. */
   beschreibung?: string
-  /** Woher die Zahlen stammen, z. B. 'Haushaltsplan 2026/27, Band 2, S. 67'. */
+  /** Woher die Zahlen stammen, z. B. 'MV 2026/0036, Anlage 2'. */
   quelle?: string
-  /** PDF-Seite, auf die der Link hinter der Quellenangabe führt, z. B. { band: 2, seite: 71 }. */
-  pdf?: { band: 1 | 2; seite: number }
+  /** Optionaler Direktlink zur Quelle. */
+  quelleHref?: string
 }>()
 
 /* Titel und Beschreibung der Karte benennen das Diagramm darin für
@@ -36,11 +35,11 @@ provide(CHART_KONTEXT, {
 
     <slot />
 
-    <small slot="footer" v-if="quelle || pdf" class="mm-card__quelle">
+    <small slot="footer" v-if="quelle || quelleHref" class="mm-card__quelle">
       <template v-if="quelle">Quelle: {{ quelle }}</template>
-      <template v-if="quelle && pdf"> · </template>
-      <a v-if="pdf" :href="pdfLink(pdf.band, pdf.seite)" target="_blank" rel="noopener">
-        PDF-Seite {{ pdf.seite }}
+      <template v-if="quelle && quelleHref"> · </template>
+      <a v-if="quelleHref" :href="quelleHref" target="_blank" rel="noopener">
+        Originaldokument
         <span class="mm-visually-hidden">(öffnet in neuem Tab)</span>
         <wa-icon name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
       </a>

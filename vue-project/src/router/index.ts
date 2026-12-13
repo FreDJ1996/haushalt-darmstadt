@@ -1,6 +1,6 @@
 import { nextTick } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
-import StartPage from '@/pages/DarmstadtStart.vue'
+import StartPage from '@/pages/StartPage.vue'
 
 /**
  * Zentrale Zuordnung URL -> Seite.
@@ -39,43 +39,41 @@ const router = createRouter({
     {
       path: '/ein-ausgaben',
       name: 'ein-ausgaben',
-      component: () => import('@/pages/BudgetExplorer.vue'),
+      component: () => import('@/pages/EinAusgabenPage.vue'),
       meta: { nav: 'Ein- & Ausgaben', titel: 'Einnahmen und Ausgaben' },
     },
     {
       path: '/jahresergebnis',
       name: 'jahresergebnis',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/JahresergebnisPage.vue'),
       meta: { nav: 'Jahresergebnis', titel: 'Jahresergebnis und Rücklagen' },
     },
     {
       path: '/stellenplan',
       name: 'stellenplan',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/StellenplanPage.vue'),
       meta: { nav: 'Stellenplan' },
     },
     {
       path: '/stellenplan/gesamtuebersicht',
-      name: 'stellenplan-gesamt',
-      component: () => import('@/pages/Fachseiten.vue'),
-      meta: { titel: 'Stellenplan: Gesamtübersicht' },
+      redirect: { name: 'stellenplan' },
     },
     {
       path: '/zuschuesse',
       name: 'zuschuesse',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/ZuschuessePage.vue'),
       meta: { nav: 'Zuschüsse' },
     },
     {
       path: '/bezirke',
       name: 'bezirke',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/BezirkePage.vue'),
       meta: { nav: 'Bezirke' },
     },
     {
       path: '/planspiel',
       name: 'planspiel',
-      component: () => import('@/pages/Werkstatt.vue'),
+      component: () => import('@/pages/PlanspielPage.vue'),
       meta: { nav: 'Planspiel' },
     },
     {
@@ -87,27 +85,30 @@ const router = createRouter({
     {
       path: '/mehr-oder-weniger',
       name: 'mehr-oder-weniger',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/MehrOderWenigerPage.vue'),
       meta: { nav: 'Schätzduell', titel: 'Schätzduell: Mehr oder weniger?' },
     },
     {
       path: '/glossar',
       name: 'glossar',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/GlossarPage.vue'),
       meta: { nav: 'Glossar' },
     },
     {
       path: '/news',
       name: 'news',
-      component: () => import('@/pages/Fachseiten.vue'),
+      component: () => import('@/pages/NewsPage.vue'),
       meta: { titel: 'Neuigkeiten' },
     },
     {
-      // Titel im Browser-Tab setzt die Seite selbst (Titel der Meldung).
       path: '/news/:slug',
-      name: 'news-artikel',
-      component: () => import('@/pages/Fachseiten.vue'),
-      meta: { titel: 'Neuigkeiten' },
+      redirect: { name: 'news' },
+    },
+    {
+      path: '/impressum',
+      name: 'impressum',
+      component: () => import('@/pages/ImpressumPage.vue'),
+      meta: { titel: 'Impressum und Datenschutz' },
     },
     {
       // Unbekannte Adressen landen auf der Startseite statt auf einer leeren Seite.

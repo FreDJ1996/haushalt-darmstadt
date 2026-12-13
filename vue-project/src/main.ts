@@ -23,12 +23,13 @@ import '@awesome.me/webawesome/dist/components/switch/switch.js'
 import '@awesome.me/webawesome/dist/components/dropdown/dropdown.js'
 // Deutsche Texte für eingebaute Beschriftungen („Schließen“ statt „Close“ usw.).
 import '@awesome.me/webawesome/dist/translations/de.js'
+// Icons lokal statt vom Font-Awesome-CDN (Datenschutz).
+import '@/lib/icons'
 
 // Registriert Diagrammtypen und das Projekt-Theme für ECharts.
 import '@/charts/echartsTheme'
 
 import '@/assets/main.css'
-import './werkstatt.css'
 
 import { createApp } from 'vue'
 import App from './App.vue'

@@ -1,186 +1,124 @@
 <script setup lang="ts">
 /**
- * Landing Page: erklärt in wenigen Sätzen, was Münster Money ist, und führt
- * von dort in die einzelnen Themenseiten.
+ * Startseite für Darmstadt Money: führt in den Darmstädter Haushalt 2026/2027
+ * ein, zeigt die zentralen Eckwerte und verlinkt auf Entdecken- und
+ * Ausprobieren-Werkzeuge.
  */
 import { RouterLink, useRouter } from 'vue-router'
-import heroImageUrl from '@/assets/images/Hero-image.png'
 import GlossarBegriff from '@/components/ui/GlossarBegriff.vue'
-import SpamProtectedEmail from '@/components/ui/SpamProtectedEmail.vue'
-import NewsListe from '@/components/news/NewsListe.vue'
-import rawGesamtuebersicht from '../../../daten/agg_tables/Gesamtuebersicht_Einnahmen_Ausgaben_2026_2027.csv?raw'
-import { euroKurz } from '@/charts/format'
-import ergebnisplan from '@/data/planspiel.json'
+import { euro, euroKurz } from '@/charts/format'
+import { expenses, income, result, source as mvSource } from '@/data/darmstadt'
 
 const router = useRouter()
 
 /* Echter Link statt Klick-Handler: per Tastatur, mit Mittelklick und für
-   Screenreader als Link erkennbar. resolve() baut die Hash-Adresse samt
-   Basis-Pfad. */
+   Screenreader als Link erkenbar. */
 const ueberblickHref = router.resolve('/ueberblick').href
+const planspielHref = router.resolve('/planspiel').href
 
-const einstiege = [
+type Tile = {
+  ziel: string
+  titel: string
+  icon: string
+  text: string
+}
+
+const entdeckenKacheln: Tile[] = [
   {
     ziel: '/ueberblick',
     titel: 'Überblick',
     icon: 'chart-pie',
-    text: 'Das große Ganze: Wie verteilt sich der Haushalt auf die Aufgabenbereiche der Stadt? Von dort geht es Schritt für Schritt ins Detail.',
+    text: 'Das große Ganze: Wie verteilen sich die Aufwendungen auf die 16 Aufgabenbereiche der Wissenschaftsstadt Darmstadt?',
   },
   {
     ziel: '/ein-ausgaben',
     titel: 'Ein- & Ausgaben',
     icon: 'scale-balanced',
-    text: 'Woher kommt das Geld, und wofür wird es ausgegeben? Erträge und Aufwendungen gegenübergestellt.',
+    text: 'Woher kommen die Erträge, wohin fließen die Aufwendungen, und wie groß ist die Lücke in jedem Aufgabenbereich?',
   },
   {
     ziel: '/jahresergebnis',
     titel: 'Jahresergebnis',
     icon: 'scale-unbalanced',
-    text: 'Warum plant Münster mit einem Minus, womit wird es gedeckt, und wie nah ist die Stadt an der Grenze zur Haushaltssicherung?',
+    text: 'Entwicklung des Ergebnisses von 2023 bis 2029 und ein Blick auf die ordentliche Ergebnisrücklage.',
   },
   {
     ziel: '/stellenplan',
     titel: 'Stellenplan',
     icon: 'users',
-    text: 'Wie viele Stellen hat die Stadt, wie verteilen sie sich auf Beamtinnen, Beamte und Tarifbeschäftigte?',
+    text: 'Wie viele Vollzeitäquivalente sind in Kernverwaltung und Eigenbetrieben geplant, und wo liegt der Personalaufwand?',
   },
   {
     ziel: '/zuschuesse',
     titel: 'Zuschüsse',
     icon: 'hand-holding-heart',
-    text: 'Geld für Vereine, Verbände und andere Träger. Wie viel davon ist gesetzlich vorgeschrieben, und wo kann der Rat selbst entscheiden?',
+    text: 'Welche Vereine, Verbände und freien Träger erhalten städtische Zuwendungen? Durchsuchbare Übersicht nach Bereichen.',
   },
   {
     ziel: '/bezirke',
     titel: 'Bezirke',
     icon: 'map-location-dot',
-    text: 'Wie verteilen sich Mittel über die Stadtbezirke? Der räumliche Blick auf den Haushalt.',
+    text: 'Die neun statistischen Stadtteile Darmstadts mit Bevölkerung und ausgewiesenen Ansätzen der Bezirksverwaltung.',
   },
+]
+
+const ausprobierenKacheln: Tile[] = [
   {
     ziel: '/planspiel',
     titel: 'Planspiel',
     icon: 'chess-knight',
-    text: 'Bring das Minus im Haushalt 2026 auf null: Triff Entscheidungen wie kostenlose Kitas oder eine höhere Grundsteuer und sieh sofort, was sie bewirken.',
+    text: 'Eigene Spar-, Ertrags- und Investitionsmaßnahmen für 2027 kombinieren und sofort Ergebnis- und Zahlungswirkung prüfen.',
+  },
+  {
+    ziel: '/eine-million',
+    titel: '1 Million Euro',
+    icon: 'piggy-bank',
+    text: 'Was kostet eine Million Euro im Vergleich? Mit dem Regler testen, welche Aufgaben sich ein ganzes Jahr finanzieren ließen.',
+  },
+  {
+    ziel: '/mehr-oder-weniger',
+    titel: 'Schätzduell',
+    icon: 'arrows-up-down',
+    text: 'Welcher Aufgabenbereich braucht in der Planung 2027 mehr Zuschuss aus allgemeinen Mitteln? Teste dein Gefühl.',
+  },
+  {
+    ziel: '/glossar',
+    titel: 'Glossar & Produktkatalog',
+    icon: 'book-open',
+    text: 'Begriffe rund um den kommunalen Haushalt verständlich erklärt – plus alle 68 Produktgruppen und 157 Produkte.',
   },
 ]
 
-function parseCsv(text: string): string[][] {
-  const rows: string[][] = []
-  let row: string[] = []
-  let value = ''
-  let inQuotes = false
-
-  for (let i = 0; i < text.length; i += 1) {
-    const char = text[i]
-    if (char === '"') {
-      const next = text[i + 1]
-      if (inQuotes && next === '"') {
-        value += '"'
-        i += 1
-      } else {
-        inQuotes = !inQuotes
-      }
-    } else if (char === ',' && !inQuotes) {
-      row.push(value)
-      value = ''
-    } else if ((char === '\n' || char === '\r') && !inQuotes) {
-      if (char === '\r' && text[i + 1] === '\n') i += 1
-      row.push(value)
-      rows.push(row)
-      row = []
-      value = ''
-    } else {
-      value += char
-    }
-  }
-
-  if (value.length > 0 || row.length > 0) {
-    row.push(value)
-    rows.push(row)
-  }
-
-  return rows.filter((r) => r.some((cell) => cell.trim().length > 0))
-}
-
-function toObjects<T extends Record<string, string>>(text: string): T[] {
-  const rows = parseCsv(text)
-  if (rows.length === 0) return []
-  const [header = [], ...data] = rows
-
-  return data.map((values) => {
-    const obj: Record<string, string> = {}
-    header.forEach((key, idx) => {
-      obj[key] = values[idx] ?? ''
-    })
-    return obj as T
-  })
-}
-
-function asNumber(value: string | undefined): number {
-  const num = Number(value ?? '')
-  return Number.isFinite(num) ? num : 0
-}
-
-type GesamtuebersichtRow = {
-  Code: string
-  Bezeichnung: string
-  SaldoLfdVerw_2026_EUR?: string
-  SaldoLfdVerw_2027_EUR?: string
-  SaldoInvestitionstaetigkeit_2026_EUR?: string
-  SaldoInvestitionstaetigkeit_2027_EUR?: string
-  Finanzmittelueberschuss_fehlbetrag_2026_EUR?: string
-  Finanzmittelueberschuss_fehlbetrag_2027_EUR?: string
-}
-
-/** Wert 2027 mit Differenz zu 2026, bewusst ohne Wertung (Farbe, Pfeil). */
-function trend(wert2026: number, wert2027: number): string {
+function diffText(wert2026: number, wert2027: number): string {
   const delta = wert2027 - wert2026
-  return `2027: ${euroKurz(wert2027)} (${delta > 0 ? '+' : ''}${euroKurz(delta)})`
+  return `${delta >= 0 ? '+' : ''}${euroKurz(delta)} ggü. 2026`
 }
 
-const gesamtuebersichtRows = toObjects<GesamtuebersichtRow>(rawGesamtuebersicht)
-const gesamtZeile =
-  gesamtuebersichtRows.find(
-    (row) => row.Code.trim() === '' || row.Bezeichnung.trim() === 'Gesamtsumme Stadt Münster',
-  ) ?? null
-
-/** Kennzahl aus der Gesamtsummenzeile des Finanzplans; `faktor` -1 dreht das Vorzeichen um. */
-function karte(
-  titel: string,
-  spalte: 'SaldoInvestitionstaetigkeit' | 'Finanzmittelueberschuss_fehlbetrag',
-  faktor = 1,
-) {
-  const wert2026 = faktor * asNumber(gesamtZeile?.[`${spalte}_2026_EUR`])
-  const wert2027 = faktor * asNumber(gesamtZeile?.[`${spalte}_2027_EUR`])
-  return {
-    titel,
-    wert: euroKurz(wert2026),
-    trend: trend(wert2026, wert2027),
+const eckwertKarten = [
+  {
+    titel: income.label,
+    wert2026: income.a,
+    wert2027: income.b,
+    breit: false,
+    ziel: '/ein-ausgaben',
+    linkText: 'Alle 16 Aufgabenbereiche im Detail',
+  },
+  {
+    titel: expenses.label,
+    wert2026: expenses.a,
+    wert2027: expenses.b,
     breit: false,
     ziel: undefined,
-  }
-}
-
-/** Summe von Zeilen des Gesamtergebnisplans (Index 0 = Zeile 01) je Jahr. */
-function ergebnisZeilen(jahr: '2026' | '2027', zeilen: number[]): number {
-  return zeilen.reduce((summe, zeile) => summe + (ergebnisplan.gesamt[jahr][zeile] ?? 0), 0)
-}
-
-/** Kennzahl aus dem Gesamtergebnisplan; mehrere Zeilen werden addiert. */
-function ergebnisKarte(titel: string, zeilen: number[], ziel?: string) {
-  const wert2026 = ergebnisZeilen('2026', zeilen)
-  const wert2027 = ergebnisZeilen('2027', zeilen)
-  return { titel, wert: euroKurz(wert2026), trend: trend(wert2026, wert2027), breit: !!ziel, ziel }
-}
-
-// Zeilen 10 + 19, 17 + 20 und 26: So ergeben Erträge minus Aufwendungen genau das Jahresergebnis.
-const dashboardKarten = [
-  ergebnisKarte('Erträge (mit Finanzerträgen)', [9, 18]),
-  ergebnisKarte('Aufwendungen (mit Zinsen)', [16, 19]),
-  ergebnisKarte('Jahresergebnis', [25], '/jahresergebnis'),
-  karte('Investitionssaldo', 'SaldoInvestitionstaetigkeit'),
-  // Fehlbetrag als positiver Bedarf, damit Titel und Vorzeichen zusammenpassen.
-  karte('Finanzierungsbedarf (vor Krediten)', 'Finanzmittelueberschuss_fehlbetrag', -1),
+    linkText: undefined,
+  },
+  {
+    titel: result.label,
+    wert2026: result.a,
+    wert2027: result.b,
+    breit: true,
+    ziel: '/jahresergebnis',
+    linkText: 'Mehrjahresverlauf und Rücklagen ansehen',
+  },
 ]
 </script>
 
@@ -188,168 +126,195 @@ const dashboardKarten = [
   <div class="mm-seite">
     <section class="mm-hero">
       <div class="mm-hero__inhalt">
-        <div ref="heroTextRef" class="mm-hero__text">
-          <p class="mm-hero__subhead">Der Haushaltsplan 2026/2027</p>
-          <h1>Wofür gibt Münster Geld aus?</h1>
+        <div class="mm-hero__text">
+          <p class="mm-hero__subhead">Darmstadt Money · Haushaltswerkstatt 2026/2027</p>
+          <h1>Wofür gibt Darmstadt Geld aus?</h1>
           <p class="mm-hero__lead">
-            Der <GlossarBegriff id="haushalt">Haushaltsplan</GlossarBegriff> der Stadt Münster für
-            2026 und 2027 umfasst mehrere hundert Seiten Tabellen. Darin steht, wofür die Stadt in
-            den nächsten zwei Jahren Geld ausgibt: von Kitaplätzen über Straßenbau bis zur
-            Feuerwehr. Nur liest ihn so gut wie niemand.
+            Wie nimmt Darmstadt Geld ein, wofür wird es ausgegeben – und welche Spielräume gibt es
+            2027?
           </p>
           <p class="mm-hero__lead">
-            Münster Money nimmt die Zahlen aus diesem Plan und macht sie sichtbar: als Diagramme,
-            durch die man sich klicken kann, statt als PDF zum Durchblättern.
+            Der <GlossarBegriff id="haushalt">Haushaltsplan</GlossarBegriff> der Wissenschaftsstadt
+            Darmstadt umfasst hunderte Seiten an Tabellen und Vorlagen. Darmstadt Money bereitet die
+            öffentlichen Zahlen visuell und interaktiv auf – zum Nachschlagen und Durchrechnen.
           </p>
-          <wa-button variant="brand" :href="ueberblickHref">Zum Überblick</wa-button>
+          <div class="mm-hero__aktionen">
+            <wa-button variant="brand" :href="ueberblickHref">
+              <wa-icon slot="start" name="chart-pie" aria-hidden="true"></wa-icon>
+              Zum Überblick
+            </wa-button>
+            <wa-button appearance="outlined" variant="brand" :href="planspielHref">
+              <wa-icon slot="start" name="chess-knight" aria-hidden="true"></wa-icon>
+              Zum Planspiel 2027
+            </wa-button>
+          </div>
         </div>
 
         <aside class="mm-hero__teaser" aria-label="Planspiel-Hinweis">
-          <img
-            :src="heroImageUrl"
-            alt="Illustration zum Haushalts-Planspiel"
-            class="mm-hero__bild"
-          />
-          <p class="mm-hero__claim">
-            Kannst du das Minus im Haushalt 2026 auf null bringen? Spiele unser
-            <RouterLink to="/planspiel">Planspiel</RouterLink>
-          </p>
+          <wa-card appearance="outlined" class="mm-hero__teaser-karte">
+            <div slot="header" class="mm-hero__teaser-kopf">
+              <wa-tag variant="brand" appearance="filled" size="small">Werkstatt 2027</wa-tag>
+              <strong>Haushaltslücke durchrechnen</strong>
+            </div>
+            <p class="mm-hero__teaser-wert">{{ euroKurz(result.b) }}</p>
+            <p class="mm-hero__teaser-meta">
+              Ordentliches Ergebnis in der mittleren Finanzplanung 2027 (MV 2026/0036) · exakt
+              {{ euro(result.b) }}
+            </p>
+            <p class="mm-hero__claim">
+              Welche Maßnahmen schließen die Lücke? Teste eigene Ideen direkt im
+              <RouterLink to="/planspiel">Planspiel</RouterLink> oder erkunde die
+              <RouterLink to="/ein-ausgaben">Ein- und Ausgaben</RouterLink>.
+            </p>
+          </wa-card>
         </aside>
       </div>
     </section>
 
     <section class="mm-dashboard" aria-labelledby="mm-kennzahlen-titel">
-      <h2 id="mm-kennzahlen-titel" class="mm-visually-hidden">Haushalt 2026 in Zahlen</h2>
-      <div class="dashboard-cards">
-        <wa-card
-          v-for="karte in dashboardKarten"
-          :key="karte.titel"
-          appearance="outlined"
-          class="mm-dashboard-card"
-          :class="{ 'mm-dashboard-card--breit': karte.breit }"
-        >
-          <div class="mm-dashboard-card__kopf">
-            <h3>{{ karte.titel }}</h3>
-          </div>
-          <p class="mm-dashboard-card__wert">{{ karte.wert }}</p>
-          <p class="mm-dashboard-card__trend">{{ karte.trend }}</p>
-          <p v-if="karte.ziel" class="mm-dashboard-card__link">
-            <RouterLink :to="karte.ziel"
-              >Wie das Minus entsteht und womit es gedeckt wird</RouterLink
-            >
+      <div class="mm-dashboard__spalte">
+        <h2 id="mm-kennzahlen-titel" class="mm-visually-hidden">
+          Darmstädter Haushalt 2026 und FiPla 2027 in Zahlen
+        </h2>
+        <div class="dashboard-cards">
+          <wa-card
+            v-for="karte in eckwertKarten"
+            :key="karte.titel"
+            appearance="outlined"
+            class="mm-dashboard-card"
+            :class="{ 'mm-dashboard-card--breit': karte.breit }"
+          >
+            <div class="mm-dashboard-card__kopf">
+              <h3>{{ karte.titel }}</h3>
+            </div>
+            <div class="mm-dashboard-card__jahre">
+              <div>
+                <span class="mm-dashboard-card__label">Ansatz 2026</span>
+                <p class="mm-dashboard-card__wert">{{ euroKurz(karte.wert2026) }}</p>
+                <p class="mm-dashboard-card__exakt">{{ euro(karte.wert2026) }}</p>
+              </div>
+              <div>
+                <span class="mm-dashboard-card__label">FiPla 2027</span>
+                <p class="mm-dashboard-card__wert">{{ euroKurz(karte.wert2027) }}</p>
+                <p class="mm-dashboard-card__exakt">{{ euro(karte.wert2027) }}</p>
+              </div>
+            </div>
+            <p class="mm-dashboard-card__trend">
+              Veränderung 2026 → 2027: {{ diffText(karte.wert2026, karte.wert2027) }}
+            </p>
+            <p v-if="karte.ziel" class="mm-dashboard-card__link">
+              <RouterLink :to="karte.ziel">{{ karte.linkText }}</RouterLink>
+            </p>
+          </wa-card>
+        </div>
+
+        <div class="mm-dashboard__fuss">
+          <p class="mm-dashboard__hinweis">
+            Gegenüberstellung von Ansatz 2026 und mittelfristiger Finanzplanung 2027 (Stand
+            Änderungsvorlage MV 2026/0036).
           </p>
-        </wa-card>
-      </div>
-      <div class="mm-dashboard__fuss">
-        <p class="mm-dashboard__hinweis">
-          Große Zahl: Plan 2026. Werte für 2027 laut Plan vom Mai 2026. Inzwischen fehlen 2027 rund
-          92 Mio. € Schlüsselzuweisungen, siehe Hinweis unten.
-        </p>
-        <p class="mm-dashboard__quelle">
-          Planwerte · Haushaltsplan 2026/2027, Band 1, S. 9 (Ergebnisplan) und S. 11–12
-          (Finanzplan), PDF-Seiten
-        </p>
+          <p class="mm-dashboard__quelle">
+            Quelle: Öffentliche Magistratsvorlage 2026/0036, Anlage 2, PDF-Seiten 7–8
+          </p>
+        </div>
       </div>
 
       <div class="mm-dashboard__erklaerung">
         <h2 class="mm-abschnitt-titel">Was ist eigentlich ein Haushalt?</h2>
-        <p class="mm-hero__lead">
-          Der Haushalt ist der Finanzplan der Stadt. Er legt fest, welche Einnahmen und Ausgaben für
-          die kommenden Jahre erwartet werden und wie viel Geld für welche Aufgaben vorgesehen ist.
-          Aus dem Haushalt werden unter anderem Schulen und Kitas, Straßen und Verkehr, Feuerwehr, Kultur,
-          Sport und Soziales bezahlt. Der Rat der Stadt beschließt den Haushalt, die Verwaltung
-          setzt ihn um.
+        <p class="mm-fliesstext">
+          Der kommunale Haushalt legt fest, mit welchen Erträgen die Stadt im Jahr rechnet und wofür
+          sie Geld aufwenden darf. Aus ihm werden unter anderem Kitas und Schulen, Verkehr und ÖPNV,
+          Soziales, Kultur, Sport sowie Feuerwehr und Verwaltung finanziert.
+        </p>
+        <p class="mm-fliesstext mm-fliesstext--folge">
+          Über den Haushaltsplan berät und beschließt die Stadtverordnetenversammlung der
+          Wissenschaftsstadt Darmstadt; der Magistrat und die städtischen Ämter setzen ihn um.
         </p>
       </div>
     </section>
 
-    <section aria-labelledby="mm-news-titel">
-      <h2 id="mm-news-titel" class="mm-abschnitt-titel">Neuigkeiten</h2>
-      <NewsListe :anzahl="3" />
-      <p class="mm-fliesstext--folge">
-        <RouterLink to="/news">Alle Neuigkeiten</RouterLink>
+    <section aria-labelledby="mm-planungsstand-titel">
+      <h2 id="mm-planungsstand-titel" class="mm-abschnitt-titel">Planungsstand &amp; Quellen</h2>
+      <p class="mm-fliesstext">
+        Die hier dargestellten Gesamtzahlen zeigen den beschlossenen bzw. geänderten Ansatz 2026 und
+        den mittelfristigen Ausblick für 2027 aus der
+        <a :href="mvSource" target="_blank" rel="noopener">
+          Magistratsvorlage 2026/0036<span class="mm-visually-hidden"> (öffnet in neuem Tab)</span>
+        </a>
+        ergänzt um Daten aus dem IKVS Darmstadt und dem Produktbuch 2025/26.
       </p>
+      <p class="mm-fliesstext mm-fliesstext--folge">
+        Fachbegriffe wie
+        <GlossarBegriff id="ordentliches-ergebnis">ordentliches Ergebnis</GlossarBegriff> sind
+        gepunktet unterstrichen und öffnen beim Klick eine Kurzerklärung.
+      </p>
+
+      <wa-callout variant="brand" appearance="filled" class="mm-hinweis-callout">
+        <wa-icon slot="icon" name="triangle-exclamation" aria-hidden="true"></wa-icon>
+        <div>
+          <strong>Hinweis zum Planungsstand 2027:</strong> Die 2027er Werte dieser Seite stammen aus
+          der mittelfristigen Finanzplanung (FiPla) der MV 2026/0036. Laut Mitteilung der Stadt vom
+          22. September 2026 soll der eigenständige Haushaltsentwurf 2027 am
+          <strong>15.12.2026</strong> eingebracht werden (damals erwarteter vorläufiger Fehlbetrag:
+          rund 110 Mio. €).
+          <a
+            href="https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/haushaltsberatungen-2027-werden-zeitlich-angepasst"
+            target="_blank"
+            rel="noopener"
+            >Pressemitteilung der Stadt Darmstadt<span class="mm-visually-hidden">
+              (öffnet in neuem Tab)</span
+            ></a
+          >
+          · <RouterLink to="/news">Planungsstand &amp; Quellen</RouterLink>
+        </div>
+      </wa-callout>
     </section>
 
-    <section>
-      <h2 class="mm-abschnitt-titel">Die Themen</h2>
+    <section aria-labelledby="mm-entdecken-titel">
+      <h2 id="mm-entdecken-titel" class="mm-abschnitt-titel">Haushalt entdecken</h2>
       <div class="mm-raster">
         <RouterLink
-          v-for="einstieg in einstiege"
-          :key="einstieg.ziel"
-          :to="einstieg.ziel"
+          v-for="kachel in entdeckenKacheln"
+          :key="kachel.ziel"
+          :to="kachel.ziel"
           class="mm-kachel"
         >
           <wa-card appearance="outlined">
             <div class="mm-kachel__kopf">
-              <wa-icon :name="einstieg.icon" class="mm-kachel__icon" aria-hidden="true"></wa-icon>
-              <h3>{{ einstieg.titel }}</h3>
+              <wa-icon :name="kachel.icon" class="mm-kachel__icon" aria-hidden="true"></wa-icon>
+              <h3>{{ kachel.titel }}</h3>
             </div>
-            <p>{{ einstieg.text }}</p>
+            <p>{{ kachel.text }}</p>
           </wa-card>
         </RouterLink>
       </div>
     </section>
 
-    <section>
-      <h2 class="mm-abschnitt-titel">Woher die Zahlen kommen</h2>
-      <p>
-        Alle Zahlen stammen aus dem Haushaltsplan 2026/2027 der Stadt Münster (Stand 20.05.2026),
-        Band 1 und 2. Es sind Planwerte: Sie zeigen, womit die Stadt rechnet, nicht was am Ende
-        tatsächlich ausgegeben wird. Die meisten Darstellungen übernehmen die Zahlen unverändert und
-        nennen die Seite im Plan. Wo wir selbst rechnen oder schätzen, etwa im Planspiel oder bei
-        den Gehaltskosten im Stellenplan, steht das dort, mit den Annahmen. Münster Money ist ein
-        ehrenamtliches Projekt und keine Seite der Stadt Münster.
-      </p>
-      <p class="mm-fliesstext--folge">
-        Fachwörter wie <GlossarBegriff id="doppelhaushalt">Doppelhaushalt</GlossarBegriff> sind
-        farbig hinterlegt und gepunktet unterstrichen. Tippe oder klicke darauf, dann erscheint eine
-        kurze Erklärung. Alle Begriffe stehen im <RouterLink to="/glossar">Glossar</RouterLink>.
-      </p>
-
-      <!-- Stand September 2026; entfernen, sobald ein Nachtragshaushalt oder neuer Plan vorliegt. -->
-      <wa-callout variant="brand" appearance="filled">
-        <wa-icon slot="icon" name="triangle-exclamation" aria-hidden="true"></wa-icon>
-        <strong>Aktueller Hinweis: 2027 fehlen rund 92 Mio. € vom Land.</strong> Nach der Berechnung
-        des Landes NRW erhält Münster 2027 nur rund 2,8 Mio. €
-        <GlossarBegriff id="schluesselzuweisungen">Schlüsselzuweisungen</GlossarBegriff>, eingeplant
-        waren rund 95 Mio. €. Alle Zahlen für 2027 in dieser App zeigen den Plan vor dieser Kürzung.
-        Die Stadt hat eine
-        <GlossarBegriff id="haushaltssperre">Haushaltssperre</GlossarBegriff> erlassen und arbeitet
-        an Gegenmaßnahmen.
-        <a
-          href="https://www.stadt-muenster.de/aktuelles/newsdetail/kaemmerin-zeller-informiert-finanzausschuss"
-          target="_blank"
-          rel="noopener"
-          >Meldung der Stadt vom 9. September 2026<span class="mm-visually-hidden">
-            (öffnet in neuem Tab)</span
-          ></a
+    <section aria-labelledby="mm-ausprobieren-titel">
+      <h2 id="mm-ausprobieren-titel" class="mm-abschnitt-titel">Ausprobieren</h2>
+      <div class="mm-raster">
+        <RouterLink
+          v-for="kachel in ausprobierenKacheln"
+          :key="kachel.ziel"
+          :to="kachel.ziel"
+          class="mm-kachel"
         >
-      </wa-callout>
-    </section>
-
-    <section>
-      <h2 class="mm-abschnitt-titel">Über dieses Projekt</h2>
-      <p>
-        Münster Money ist beim Münsterhack 2026 entstanden. Unser Ziel ist, den städtischen Haushalt verständlicher und leichter
-        zugänglich zu machen. Wir sind aber leider keine Haushaltsexpertinnen und Haushaltsexperten. Daher freuen wir uns sehr über 
-        Anregungen, Kritik, Fehlerkorrekturen, Hilfsangebote, Verbesserungsvorschläge, etc. an die Emailadresse
-        <SpamProtectedEmail />. 
-      </p><p>
-        Die von uns extrahierten Haushaltsdaten, die Datenpipelines und diese Webseite haben wir als Open Source veröfffentlicht. 
-        Technisch versierte Nutzer können in unserem Repository gern direkt Pull-Requests mit Verbesserungsvorschlägen stellen: <a href="https://github.com/codeformuenster/haushalt-muenster-2026"  target="_blank"
-          rel="noopener">Github Repository "codeformuenster/haushalt-muenster-2026"</a> 
-      </p>
-      <br />
+          <wa-card appearance="outlined">
+            <div class="mm-kachel__kopf">
+              <wa-icon :name="kachel.icon" class="mm-kachel__icon" aria-hidden="true"></wa-icon>
+              <h3>{{ kachel.titel }}</h3>
+            </div>
+            <p>{{ kachel.text }}</p>
+          </wa-card>
+        </RouterLink>
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-/* Die Startseite atmet mehr als die Themenseiten: groessere Abstaende
-   zwischen den Abschnitten als der globale --mm-block-abstand. */
 .mm-seite {
-  gap: 7rem;
+  gap: 5rem;
 }
 
 .mm-hero h1 {
@@ -361,42 +326,18 @@ const dashboardKarten = [
 
 .mm-hero__subhead {
   margin: 0 0 var(--wa-space-2xs);
-  font-size: var(--wa-font-size-l);
+  font-size: var(--wa-font-size-s);
+  font-weight: var(--wa-font-weight-semibold);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--wa-color-brand-on-quiet);
 }
 
 .mm-hero__inhalt {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 1fr);
-  gap: var(--wa-space-l);
+  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 1fr);
+  gap: var(--wa-space-xl);
   align-items: start;
-}
-
-.mm-hero__teaser {
-  display: flex;
-  flex-direction: column;
-  gap: var(--wa-space-s);
-}
-
-.mm-hero__bild {
-  width: 100%;
-  height: auto;
-  border-radius: var(--wa-border-radius-l);
-}
-
-.mm-hero__claim {
-  margin: 0;
-  font-size: 1.5em;
-  text-align: center;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--wa-color-text-normal);
-}
-
-.mm-hero__claim a {
-  color: var(--wa-color-brand-on-quiet);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 
 .mm-hero__lead {
@@ -407,15 +348,62 @@ const dashboardKarten = [
   color: var(--wa-color-text-quiet);
 }
 
-.mm-hero wa-button {
+.mm-hero__aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wa-space-s);
   margin-top: var(--wa-space-l);
+}
+
+.mm-hero__teaser-karte {
+  width: 100%;
+  border-color: var(--wa-color-brand-fill-quiet);
+}
+
+.mm-hero__teaser-karte::part(header) {
+  border-color: var(--wa-color-brand-fill-quiet);
+}
+
+.mm-hero__teaser-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa-space-xs);
+}
+
+.mm-hero__teaser-wert {
+  margin: 0;
+  font-size: var(--wa-font-size-2xl);
+  font-weight: var(--wa-font-weight-bold);
+  color: var(--wa-color-text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-hero__teaser-meta {
+  margin: var(--wa-space-2xs) 0 0;
+  font-size: var(--wa-font-size-xs);
+  color: var(--wa-color-text-quiet);
+  line-height: 1.45;
+}
+
+.mm-hero__claim {
+  margin: var(--wa-space-m) 0 0;
+  font-size: var(--wa-font-size-s);
+  line-height: 1.55;
+  color: var(--wa-color-text-normal);
 }
 
 .mm-dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: var(--wa-space-xl);
   align-items: start;
+}
+
+.mm-dashboard__spalte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-m);
 }
 
 .dashboard-cards {
@@ -426,13 +414,11 @@ const dashboardKarten = [
 
 .mm-dashboard-card {
   height: 100%;
-  /* Gleicher Rahmenton wie bei den ChartCards, damit alle Karten der App
-     denselben Rand zeigen. Die Regel am Host gewinnt gegen :host von <wa-card>. */
   border-color: var(--wa-color-brand-fill-quiet);
 }
 
 .mm-dashboard-card__kopf {
-  margin-bottom: var(--wa-space-2xs);
+  margin-bottom: var(--wa-space-xs);
 }
 
 .mm-dashboard-card__kopf h3 {
@@ -441,42 +427,59 @@ const dashboardKarten = [
   color: var(--wa-color-brand-on-quiet);
 }
 
+.mm-dashboard-card__jahre {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wa-space-s);
+}
+
+.mm-dashboard-card__label {
+  display: block;
+  font-size: var(--wa-font-size-xs);
+  color: var(--wa-color-text-quiet);
+}
+
 .mm-dashboard-card p {
   margin: 0;
   color: var(--wa-color-text-quiet);
   font-size: var(--wa-font-size-s);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .mm-dashboard-card .mm-dashboard-card__wert {
-  font-size: 24px;
+  font-size: var(--wa-font-size-xl);
   font-weight: var(--wa-font-weight-semibold);
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--wa-color-text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-dashboard-card .mm-dashboard-card__exakt {
+  font-size: var(--wa-font-size-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-dashboard-card .mm-dashboard-card__trend {
+  margin-top: var(--wa-space-xs);
+  font-size: var(--wa-font-size-xs);
 }
 
 .mm-dashboard-card .mm-dashboard-card__link {
   margin-top: var(--wa-space-2xs);
+  font-size: var(--wa-font-size-s);
 }
 
-.mm-dashboard-card .mm-dashboard-card__trend {
-  margin-top: var(--wa-space-3xs);
-  font-size: var(--wa-font-size-xs);
-  line-height: 1.4;
-}
-
-/* Das Ergebnis aus Erträgen und Aufwendungen steht über die ganze Breite darunter. */
 .mm-dashboard-card--breit {
   grid-column: 1 / -1;
 }
 
-.mm-dashboard__fuss {
-  grid-column: 1;
+.mm-dashboard__fuss p {
+  margin: 0;
+  color: var(--wa-color-text-quiet);
 }
 
-.mm-dashboard__fuss p {
-  margin: var(--wa-space-2xs) 0 0;
-  color: var(--wa-color-text-quiet);
+.mm-dashboard__fuss p + p {
+  margin-top: var(--wa-space-2xs);
 }
 
 .mm-dashboard__hinweis {
@@ -485,39 +488,6 @@ const dashboardKarten = [
 
 .mm-dashboard__quelle {
   font-size: var(--wa-font-size-2xs);
-}
-
-.mm-dashboard__erklaerung {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-
-.mm-dashboard__erklaerung .mm-hero__lead {
-  margin-top: 0;
-}
-
-@media (max-width: 52rem) {
-  .mm-seite {
-    gap: var(--wa-space-4xl);
-  }
-
-  .mm-hero__inhalt {
-    grid-template-columns: 1fr;
-  }
-
-  .mm-dashboard {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .mm-dashboard__fuss,
-  .mm-dashboard__erklaerung {
-    grid-column: auto;
-    grid-row: auto;
-  }
 }
 
 .mm-abschnitt-titel {
@@ -536,20 +506,18 @@ const dashboardKarten = [
   margin-top: var(--wa-space-s);
 }
 
-.mm-nachtrag {
-  max-width: var(--mm-lesebreite);
+.mm-hinweis-callout {
   margin-top: var(--wa-space-l);
+  max-width: var(--mm-lesebreite);
 }
 
 .mm-kachel {
   display: block;
-  /* Gleiche Rundung wie die Karte darin, damit der Fokusrahmen anliegt. */
   border-radius: var(--wa-panel-border-radius);
   text-decoration: none;
   color: inherit;
 }
 
-/* Die ganze Karte ist ein Link — beim Tabben muss sichtbar sein, welche. */
 .mm-kachel:focus-visible {
   outline: var(--wa-focus-ring);
   outline-offset: 2px;
@@ -557,6 +525,7 @@ const dashboardKarten = [
 
 .mm-kachel wa-card {
   height: 100%;
+  border-color: var(--wa-color-brand-fill-quiet);
 }
 
 .mm-kachel__kopf {
@@ -582,5 +551,20 @@ const dashboardKarten = [
   color: var(--wa-color-text-quiet);
   font-size: var(--wa-font-size-s);
   line-height: 1.5;
+}
+
+@media (max-width: 56rem) {
+  .mm-seite {
+    gap: var(--wa-space-4xl);
+  }
+
+  .mm-hero__inhalt,
+  .mm-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

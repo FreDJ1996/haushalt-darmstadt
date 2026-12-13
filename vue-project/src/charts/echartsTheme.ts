@@ -38,7 +38,7 @@ use([
   VisualMapComponent,
 ])
 
-export const CHART_THEME = 'muenster-money'
+export const CHART_THEME = 'darmstadt-money'
 
 /**
  * Kategoriale Palette für Serien ohne inhaltliche Reihenfolge (Produktbereiche,

@@ -8,6 +8,7 @@
  */
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterView } from 'vue-router'
+import TheFooter from '@/components/layout/TheFooter.vue'
 import TheHeader from '@/components/layout/TheHeader.vue'
 
 const kopf = ref<HTMLElement | null>(null)
@@ -47,11 +48,7 @@ function zumInhalt(): void {
     </main>
 
     <footer slot="footer" class="mm-shell__footer">
-      <div class="mm-seite">
-        Darmstadt Money · Öffentliche Haushaltswerkstatt ·
-        <RouterLink to="/planspiel#quellen">Quellen und Planungsstand</RouterLink> ·
-        <a href="https://github.com/FreDJ1996/haushalt-darmstadt">Quellcode</a>
-      </div>
+      <TheFooter />
     </footer>
   </wa-page>
 </template>

@@ -10,6 +10,11 @@ import { source } from '@/data/darmstadt'
 
 const PRESSE_URL =
   'https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/haushaltsberatungen-2027-werden-zeitlich-angepasst'
+const PM_BASIS = 'https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/'
+const ENTWURF_URL = `${PM_BASIS}magistrat-der-wissenschaftsstadt-darmstadt-beschliesst-haushaltsentwurf-fuer-das-jahr-2027`
+const KRISE_URL = `${PM_BASIS}diese-krise-ist-nicht-in-den-rathaeusern-entstanden-ueberstehen-werden-wir-sie-nur-gemeinsam`
+const SCHULBAU_URL = `${PM_BASIS}langfristige-perspektive-der-wissenschaftsstadt-darmstadt-fuer-schulbau-und-sanierungen-bis-2035`
+const GSI_URL = `${PM_BASIS}aufwendungen-im-rahmen-der-brandbekaempfung-auf-dem-gsi-gelaende`
 const IKVS_URL = 'https://www.darmstadt.de/rathaus/politik/haushalt-und-finanzen'
 const PRODUKTBUCH_URL =
   'https://mandari.de/insight/dokumente/b69a3f00-ee86-5866-8369-9051347364d0/preview/'
@@ -18,17 +23,65 @@ const ZUSCHUSS_URL =
 
 const chronologie = [
   {
+    datum: '18.02.2027',
+    tag: 'Geplant',
+    tagVariant: 'neutral' as const,
+    titel: 'Verabschiedung des Haushalts 2027 in dritter Lesung',
+    text: 'Nach der Beratung im Haupt- und Finanzausschuss soll die Stadtverordnetenversammlung den Haushalt 2027 am 18. Februar 2027 verabschieden. Anschließend muss die Kommunalaufsicht beim Regierungspräsidium Darmstadt ihn genehmigen.',
+    link: ENTWURF_URL,
+    linkLabel: 'Zeitplan in der Pressemitteilung vom 10.12.2026',
+  },
+  {
     datum: '15.12.2026',
     tag: 'Stavo · TOP 9',
     tagVariant: 'brand' as const,
-    titel: 'Einbringung und 1. Lesung des Haushaltsentwurfs 2027 in der Stadtverordnetenversammlung',
-    text: 'Für die Sitzung der Stadtverordnetenversammlung am 15. Dezember 2026 (TOP 9) war die Einbringung und 1. Lesung des Haushalts 2027 angesetzt. Damit treten die neuen Entwurfszahlen für 2027 an die Stelle der älteren mittelfristigen Finanzplanung aus dem Doppelhaushalt 2025/26.',
+    titel:
+      'Einbringung und 1. Lesung des Haushaltsentwurfs 2027 in der Stadtverordnetenversammlung',
+    text: 'In der Sitzung der Stadtverordnetenversammlung am 15. Dezember 2026 (TOP 9) wird der Haushaltsentwurf 2027 eingebracht. Anders als 2025/26 legt die Stadt einen Einzelhaushalt nur für 2027 vor. Seine Zahlen ersetzen die ältere mittelfristige Finanzplanung aus dem Doppelhaushalt 2025/26, auf der die Ansichten dieser Anwendung noch beruhen.',
+  },
+  {
+    datum: '10.12.2026',
+    tag: 'Pressemitteilung',
+    tagVariant: 'warning' as const,
+    titel:
+      'Magistrat beschließt Haushaltsentwurf 2027: Defizit von rund 110 auf 49,7 Mio. € gesenkt',
+    text: 'Der Entwurf sieht ordentliche Erträge von 1,017 Mrd. € und ordentliche Aufwendungen von 1,068 Mrd. € vor. Das im Frühsommer absehbare Plandefizit von rund 110 Mio. € sank laut Stadt zunächst auf 81,4 Mio. € und durch Ertragsverbesserungen (18,6 Mio. €) und Aufwandssenkungen (13,2 Mio. €) weiter auf 49,7 Mio. €. Eine Grundsteuererhöhung ist nicht vorgesehen, könnte aber kommen, falls die Kommunalaufsicht die Genehmigung davon abhängig macht. Geplant sind unter anderem 13,5 Mio. € zusätzliche Ausschüttungen der Stadtwirtschaft, 30 € höhere Elternbeiträge pro Monat für die Kinderbetreuung und eine sechsmonatige Wiederbesetzungssperre für frei werdende Stellen (rund 4 Mio. €). Die Kreditaufnahme für Investitionen soll auf rund 75 Mio. € pro Jahr begrenzt werden, nach einem ursprünglichen Bedarf von rund 142 Mio. € für 2027. Laut Kämmerer reicht das Erreichte möglicherweise noch nicht für eine Genehmigung.',
+    link: ENTWURF_URL,
+    linkLabel: 'Pressemitteilung der Stadt Darmstadt lesen',
+  },
+  {
+    datum: '08.12.2026',
+    tag: 'Pressemitteilung',
+    tagVariant: 'neutral' as const,
+    titel: 'Oberbürgermeister beim kommunalen Spitzengespräch im Bundeskanzleramt',
+    text: 'Oberbürgermeister Hanno Benz fordert mehr Unterstützung von Bund und Ländern. Für die zehn größten übertragenen Aufgaben, vom Kita-Rechtsanspruch bis zum Nahverkehr, bringe Darmstadt 274 Mio. € aus eigener Kraft auf. Wären sie ausreichend finanziert, hätte der Haushalt einen Überschuss. Zugleich rief Benz die Fraktionen der Stadtverordnetenversammlung zu Geschlossenheit bei den Beratungen auf.',
+    link: KRISE_URL,
+    linkLabel: 'Pressemitteilung der Stadt Darmstadt lesen',
+  },
+  {
+    datum: '27.11.2026',
+    tag: 'Pressemitteilung',
+    tagVariant: 'neutral' as const,
+    titel: 'Schulbau bleibt trotz Haushaltslage zentrale Investitionsaufgabe',
+    text: 'Der Sanierungsfahrplan für die 44 städtischen Schulen reicht bis 2035. 2026 sind 25 Gebäude im Bau oder in der Sanierung, 2027 sollen vier weitere Maßnahmen in eine erste Planungsphase gehen. Ein Schwerpunkt ist der sommerliche Hitzeschutz.',
+    link: SCHULBAU_URL,
+    linkLabel: 'Pressemitteilung der Stadt Darmstadt lesen',
+  },
+  {
+    datum: '06.10.2026',
+    tag: 'Pressemitteilung',
+    tagVariant: 'neutral' as const,
+    titel: '80.000 € überplanmäßig für den Feuerwehreinsatz auf dem GSI-Gelände',
+    text: 'Der Magistrat stellt überplanmäßige Haushaltsmittel von 80.000 € für die Brandbekämpfung auf dem GSI-Gelände im Februar 2026 bereit, unter anderem für Lohnfortzahlungen und Ersatzbeschaffungen.',
+    link: GSI_URL,
+    linkLabel: 'Pressemitteilung der Stadt Darmstadt lesen',
   },
   {
     datum: '22.09.2026',
     tag: 'Pressemitteilung',
     tagVariant: 'warning' as const,
-    titel: 'Haushaltsberatungen 2027 werden zeitlich angepasst — Zwischenstand rund 110 Mio. € Defizit',
+    titel:
+      'Haushaltsberatungen 2027 werden zeitlich angepasst — Zwischenstand rund 110 Mio. € Defizit',
     text: 'Am 22. September 2026 teilte die Wissenschaftsstadt Darmstadt mit, dass die Einbringung des Haushalts 2027 auf den 15. Dezember 2026 verschoben wird. Zugleich wurde ein vorläufiger Zwischenstand von rund 110 Mio. € Plandefizit genannt — deutlich schlechter als die ältere Finanzplanung 2027 (−21,8 Mio. €).',
     link: PRESSE_URL,
     linkLabel: 'Pressemitteilung der Stadt Darmstadt lesen',
@@ -117,8 +170,8 @@ const datenquellen = [
     <section class="nw-abschnitt" aria-labelledby="nw-basis-titel">
       <h2 id="nw-basis-titel">Datenbasis der Demo-Ansichten</h2>
       <p class="nw-intro">
-        Nicht alle Teilberichte liegen öffentlich zum selben Stichtag vor. Wo ein Entwurf 2027
-        noch fehlt, zeigt diese Anwendung den jeweils jüngsten öffentlich belegten Stand — zwischen
+        Nicht alle Teilberichte liegen öffentlich zum selben Stichtag vor. Wo ein Entwurf 2027 noch
+        fehlt, zeigt diese Anwendung den jeweils jüngsten öffentlich belegten Stand — zwischen
         <GlossarBegriff id="ansatz">Ansatz</GlossarBegriff> und älterer
         <GlossarBegriff id="finanzplanung">Finanzplanung</GlossarBegriff> wird ausdrücklich
         unterschieden.
